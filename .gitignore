@@ -1,0 +1,48 @@
+# Environment & credentials
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# Dependencies
+/vendor
+/node_modules
+
+# Build files
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+
+# Database
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.sqlite-wal
+/database/*.sqlite-shm
+
+# Logs & cache
+*.log
+.phpunit.result.cache
+/.phpunit.cache
+/storage/pail
+
+# IDE & development tools
+/.codex
+/.cursor
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# Operating systems
+.DS_Store
+Thumbs.db
