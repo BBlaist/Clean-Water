@@ -1,9 +1,6 @@
 <?php
-if (!$_POST['donation-step']) {
-    $donationStep = 'donate'
-    } else {
-    $donationStep = $_POST['donation-step']
-    }
+//donate, payment, thanks
+$donationStep = 'thanks'
 ?>
 
 <dialog id="donation-popup" class="bg-blue-200 px-20 py-5">
@@ -11,13 +8,13 @@ if (!$_POST['donation-step']) {
         <h2>Donate</h2>
         <h2>Payment</h2>
     </div>
-    <form action="">
+    <form action="" class="flex flex-col">
         @switch($donationStep)
             {{--these are to store data--}}
             @case('payment')
                 <input type="hidden" name="donation-step" value="payment">
-                <input type="hidden" name="donation-amount" value="5.00">
-                <input type="hidden" name="donation-project" value="project-1">
+                <input type="hidden" name="donation-amount">
+                <input type="hidden" name="donation-project">
                 @break
             @case('donate')
                 <input type="hidden" name="donation-step" value="donate">
@@ -62,10 +59,31 @@ if (!$_POST['donation-step']) {
                         <option value="project-3">project 3</option>
                     </select>
                 </div>
-                <button type="submit" class="bg-cyan-500">Donate X one-time</button>
+                <button class="bg-cyan-500">Donate X one-time</button>
                 @break
             @case('payment')
+                <label for="donation-name">Name</label>
+                <input type="text" id="donation-name" name="donation-name">
+                <label for="donation-email">Email</label>
+                <input type="text" id="donation-email" name="donation-email">
+                <label for="donation-payment-method">Payment method</label>
+                <div class="flex flex-wrap">
+                    <button>paymethod</button>
+                    <button>paymethod</button>
+                    <button>paymethod</button>
+                    <button>paymethod</button>
 
+                    <button>paymethod</button>
+                    <button>paymethod</button>
+                    <button>paymethod</button>
+                    <button>paymethod</button>
+                </div>
+                <button type="submit" class="bg-cyan-500">Donate X one-time</button>
+                @break
+            @case('thanks')
+                <h3>Thanks for contributing</h3>
+                <p>x bottles, x gram, x m2</p>
+                <p>project name</p>
                 @break
             @default
                 <h3>something went wrong with the $donationStep: {{$donationStep}}</h3>
