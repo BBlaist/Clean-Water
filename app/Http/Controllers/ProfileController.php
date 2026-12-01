@@ -17,7 +17,7 @@ class ProfileController extends Controller
     public function edit(Request $request): View
     {
         return view('profile.edit', [
-            'user' => $request->user(),
+            'user' => $request->user()->load('receiptDetails'),
         ]);
     }
 
@@ -56,5 +56,23 @@ class ProfileController extends Controller
         $request->session()->regenerateToken();
 
         return Redirect::to('/');
+    }
+
+    public function updateReceiptDetails(Request $request): RedirectResponse
+    {
+        $details = $request->validateWithBag('receiptDetails', [
+            'full_legal_name' => ['required', 'string', 'max:255'],
+            'street_address' => ['required', 'string', 'max:255'],
+            'postal_code' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'country_code' => ['required', 'string', 'size:2', 'alpha:ascii'],
+        ]);
+
+        $details['country_code'] = strtoupper($details['country_code']);
+
+        $request->user()->receiptDetails()->updateOrCreate([], $details);
+
+        return redirect()->route('profile.edit')
+            ->with('status', 'receipt-details-updated');
     }
 }
