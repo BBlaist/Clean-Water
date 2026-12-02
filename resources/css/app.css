@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url("https://use.typekit.net/llc5tva.css");
+@import "tailwindcss";
+
+body,
+.font-sans,
+.font-serif,
+.font-mono {
+    font-family: "proxima-nova", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+.bg-home-hero {
+    background-image: url('../images/home/BackgroundHead.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
