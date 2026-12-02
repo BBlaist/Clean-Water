@@ -1,6 +1,6 @@
 <?php
 //donate, payment, thanks
-$donationStep = 'thanks'
+$donationStep = 'donate'
 ?>
 
 <dialog id="donation-popup" class="bg-blue-200 px-20 py-5">
@@ -32,15 +32,15 @@ $donationStep = 'thanks'
                 {{--        radio + regular input--}}
                 <label for="donation-amount-set">a set amount</label>
                 <div id="donation-amount-set" class="flex flex-row">
-                    <button class="bg-blue-50">
+                    <button id="donation-amount-set-button0" class="bg-blue-50 mx-1">
                         <p>5,-</p>
                         <p>x bottles</p>
                     </button>
-                    <button class="bg-blue-50">
+                    <button id="donation-amount-set-button1" class="bg-blue-50 mx-1">
                         <p>10,-</p>
                         <p>x bottles</p>
                     </button>
-                    <button class="bg-blue-50">
+                    <button id="donation-amount-set-button2" class="bg-blue-50 mx-1">
                         <p>25,-</p>
                         <p>x bottles</p>
                     </button>
@@ -49,7 +49,7 @@ $donationStep = 'thanks'
                 <input type="text" name="donation-amount" id="donation-amount-self" class="bg-blue-50">
 
                 {{--        impact box has the project option too--}}
-                <label for="impact">impact</label>
+                <label for="donation-impact">impact</label>
                 <div id="donation-impact" class="bg-blue-50">
                     <p>x bottles, x gram, x m2</p>
                     <p>project name, image, short description</p>
@@ -59,7 +59,7 @@ $donationStep = 'thanks'
                         <option value="project-3">project 3</option>
                     </select>
                 </div>
-                <button class="bg-cyan-500">Donate X one-time</button>
+                <button id="donation-donate-button" class="bg-cyan-500">Donate X one-time</button>
                 @break
             @case('payment')
                 <label for="donation-name">Name</label>
@@ -78,7 +78,7 @@ $donationStep = 'thanks'
                     <button>paymethod</button>
                     <button>paymethod</button>
                 </div>
-                <button type="submit" class="bg-cyan-500">Donate X one-time</button>
+                <button id="donation-payment-button" class="bg-cyan-500">paid</button>
                 @break
             @case('thanks')
                 <h3>Thanks for contributing</h3>
@@ -89,4 +89,5 @@ $donationStep = 'thanks'
                 <h3>something went wrong with the $donationStep: {{$donationStep}}</h3>
         @endswitch
     </form>
+    @vite(['resources/js/donation-popup.js','resources/css/donation-popup.css'])
 </dialog>
