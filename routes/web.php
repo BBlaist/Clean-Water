@@ -23,4 +23,8 @@ Route::get('/year-overview', function () {
     return view('year-overview');
 })->name('year-overview');
 
+Route::get('/projects', function () {
+    return view('projects');
+})->name('projects');
+
 require __DIR__ . '/auth.php';
