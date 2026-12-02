@@ -23,5 +23,20 @@ function showSlide(index) {
     nextButton.disabled = currentSlide === slides.length - 1;
 }
 
+// click event listeners
 nextButton.addEventListener('click' , () => showSlide(currentSlide + 1));
 previousButton.addEventListener('click' , () => showSlide(currentSlide - 1));
+
+// arrow keys event listeners
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' && !nextButton.disabled) {
+        showSlide(currentSlide + 1);
+    } else if (event.key === 'ArrowLeft' && !previousButton.disabled) {
+        showSlide(currentSlide - 1)
+    }
+});
+//show first slide
+showSlide(0);
+
+initComparisons();
+
