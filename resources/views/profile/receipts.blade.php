@@ -3,45 +3,73 @@
 @section('title', 'List of receipts')
 
 @section('content')
-    <h1 class="text-center text-[1.375em] font-bold leading-[1.637]">List of receipts</h1>
+    <section class="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6" aria-labelledby="receipts-title">
+        <h1 id="receipts-title" class="text-center text-2xl font-bold sm:text-3xl">
+            List of receipts
+        </h1>
 
-    <ul aria-label="Receipts"
-        class="mx-auto mt-[.9375em] grid w-[calc(100%_-_2.5em)] max-w-[35.25em] grid-cols-2 gap-4
-               min-[461px]:grid-cols-[repeat(3,7.75em)] min-[461px]:justify-between min-[461px]:gap-x-[1.25em]
-               min-[461px]:gap-y-[2.75em] min-[561px]:w-[calc(100%_-_3em)]">
-        @forelse ($receipts as $receipt)
-            <li class="min-h-[9.3125em] min-w-0 break-words rounded-[.625em] bg-water-navy px-[.9375em] py-[.75em] text-white">
-                <h2 class="border-b border-water-divider pb-[.24em] text-[1.5em] font-bold leading-[1.333]">
-                    {{ $receipt->receipt_number }}
-                </h2>
+        <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            @forelse ($receipts as $receipt)
+                <li class="min-w-0 rounded-xl bg-water-navy p-5 text-base text-white sm:p-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-water-cyan">Donation amount</p>
+                            <p class="mt-1 text-3xl font-bold leading-tight tabular-nums">
+                                <span aria-hidden="true">—</span>
+                                <span class="sr-only">Amount unavailable</span>
+                            </p>
 
-                <dl class="mt-[.4375em] [&>dt]:text-[.625em] [&>dt]:font-medium [&>dt]:leading-[1.4] [&>dt]:text-water-cyan
-                           [&>dd]:mb-[.28em] [&>dd]:text-[.8125em] [&>dd]:leading-[1.4]">
-                    <dt>Date issued</dt>
-                    <dd>{{ \Illuminate\Support\Carbon::parse($receipt->issued_at)->format('d/m/Y') }}</dd>
+                            <h2 class="mt-2 break-words text-sm font-semibold text-water-light">
+                                Receipt {{ $receipt->receipt_number }}
+                            </h2>
+                        </div>
 
-                    <dt>Donor</dt>
-                    <dd>{{ $receipt->donor_full_name }}</dd>
+                        <dl class="text-sm">
+                            <dt class="text-xs font-semibold text-water-cyan">Issued on</dt>
+                            <dd class="mt-1 tabular-nums">
+                                {{ \Illuminate\Support\Carbon::parse($receipt->issued_at)->format('d/m/Y') }}
+                            </dd>
+                        </dl>
+                    </div>
 
-                    <dt>Donor address</dt>
-                    <dd class="whitespace-pre-line">{{ $receipt->donor_address }}</dd>
+                    <dl class="mt-4 grid gap-4 border-t border-water-divider pt-4 text-sm leading-relaxed">
+                        <div>
+                            <dt class="text-xs font-semibold text-water-cyan">Donor</dt>
+                            <dd class="mt-1 break-words">
+                                <span class="block font-semibold">{{ $receipt->donor_full_name }}</span>
+                                <span class="block whitespace-pre-line text-water-light">{{ $receipt->donor_address }}</span>
+                            </dd>
+                        </div>
 
-                    <dt>Recipient</dt>
-                    <dd>{{ $receipt->recipient_legal_name }}</dd>
+                        <div>
+                            <dt class="text-xs font-semibold text-water-cyan">Recipient</dt>
+                            <dd class="mt-1 break-words">
+                                <span class="block font-semibold">{{ $receipt->recipient_legal_name }}</span>
+                                <span class="block whitespace-pre-line text-water-light">{{ $receipt->recipient_address }}</span>
 
-                    <dt>Recipient address</dt>
-                    <dd class="whitespace-pre-line">{{ $receipt->recipient_address }}</dd>
-
-                    @if (filled($receipt->recipient_rsin))
-                        <dt>Recipient RSIN</dt>
-                        <dd>{{ $receipt->recipient_rsin }}</dd>
-                    @endif
-                </dl>
-            </li>
-        @empty
-            <li class="col-span-full rounded-[.625em] bg-water-navy px-[.9375em] py-[.75em] text-center text-white">
-                You have no receipts yet.
-            </li>
-        @endforelse
-    </ul>
+                                @if (filled($receipt->recipient_rsin))
+                                    <span class="mt-1 block text-xs text-water-light">
+                                        RSIN {{ $receipt->recipient_rsin }}
+                                    </span>
+                                @endif
+                            </dd>
+                        </div>
+                    </dl>
+                    <a
+                        href="{{ route('profile.receipts.download', ['receipt' => $receipt->id]) }}"
+                        aria-label="Download receipt {{ $receipt->receipt_number }} as PDF"
+                        class="mt-5 inline-flex items-center rounded-lg bg-water-cyan px-4 py-2 text-sm font-semibold
+           text-water-ink hover:bg-water-light focus-visible:outline focus-visible:outline-2
+           focus-visible:outline-offset-2 focus-visible:outline-water-cyan"
+                    >
+                        Download PDF
+                    </a>
+                </li>
+            @empty
+                <li class="col-span-full rounded-xl bg-water-navy p-6 text-center text-base text-white">
+                    You have no receipts yet.
+                </li>
+            @endforelse
+        </ul>
+    </section>
 @endsection
