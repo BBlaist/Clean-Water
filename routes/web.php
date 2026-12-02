@@ -19,4 +19,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/year-overview', function () {
+    return view('year-overview');
+})->name('year-overview');
+
 require __DIR__ . '/auth.php';
