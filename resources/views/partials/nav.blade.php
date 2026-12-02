@@ -11,12 +11,12 @@
 
             {{-- Left --}}
             <div class="flex items-center gap-8">
-                <a href="#" class="hover:underline">Blogs</a>
+                <a href="{{ route('projects') }}" class="hover:underline">Projects</a>
             </div>
 
             {{-- Right --}}
             <div class="flex items-center gap-8">
-                <a href="#" class="hover:underline">Yearly Recap</a>
+                <a href="{{ route('year-overview') }}" class="hover:underline">Yearly Recap</a>
                 <a href="#"
                    class="bg-[#33c1d9] hover:bg-[#2aaec6] text-[#053755] font-medium uppercase rounded-xl px-6 py-2 transition">
                     Donate now

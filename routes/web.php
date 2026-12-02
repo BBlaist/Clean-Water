@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 
@@ -14,13 +15,26 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::view('/profile', 'profile.account')->name('profile.edit');
+    Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.settings');
+    Route::get('/profile/receipts', [ReceiptController::class, 'index'])->name('profile.receipts');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::patch('/profile/receipt-details', [ProfileController::class, 'updateReceiptDetails'])
+        ->name('profile.receipt-details.update');
+
+    Route::get('/profile/receipts/{receipt}/download', [ReceiptController::class, 'download'])
+        ->whereNumber('receipt')
+        ->name('profile.receipts.download');
 });
 
 Route::get('/year-overview', function () {
     return view('year-overview');
 })->name('year-overview');
+
+Route::get('/projects', function () {
+    return view('projects');
+})->name('projects');
 
 require __DIR__ . '/auth.php';
