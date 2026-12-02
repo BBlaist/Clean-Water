@@ -1,127 +1,180 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h1>Account</h1>
-    </x-slot>
+@extends('layouts.clean-water-account')
 
-    <section>
-        <h2>Profile information</h2>
+@section('title', 'Profile settings')
 
-        @if (session('status') === 'profile-updated')
-            <p role="status">Profile saved.</p>
-        @endif
+@section('content')
+    @php
+        $panelClass = 'rounded-[.625em] bg-water-navy p-5 text-white sm:p-6';
+        $headingClass = 'border-b border-water-divider pb-3 text-xl font-semibold';
+        $labelClass = 'block text-sm font-medium text-water-cyan';
+        $inputClass = 'mt-1.5 block w-full min-w-0 rounded-lg border-slate-300 bg-white px-3 py-2 text-base text-water-ink focus:border-water-cyan focus:ring-2 focus:ring-water-cyan aria-[invalid=true]:border-red-400';
+        $buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-water-cyan px-4 py-2 text-sm font-semibold text-water-ink hover:bg-water-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-water-cyan';
+        $errorClass = 'mt-1 text-sm text-red-200';
+    @endphp
 
-        <form method="POST" action="{{ route('profile.update') }}">
-            @csrf
-            @method('PATCH')
+    <div class="mx-auto grid w-[calc(100%_-_2.5em)] max-w-[35.25em] gap-5 min-[561px]:w-[calc(100%_-_3em)]">
+        <header class="grid items-center justify-items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+            <h1 class="text-center text-[1.5em] font-bold leading-[1.5] sm:col-start-2">Profile settings</h1>
 
-            <p>
-                <label for="name">Name</label>
-                <input id="name" name="name" value="{{ old('name', $user->name) }}" autocomplete="name" required>
-                @error('name')
-                <span>{{ $message }}</span>
-                @enderror
-            </p>
+            <form method="POST" action="{{ route('logout') }}" class="sm:justify-self-end">
+                @csrf
+                <button type="submit" class="inline-flex min-h-11 items-center rounded-lg border border-water-ink px-4 py-2 text-sm font-semibold hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+                    Log out
+                </button>
+            </form>
+        </header>
 
-            <p>
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" autocomplete="email" required>
-                @error('email')
-                <span>{{ $message }}</span>
-                @enderror
-            </p>
+        <section class="{{ $panelClass }}" aria-labelledby="profile-information-title">
+            <h2 id="profile-information-title" class="{{ $headingClass }}">Profile information</h2>
 
-            <button type="submit">Save profile</button>
-        </form>
-    </section>
+            @if (session('status') === 'profile-updated')
+                <p class="mt-3 text-sm text-water-light" role="status">Profile saved.</p>
+            @endif
 
-    <section>
-        <h2>Receipt details</h2>
+            <form method="POST" action="{{ route('profile.update') }}" class="mt-4 grid gap-4 sm:grid-cols-2">
+                @csrf
+                @method('PATCH')
 
-        @if (session('status') === 'receipt-details-updated')
-            <p role="status">Receipt details saved.</p>
-        @endif
+                @foreach (['name' => 'Name', 'email' => 'Email'] as $field => $label)
+                    <div>
+                        <label for="{{ $field }}" class="{{ $labelClass }}">{{ $label }}</label>
+                        <input
+                            id="{{ $field }}"
+                            name="{{ $field }}"
+                            type="{{ $field === 'email' ? 'email' : 'text' }}"
+                            value="{{ old($field, $user->{$field}) }}"
+                            autocomplete="{{ $field }}"
+                            class="{{ $inputClass }}"
+                            required
+                            @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror
+                        >
+                        @error($field)
+                        <p id="{{ $field }}-error" class="{{ $errorClass }}">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endforeach
 
-        <form method="POST" action="{{ route('profile.receipt-details.update') }}">
-            @csrf
-            @method('PATCH')
+                <div class="col-span-full">
+                    <button type="submit" class="{{ $buttonClass }}">Save profile</button>
+                </div>
+            </form>
+        </section>
 
-            @foreach ([
-                'full_legal_name' => 'Full legal name',
-                'street_address' => 'Street address',
-                'postal_code' => 'Postal code',
-                'city' => 'City',
-                'country_code' => 'Two-letter country code (e.g. NL)',
-            ] as $field => $label)
-                <p>
-                    <label for="receipt-{{ $field }}">{{ $label }}</label>
+        <section class="{{ $panelClass }}" aria-labelledby="receipt-details-title">
+            <h2 id="receipt-details-title" class="{{ $headingClass }}">Receipt details</h2>
+
+            @if (session('status') === 'receipt-details-updated')
+                <p class="mt-3 text-sm text-water-light" role="status">Receipt details saved.</p>
+            @endif
+
+            <form method="POST" action="{{ route('profile.receipt-details.update') }}" class="mt-4 grid gap-4 sm:grid-cols-6">
+                @csrf
+                @method('PATCH')
+
+                @foreach ([
+                    'full_legal_name' => ['Full legal name', 'name', 'sm:col-span-3'],
+                    'street_address' => ['Street address', 'street-address', 'sm:col-span-3'],
+                    'postal_code' => ['Postal code', 'postal-code', 'sm:col-span-2'],
+                    'city' => ['City', 'address-level2', 'sm:col-span-2'],
+                    'country_code' => ['Country code (e.g. NL)', 'country', 'sm:col-span-2'],
+                ] as $field => [$label, $autocomplete, $columnClass])
+                    <div class="{{ $columnClass }}">
+                        <label for="receipt-{{ $field }}" class="{{ $labelClass }}">{{ $label }}</label>
+                        <input
+                            id="receipt-{{ $field }}"
+                            name="{{ $field }}"
+                            value="{{ old($field, $user->receiptDetails?->{$field}) }}"
+                            autocomplete="{{ $autocomplete }}"
+                            maxlength="{{ $field === 'country_code' ? 2 : 255 }}"
+                            class="{{ $inputClass }}"
+                            required
+                            @error($field, 'receiptDetails') aria-invalid="true" aria-describedby="receipt-{{ $field }}-error" @enderror
+                        >
+                        @error($field, 'receiptDetails')
+                        <p id="receipt-{{ $field }}-error" class="{{ $errorClass }}">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endforeach
+
+                <div class="col-span-full">
+                    <button type="submit" class="{{ $buttonClass }}">Save receipt details</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="{{ $panelClass }}" aria-labelledby="change-password-title">
+            <h2 id="change-password-title" class="{{ $headingClass }}">Change password</h2>
+
+            @if (session('status') === 'password-updated')
+                <p class="mt-3 text-sm text-water-light" role="status">Password updated.</p>
+            @endif
+
+            <form method="POST" action="{{ route('password.update') }}" class="mt-4 grid gap-4 md:grid-cols-3">
+                @csrf
+                @method('PUT')
+
+                @foreach ([
+                    'current_password' => 'Current password',
+                    'password' => 'New password',
+                    'password_confirmation' => 'Confirm new password',
+                ] as $field => $label)
+                    <div>
+                        <label for="update-{{ $field }}" class="{{ $labelClass }}">{{ $label }}</label>
+                        <input
+                            id="update-{{ $field }}"
+                            name="{{ $field }}"
+                            type="password"
+                            autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}"
+                            class="{{ $inputClass }}"
+                            required
+                            @error($field, 'updatePassword') aria-invalid="true" aria-describedby="update-{{ $field }}-error" @enderror
+                        >
+                        @error($field, 'updatePassword')
+                        <p id="update-{{ $field }}-error" class="{{ $errorClass }}">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endforeach
+
+                <div class="col-span-full">
+                    <button type="submit" class="{{ $buttonClass }}">Update password</button>
+                </div>
+            </form>
+        </section>
+
+        <details class="rounded-[.625em] border border-water-divider/25 bg-white/70 p-5 sm:p-6"
+                 @if ($errors->userDeletion->any()) open @endif>
+            <summary class="cursor-pointer rounded text-base font-semibold text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+                Delete account
+            </summary>
+
+            <p class="mt-3 text-sm">Enter your password to permanently delete your account.</p>
+
+            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 grid max-w-sm gap-4">
+                @csrf
+                @method('DELETE')
+
+                <div>
+                    <label for="delete-password" class="block text-sm font-medium">Current password</label>
                     <input
-                        id="receipt-{{ $field }}"
-                        name="{{ $field }}"
-                        value="{{ old($field, $user->receiptDetails?->{$field}) }}"
-                        maxlength="{{ $field === 'country_code' ? 2 : 255 }}"
-                        required
-                    >
-                    @error($field, 'receiptDetails')
-                    <span>{{ $message }}</span>
-                    @enderror
-                </p>
-            @endforeach
-
-            <button type="submit">Save receipt details</button>
-        </form>
-    </section>
-
-    <section>
-        <h2>Change password</h2>
-
-        @if (session('status') === 'password-updated')
-            <p role="status">Password updated.</p>
-        @endif
-
-        <form method="POST" action="{{ route('password.update') }}">
-            @csrf
-            @method('PUT')
-
-            @foreach ([
-                'current_password' => 'Current password',
-                'password' => 'New password',
-                'password_confirmation' => 'Confirm new password',
-            ] as $field => $label)
-                <p>
-                    <label for="update-{{ $field }}">{{ $label }}</label>
-                    <input
-                        id="update-{{ $field }}"
-                        name="{{ $field }}"
+                        id="delete-password"
+                        name="password"
                         type="password"
-                        autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}"
+                        autocomplete="current-password"
+                        class="{{ $inputClass }}"
                         required
+                        @error('password', 'userDeletion') aria-invalid="true" aria-describedby="delete-password-error" @enderror
                     >
-                    @error($field, 'updatePassword')
-                    <span>{{ $message }}</span>
+                    @error('password', 'userDeletion')
+                    <p id="delete-password-error" class="mt-1 text-sm text-red-800">{{ $message }}</p>
                     @enderror
-                </p>
-            @endforeach
+                </div>
 
-            <button type="submit">Update password</button>
-        </form>
-    </section>
-
-    <details @if ($errors->userDeletion->any()) open @endif>
-        <summary>Delete account</summary>
-        <p>Enter your password to permanently delete your account.</p>
-
-        <form method="POST" action="{{ route('profile.destroy') }}">
-            @csrf
-            @method('DELETE')
-
-            <label for="delete-password">Current password</label>
-            <input id="delete-password" name="password" type="password" autocomplete="current-password" required>
-
-            @error('password', 'userDeletion')
-            <p>{{ $message }}</p>
-            @enderror
-
-            <button type="submit">Permanently delete account</button>
-        </form>
-    </details>
-</x-app-layout>
+                <div>
+                    <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-red-800">
+                        Permanently delete account
+                    </button>
+                </div>
+            </form>
+        </details>
+    </div>
+@endsection

@@ -40,7 +40,7 @@
             @yield('content')
         </main>
 
-        <footer class="flex min-h-[3.75em] items-center border-t border-[#90a7bf] bg-water-navy text-water-light">
+        <footer class="min-h-[3.75em] border-t border-[#90a7bf] bg-water-navy">
             @if (request()->routeIs('profile.edit'))
                 <div class="mx-auto w-[calc(100%_-_2.5em)] max-w-[35.25em] text-right min-[561px]:w-[calc(100%_-_3em)]">
                     <a href="{{ route('profile.settings') }}"

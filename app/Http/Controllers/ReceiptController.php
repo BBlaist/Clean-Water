@@ -8,17 +8,59 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Validator;
 
 class ReceiptController extends Controller
 {
     public function index(Request $request): View
     {
-        $receipts = $this->receiptsFor($request->user()->id)
+        $validator = Validator::make($request->query(), [
+            'date' => ['nullable', 'date_format:Y-m-d'],
+            'amount' => ['nullable', 'regex:/\A[0-9]{1,8}(?:[.,][0-9]{1,2})?\z/'],
+        ], [
+            'date.date_format' => 'Choose a valid issue date.',
+            'amount.regex' => 'Enter an amount like 25 or 25,50.',
+        ]);
+
+        $filterErrors = $validator->errors();
+        $filters = $filterErrors->isEmpty() ? $validator->validated() : [];
+        $date = $filters['date'] ?? null;
+        $amount = $filters['amount'] ?? null;
+
+        $query = DB::table('receipts')->where('user_id', $request->user()->id);
+
+        if ($date !== null) {
+            $query->whereDate('issued_at', $date);
+        }
+
+        if ($amount !== null) {
+            [$euros, $cents] = array_pad(explode('.', str_replace(',', '.', $amount), 2), 2, '0');
+            $amountCents = (int) $euros * 100 + (int) str_pad($cents, 2, '0');
+
+            $query->where('amount_cents', $amountCents);
+        }
+
+        $receipts = $query
             ->orderByDesc('issued_at')
             ->orderByDesc('id')
-            ->get();
+            ->get([
+                'id',
+                'receipt_number',
+                'issued_at',
+                'amount_cents',
+                'donor_full_name',
+                'donor_address',
+                'recipient_legal_name',
+                'recipient_address',
+                'recipient_rsin',
+            ]);
 
-        return view('profile.receipts', ['receipts' => $receipts]);
+        return view('profile.receipts', [
+            'receipts' => $receipts,
+            'date' => $date,
+            'amount' => $amount,
+            'filterErrors' => $filterErrors,
+        ]);
     }
 
     public function download(Request $request, string $receipt): Response
