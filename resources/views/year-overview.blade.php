@@ -9,7 +9,7 @@
                 You Made An Impact!
             </h1>
 
-            <x-primary-button>
+            <x-primary-button id="open-recap-dialog">
                 Open Your Yearly Wrapped
             </x-primary-button>
         </div>
@@ -130,3 +130,5 @@
     </div>
 
 </main>
+
+@include('recap.recap-dialog')
