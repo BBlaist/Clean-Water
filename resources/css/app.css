@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url("https://use.typekit.net/llc5tva.css");
+@import "tailwindcss";
+
+body,
+.font-sans,
+.font-serif,
+.font-mono {
+    font-family: "proxima-nova", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+.bg-home-hero {
+    background-image: url('../../public/images/home/BackgroundHead.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.slide {
+    background: #1B425B;
+}
+
+.img-comp-slider {
+    position: absolute;
+    z-index: 9;
+    cursor: ew-resize;
+    /*set the appearance of the slider:*/
+    width: 40px;
+    height: 40px;
+    background-color: #2196F3;
+    opacity: 0.7;
+    border-radius: 50%;
+    touch-action: none;
+    transform: translate(-50%, -50%);
+}
