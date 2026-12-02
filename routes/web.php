@@ -3,10 +3,12 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+// Home / landing page
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -27,4 +29,12 @@ Route::middleware('auth')->group(function () {
         ->name('profile.receipts.download');
 });
 
-require __DIR__.'/auth.php';
+Route::get('/year-overview', function () {
+    return view('year-overview');
+})->name('year-overview');
+
+Route::get('/projects', function () {
+    return view('projects');
+})->name('projects');
+
+require __DIR__ . '/auth.php';
