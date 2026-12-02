@@ -1,3 +1,5 @@
+import { initComparisons } from './image-slider.js';
+
 const recapDialog = document.querySelector('dialog');
 //opening dialog
 document.querySelector('#open-recap-dialog').addEventListener('click', () => {
@@ -21,6 +23,7 @@ function showSlide(index) {
     currentSlide = index;
     previousButton.disabled = currentSlide === 0;
     nextButton.disabled = currentSlide === slides.length - 1;
+    initComparisons();
 }
 
 // click event listeners
@@ -37,6 +40,3 @@ document.addEventListener('keydown', (event) => {
 });
 //show first slide
 showSlide(0);
-
-initComparisons();
-

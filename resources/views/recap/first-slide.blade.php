@@ -1,4 +1,4 @@
-<div class="flex flex-col items-center justify-center text-white rounded-l size-96 bg-gray-400">
+<div class="slide flex flex-col items-center justify-center text-white rounded-l size-96 ">
     <h3>You were an ocean guardian</h3>
     <sub>Je hebt 13 keer gedoneerd afgelopen jaar!</sub>
     <svg width="333" height="319" viewBox="0 0 333 319" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
