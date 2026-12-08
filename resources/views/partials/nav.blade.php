@@ -18,7 +18,7 @@
             <div class="flex items-center gap-8">
                 <a href="{{ route('year-overview') }}" class="hover:underline">Yearly Recap</a>
                 <a href="#"
-                   class="bg-primary-blue hover:bg-primary-blue text-primary font-medium uppercase rounded-xl px-6 py-2 transition">
+                   class="bg-primary-blue hover:bg-[#2aaec6] text-primary font-medium uppercase rounded-xl px-6 py-2 transition">
                     Donate now
                 </a>
             </div>

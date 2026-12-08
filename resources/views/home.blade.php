@@ -9,11 +9,12 @@
         </div>
 
         <div class="mt-3 flex items-center gap-4">
-            <a href="#" class="bg-primary-blue hover:bg-primary-blue text-primary rounded-xl px-8 py-4 transition">
+            <a href="#"
+               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Yearly recap
             </a>
             <a href="#" id="donate"
-               class="bg-primary-blue hover:bg-primary-blue text-primary uppercase rounded-xl px-8 py-4 transition">
+               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Donate now
             </a>
         </div>
