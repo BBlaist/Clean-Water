@@ -40,51 +40,25 @@
             </section>
 
             <section class="mt-10 md:mt-16 space-y-10 md:space-y-16">
+                @foreach($projects as $project)
+                    <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
 
-                <article class="bg-[#051833] rounded-lg p-2 md:p-4 text-white">
-                    <div class="flex justify-between items-center">
-                        <h2 class="text-base md:text-2xl">Project Spain</h2>
-                        <span class="text-base md:text-xl">Donated ✓</span>
-                    </div>
+                        <img src="{{ asset($project->image_path) }}"
+                             alt="{{ $project->name }}"
+                             class="w-full md:w-1/2 object-cover">
 
-                    <div class="flex gap-2 md:gap-4">
-                        <img src="{{ asset('images/project-spain.jpg') }}"
-                             class="w-[43%] aspect-[5/4] object-cover rounded-md">
+                        <div class="p-6 md:p-10 flex flex-col justify-center">
+                            <h2 class="text-xl md:text-2xl mb-4">
+                                {{ $project->name }}
+                            </h2>
 
-                        <div class="flex flex-col justify-between flex-1 py-2">
-                            <p class="text-xs md:text-base leading-tight">
-                                Project Spain aims to reduce plastic pollution along Spain's coastline and protect
-                                marine
-                                ecosystems for a cleaner future.
+                            <p class="text-sm md:text-base">
+                                {{ $project->short_description }}
                             </p>
-
-                            <a href="#" class="bg-[#4DB3CA] rounded-lg py-2 mt-3 text-center text-xs md:text-base">
-                                Read more
-                            </a>
                         </div>
-                    </div>
-                </article>
 
-                <article class="bg-[#051833] rounded-lg p-2 md:p-4 text-white">
-                    <h2 class="text-base md:text-2xl">Project India</h2>
-
-                    <div class="flex gap-2 md:gap-4">
-                        <img src="{{ asset('images/project-india.jpeg') }}"
-                             class="w-[43%] aspect-[5/4] object-cover rounded-md">
-
-                        <div class="flex flex-col justify-between flex-1 py-2">
-                            <p class="text-xs md:text-base leading-tight">
-                                Project India focuses on removing plastic waste from rivers and waterways, preventing
-                                pollution from reaching the ocean and protecting local ecosystems.
-                            </p>
-
-                            <a href="#" class="bg-[#4DB3CA] rounded-lg py-2 mt-3 text-center text-xs md:text-base">
-                                Read more
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
+                    </article>
+                @endforeach
             </section>
         </main>
     </div>
