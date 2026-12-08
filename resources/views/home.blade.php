@@ -9,11 +9,11 @@
         </div>
 
         <div class="mt-3 flex items-center gap-4">
-            <a href="#" class="bg-primary-blue hover:bg-primary-blue text-white rounded-xl px-8 py-4 transition">
+            <a href="#" class="bg-primary-blue hover:bg-primary-blue text-primary rounded-xl px-8 py-4 transition">
                 Yearly recap
             </a>
             <a href="#" id="donate"
-               class="bg-primary-blue hover:bg-primary-blue text-white uppercase rounded-xl px-8 py-4 transition">
+               class="bg-primary-blue hover:bg-primary-blue text-primary uppercase rounded-xl px-8 py-4 transition">
                 Donate now
             </a>
         </div>
@@ -99,7 +99,7 @@
 
         </section>
 
-        <section class="bg-[#E3EBFF] text-[#053755] px-4 py-16">
+        <section class="bg-white-blue text-primary px-4 py-16">
             <div class="mx-auto max-w-screen-lg flex flex-col gap-16">
 
 
@@ -150,7 +150,7 @@
             </div>
 
             <a href="#"
-               class="mt-4 mb-6 bg-[#33c1d9] hover:bg-[#2aaec6] text-[#053755] rounded-xl px-8 py-4 transition">
+               class="mt-4 mb-6 bg-[#33c1d9] hover:bg-[#2aaec6] text-primary rounded-xl px-8 py-4 transition">
                 Our Mission
             </a>
 
