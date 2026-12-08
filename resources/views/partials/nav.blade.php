@@ -3,11 +3,11 @@
 
         {{-- Logo block --}}
         <a href="{{ route('home') }}" class="shrink-0 flex">
-            <x-application-logo class="h-full w-auto object-cover"/>
+            <x-nav-logo class="h-full w-auto object-cover"/>
         </a>
 
         {{-- Links --}}
-        <div class="flex flex-1 items-center justify-between px-8 text-[#053755] font-bold text-lg">
+        <div class="flex flex-1 items-center justify-between px-8 text-primary font-bold text-lg">
 
             {{-- Left --}}
             <div class="flex items-center gap-8">
@@ -18,7 +18,7 @@
             <div class="flex items-center gap-8">
                 <a href="{{ route('year-overview') }}" class="hover:underline">Yearly Recap</a>
                 <a href="#"
-                   class="bg-[#33c1d9] hover:bg-[#2aaec6] text-[#053755] font-medium uppercase rounded-xl px-6 py-2 transition">
+                   class="bg-primary-blue hover:bg-primary-blue text-primary font-medium uppercase rounded-xl px-6 py-2 transition">
                     Donate now
                 </a>
             </div>
