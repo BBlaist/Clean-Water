@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 
@@ -33,8 +34,7 @@ Route::get('/year-overview', function () {
     return view('year-overview');
 })->name('year-overview');
 
-Route::get('/projects', function () {
-    return view('projects');
-})->name('projects');
+Route::get('/projects', [ProjectController::class, 'index'])
+    ->name('projects');
 
 require __DIR__ . '/auth.php';
