@@ -53,12 +53,12 @@
 
                 <div>
                     <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">Donated</p>
+                    <p class="text-sm font-medium">{{ $donationCount }} Donations</p>
                 </div>
 
                 <div>
                     <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">Date</p>
+                    <p class="text-sm font-medium">€{{ $totalAmount }} Donated!</p>
                 </div>
 
                 <div>
