@@ -44,7 +44,7 @@
                     <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
 
                         <img src="{{ asset($project->image_path) }}"
-                             alt="{{ $project->name }}"
+                             alt="image of {{ $project->name }}"
                              class="w-full md:w-1/2 object-cover">
 
                         <div class="p-6 md:p-10 flex flex-col justify-center">
