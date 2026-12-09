@@ -16,21 +16,21 @@ let pageDonateHTML = `
     <input type="hidden" name="donation-method" id="donation-method">
 
     <div id="donation-type" class="flex flex-row">
-        <button id="donation-type-once" class="active">once</button>
-        <button id="donation-type-monthly">monthly</button>
+        <button type="button" id="donation-type-once" class="active">once</button>
+        <button type="button" id="donation-type-monthly">monthly</button>
     </div>
 
     <label for="donation-amount-set">a set amount</label>
     <div id="donation-amount-set" class="flex flex-row">
-        <button id="donation-amount-set-button0" class="bg-blue-50">
+        <button type="button" id="donation-amount-set-button0" class="bg-blue-50">
             <p>5,-</p>
             <p>x bottles</p>
         </button>
-        <button id="donation-amount-set-button1" class="bg-blue-50">
+        <button type="button" id="donation-amount-set-button1" class="bg-blue-50">
             <p>10,-</p>
             <p>x bottles</p>
         </button>
-        <button id="donation-amount-set-button2" class="bg-blue-50">
+        <button type="button" id="donation-amount-set-button2" class="bg-blue-50">
             <p>25,-</p>
             <p>x bottles</p>
         </button>
@@ -49,7 +49,7 @@ let pageDonateHTML = `
             <option value="project-3">project 3</option>
         </select>
     </div>
-    <button id="donation-donate-button" class="bg-cyan-500">Donate X one-time</button>
+    <button type="button" id="donation-donate-button" class="bg-cyan-500">Donate X one-time</button>
 </form>
 `
 let pagePaymentHTML = `
@@ -68,12 +68,12 @@ let pagePaymentHTML = `
     <input type="text" id="donation-email" name="donation-email">
     <label for="donation-method">Payment method</label>
     <div id="donation-method" class="flex flex-wrap">
-        <button id="donation-method0" class="bg-blue-50 m-1 p-1">paymethod0</button>
-        <button id="donation-method1" class="bg-blue-50 m-1 p-1">paymethod1</button>
-        <button id="donation-method2" class="bg-blue-50 m-1 p-1">paymethod2</button>
-        <button id="donation-method3" class="bg-blue-50 m-1 p-1">paymethod3</button>
+        <button type="button" id="donation-method0" class="bg-blue-50 m-1 p-1">paymethod0</button>
+        <button type="button" id="donation-method1" class="bg-blue-50 m-1 p-1">paymethod1</button>
+        <button type="button" id="donation-method2" class="bg-blue-50 m-1 p-1">paymethod2</button>
+        <button type="button" id="donation-method3" class="bg-blue-50 m-1 p-1">paymethod3</button>
     </div>
-    <button id="donation-payment-button" class="bg-cyan-500">Donate X one-time</button>
+    <button type="button" id="donation-payment-button" class="bg-cyan-500">Donate X one-time</button>
 </form>
 `
 let pageThanksHTML = `
@@ -173,11 +173,9 @@ function dialogHandler(e) {
     const tag = e.target.tagName
     switch (tag) {
         case('BUTTON'):
-            e.preventDefault()
             buttonHandler(e.target.id)
             break;
         case('P'): {
-            e.preventDefault()
             buttonHandler(e.target.parentElement.id)
             console.log(e.target.parentElement.id)
             break;
@@ -193,7 +191,6 @@ function dialogHandler(e) {
             break;
     }
 }
-
 //button handlers
 function buttonHandler(id) {
     switch (id) {
