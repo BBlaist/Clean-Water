@@ -126,6 +126,7 @@ let inputs = {
     method: ''
 }
 
+dialogElement.innerHTML = pageDonateHTML
 //the page handler
 function switchPage(pageName) {
     // validateInputs()
@@ -302,5 +303,19 @@ function updateInputs() {
 function writeInputs() {
     console.log('writing inputs')
     //if amount is one of the set ones don't write to the input on the donate page
+    switch(currentPage){
+        case('donate'):
+            pageElements.name.value
+            pageElements.email.value
+            pageElements.method.value
+            break;
+        case('payment'):
+            // pageElements.amount
+            // pageElements.project
+            console.log(pageElements.amount, pageElements.project)
+            break;
+        default:
+            console.log("currentPage doesn't work")
+    }
 }
 
