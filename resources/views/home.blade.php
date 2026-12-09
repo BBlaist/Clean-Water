@@ -8,13 +8,13 @@
             </h1>
         </div>
 
-        <div class="mt-3 flex items-center gap-4">
-            <a href="#"
-               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+        <div class="mt-3 mb-6 sm:mb-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <a href="{{ route('year-overview') }}"
+               class="w-full sm:w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Yearly recap
             </a>
             <a href="#" id="donate"
-               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+               class="w-full sm:w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Donate now
             </a>
         </div>

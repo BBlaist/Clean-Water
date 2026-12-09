@@ -9,7 +9,7 @@
             <p class="mt-3 text-sm leading-snug text-white">
                 Helping clean up the world's rivers and oceans, one project at a time.
             </p>
-            <a href="#"
+            <a href="#" id="donate"
                class="mt-5 inline-block rounded-xl bg-primary-blue px-6 py-2 font-medium uppercase text-primary transition hover:bg-[#2aaec6]">
                 Donate now
             </a>
@@ -44,3 +44,5 @@
         </div>
     </div>
 </footer>
+
+
