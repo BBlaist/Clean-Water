@@ -11,9 +11,9 @@ let pageDonateHTML = `
     <h2 id="donation-flow-payment">Payment</h2>
 </div>
 <form action="" class="flex flex-col">
-    <input type="hidden" name="donation-step" value="donate">
-    <input type="hidden" name="donation-name">
-    <input type="hidden" name="donation-email">
+    <input type="hidden" name="donation-name" id="donation-name">
+    <input type="hidden" name="donation-email" id="donation-email">
+    <input type="hidden" name="donation-method" id="donation-method">
 
     <div id="donation-type" class="flex flex-row">
         <button id="donation-type-once" class="active">once</button>
@@ -58,9 +58,9 @@ let pagePaymentHTML = `
     <h2 id="donation-flow-payment" class="active">Payment</h2>
 </div>
 <form action="" class="flex flex-col">
-    <input type="hidden" name="donation-step" value="payment">
-    <input type="hidden" name="donation-amount">
-    <input type="hidden" name="donation-project">
+    <input type="hidden" name="donation-frequency" id="donation-frequency">
+    <input type="hidden" name="donation-amount" id="donation-amount">
+    <input type="hidden" name="donation-project" id="donation-project">
 
     <label for="donation-name">Name</label>
     <input type="text" id="donation-name" name="donation-name">
@@ -121,15 +121,17 @@ let inputs = {
     name: '',
     email: '',
     amount: '',
-    frequency:'',
+    frequency:'once',
     project: '',
     method: ''
 }
 
+
 dialogElement.innerHTML = pageDonateHTML
+updatePageElements()
+
 //the page handler
 function switchPage(pageName) {
-    // validateInputs()
     updateInputs()
 
     //if inputs are not valid don't switch
@@ -163,7 +165,11 @@ function switchPage(pageName) {
 
 //the click handlers
 function dialogHandler(e) {
-    e.preventDefault()
+    updateInputs()
+    if (inputs.name !==''&&inputs.email !==''&&inputs.frequency !== ''&&inputs.amount !==''&&inputs.project!==''&&inputs.method!==''){
+        console.log('the inputs are there!!')
+        document.getElementById('donation-payment-button').type ='submit'
+    }
     const tag = e.target.tagName
     switch (tag) {
         case('BUTTON'):
@@ -194,9 +200,11 @@ function buttonHandler(id) {
         //the type: once or monthy
         case('donation-type-once'):
             radioButtonHandler(id)
+            inputs.frequency = 'once'
             break;
         case('donation-type-monthly'):
             radioButtonHandler(id)
+            inputs.frequency = 'monthly'
             break;
         //the set amounts for the amount input
         //change the input amount to the right amount based of the number in the id
@@ -232,9 +240,11 @@ function buttonHandler(id) {
         //going to payment page
         case('donation-donate-button'):
             switchPage('payment')
+            console.log(inputs)
             break;
         case('donation-payment-button'):
-            switchPage('thanks')
+            // switchPage('thanks')
+            console.log(inputs)
             break;
     }
 }
@@ -254,11 +264,16 @@ function updatePageElements() {
     pageElements = {
         //flow parts
         flow: {
+            parent: document.getElementById('donation-flow'),
             donate: document.getElementById('donation-flow-donate'),
             payment: document.getElementById('donation-flow-payment')
         },
         //donate page
-        type: document.getElementById('donation-type'),
+        type: {
+            parent: document.getElementById('donation-type'),
+            once: document.getElementById('donation-type-once'),
+            monthly: document.getElementById('donation-type-monthly')
+        },
         amount: {
             set: document.getElementById('donation-amount-set'),
             self: document.getElementById('donation-amount-self')
@@ -269,8 +284,8 @@ function updatePageElements() {
         //payment page
         name: document.getElementById('donation-name'),
         email: document.getElementById('donation-email'),
+        method: document.getElementById('donation-method'),
         paymentButton: document.getElementById('donation-payment-button')
-        //thanks page
     }
 }
 
@@ -286,6 +301,8 @@ function updateInputs() {
             inputs.project = pageElements.project.value
         }
     }
+    inputs.name = document.getElementById('donation-name').value
+    inputs.email= document.getElementById('donation-email').value
 
     //payment page
     if (currentPage === 'payment') {
@@ -308,11 +325,14 @@ function writeInputs() {
             pageElements.name.value
             pageElements.email.value
             pageElements.method.value
+            document.getElementById('donation-name').value = inputs.name
+            document.getElementById('donation-email').value = inputs.email
+            document.getElementById('donation-method').value = inputs.method
             break;
         case('payment'):
-            // pageElements.amount
-            // pageElements.project
-            console.log(pageElements.amount, pageElements.project)
+            document.getElementById('donation-amount').value= inputs.amount
+            document.getElementById('donation-project').value = inputs.project
+            document.getElementById('donation-frequency').value = inputs.frequency
             break;
         default:
             console.log("currentPage doesn't work")
