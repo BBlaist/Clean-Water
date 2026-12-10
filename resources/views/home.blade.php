@@ -4,12 +4,12 @@
 
         <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
             <h1 class="text-5xl font-normal leading-tight">
-                Help clean up<br>the world
+                Help clean up the world
             </h1>
         </div>
 
         <div class="mt-3 flex items-center gap-4">
-            <a href="#"
+            <a href="{{ route('year-overview') }}"
                class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Yearly recap
             </a>
@@ -92,12 +92,8 @@
                 This plastic has a devastating impact on marine wildlife and ecosystems. Plastics can persist for
                 many decades, continuously degrading into
                 microplastics. These can be ingested by wildlife and later enter the human food chain. Plastic
-                pollution is a global crisis requiring urgent action.</p>
+                pollution is a global crisis requiring urgent action.
             </p>
-
-            </div>
-
-
         </section>
 
         <section class="bg-white-blue text-primary px-4 py-16">
@@ -146,7 +142,7 @@
 
             <div class="w-full mt-6 max-w-md border-b-2 border-white pb-5 text-center">
                 <h2 class="text-5xl font-normal leading-tight">
-                    Want to find out<br>more?
+                    Want to find out more?
                 </h2>
             </div>
 
