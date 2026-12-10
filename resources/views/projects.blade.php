@@ -1,12 +1,11 @@
 <x-main-layout title="Projects">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <div class="min-h-screen bg-[#EDEDED] pb-10">
 
+    <div class="min-h-screen bg-[#EDEDED] pb-10">
         <img alt="Ocean with cleaning net" src="{{ asset('images/projects-banner.webp') }}"
              class="w-full h-[35vh] md:h-[65vh] object-cover">
 
         <main class="relative w-[70%] mx-auto -mt-[9vh] md:-mt-32">
-
             <section class="bg-white rounded-lg p-[9%] text-black">
                 <h1 class="text-lg md:text-2xl mb-2">
                     The Cleanup Project
@@ -42,7 +41,6 @@
             <section class="mt-10 md:mt-16 space-y-10 md:space-y-16">
                 @foreach($projects as $project)
                     <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
-
                         <img src="{{ asset($project->image_path) }}"
                              alt="image of {{ $project->name }}"
                              class="w-full md:w-1/2 object-cover">
@@ -55,8 +53,15 @@
                             <p class="text-sm md:text-base">
                                 {{ $project->short_description }}
                             </p>
-                        </div>
 
+                            @auth
+                                @if ($project->id === 1)
+                                    <p class="mt-4 self-start rounded-full bg-white-blue px-3 py-1 text-sm font-semibold text-primary">
+                                        You donated to this project
+                                    </p>
+                                @endif
+                            @endauth
+                        </div>
                     </article>
                 @endforeach
             </section>
