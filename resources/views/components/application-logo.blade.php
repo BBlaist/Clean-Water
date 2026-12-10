@@ -1,1 +1,1 @@
-<img src="{{ asset('images/logo/CleanWater_NavLogo.png') }}" alt="CleanWater logo" {{ $attributes }}>
+<img src="{{ asset('images/logo/CleanWater_Logo.svg') }}" alt="CleanWater logo" {{ $attributes }}>

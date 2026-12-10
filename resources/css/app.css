@@ -14,7 +14,21 @@ body,
 
 
 .bg-home-hero {
-    background-image: url('../../public/images/home/BackgroundHead.jpg');
+    background-image: url('../../public/images/home/Header.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.bg-home-divider {
+    background-image: url('../../public/images/home/Divider.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.bg-home-bottom {
+    background-image: url('../../public/images/home/Bottom.svg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -37,4 +51,29 @@ body,
     border-radius: 50%;
     touch-action: none;
     transform: translate(-50%, -50%);
+}
+
+
+.bg-primary-blue {
+    background-color: #34c2d9;
+}
+
+.bg-dark-blue {
+    background-color: #003755;
+}
+
+.bg-gray-blue {
+    background-color: #b3c3cb;
+}
+
+.bg-white-blue {
+    background-color: #E3EBFF;
+}
+
+.text-primary {
+    color: #053755;
+}
+
+.text-header {
+    color: #34c2d9;
 }
