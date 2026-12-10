@@ -16,7 +16,13 @@
 
             {{-- Right --}}
             <div class="flex items-center gap-8">
-                <a href="{{ route('year-overview') }}" class="hover:underline">Yearly Recap</a>
+                @auth
+                    <a href="{{ route('profile.edit') }}" class="hover:underline">Account</a>
+                    <a href="{{ route('year-overview') }}" class="hover:underline">Yearly Recap</a>
+                @else
+                    <a href="{{ route('login') }}" class="hover:underline">Log in</a>
+                @endauth
+
                 <a href="#"
                    class="bg-primary-blue hover:bg-[#2aaec6] text-primary font-medium uppercase rounded-xl px-6 py-2 transition">
                     Donate now
