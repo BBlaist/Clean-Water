@@ -22,7 +22,7 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        //
+        return view('projects.create');
     }
 
     /**
@@ -30,7 +30,17 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'short_description' => 'required|string|max:500',
+            'long_description' => 'required|string',
+            'location' => 'required|string|max:255',
+        ]);
+
+        Projects::create($validated);
+
+        return redirect()->route('projects.index')
+            ->with('success', 'Project successfully created.');
     }
 
     /**

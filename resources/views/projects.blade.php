@@ -39,6 +39,14 @@
             </section>
 
             <section class="mt-10 md:mt-16 space-y-10 md:space-y-16">
+                @auth
+                    <div class="mt-8 flex justify-end">
+                        <a href="{{ route('projects.create') }}"
+                           class="bg-primary text-white px-6 py-3 rounded-lg hover:opacity-80 transition">
+                            + Create project
+                        </a>
+                    </div>
+                @endauth
                 @foreach($projects as $project)
                     <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
                         <img src="{{ asset($project->image_path) }}"
