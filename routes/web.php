@@ -34,8 +34,14 @@ Route::middleware('auth')->group(function () {
 });
 
 
-
 Route::get('/projects', [ProjectController::class, 'index'])
     ->name('projects');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/projects/create', [ProjectController::class, 'create'])
+        ->name('projects.create');
+
+    Route::post('/projects', [ProjectController::class, 'store'])
+        ->name('projects.store');
+});
 require __DIR__ . '/auth.php';
