@@ -34,6 +34,14 @@ body,
     background-repeat: no-repeat;
 }
 
+.bg-turtles {
+    background-color: #04354B;
+    background-image: url('../../public/images/turtles-in-ocean.avif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position-y: 70%;
+}
+
 .bg-ocean {
     background-image: url('../../public/images/underwater-scene-tropical-seabed-with-reef.jpg');
     background-size: cover;

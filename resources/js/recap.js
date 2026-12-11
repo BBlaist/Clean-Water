@@ -27,6 +27,8 @@ function showSlide(index) {
     currentSlide = index;
     initComparisons();
 }
+//show first slide
+showSlide(0);
 
 // click event listeners
 nextButtons.forEach((button) => {
@@ -34,6 +36,19 @@ nextButtons.forEach((button) => {
 });
 previousButtons.forEach((button) => {
     button.addEventListener('click', () => showSlide(currentSlide - 1));
+});
+
+// arrow keys event listeners
+document.addEventListener('keydown', (event) => {
+    if (!recapDialog.open) {
+        return;
+    }
+
+    if (event.key === 'ArrowRight') {
+        showSlide(currentSlide + 1);
+    } else if (event.key === 'ArrowLeft') {
+        showSlide(currentSlide - 1);
+    }
 });
 
 document.querySelector('#share-impact').addEventListener('click', async () => {
@@ -63,18 +78,3 @@ document.querySelector('#share-impact').addEventListener('click', async () => {
         status.textContent = 'We could not share your impact. Please try again.';
     }
 });
-
-// arrow keys event listeners
-document.addEventListener('keydown', (event) => {
-    if (!recapDialog.open) {
-        return;
-    }
-
-    if (event.key === 'ArrowRight') {
-        showSlide(currentSlide + 1);
-    } else if (event.key === 'ArrowLeft') {
-        showSlide(currentSlide - 1);
-    }
-});
-//show first slide
-showSlide(0);
