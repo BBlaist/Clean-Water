@@ -34,9 +34,18 @@ body,
     background-repeat: no-repeat;
 }
 
+.bg-ocean {
+    background-image: url('../../public/images/underwater-scene-tropical-seabed-with-reef.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
-.slide {
-    background: #1B425B;
+.bg-clearwater {
+    background-image: url('../../public/images/clearwater.avif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .img-comp-slider {
