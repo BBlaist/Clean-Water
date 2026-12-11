@@ -23,7 +23,7 @@
                     <a href="{{ route('login') }}" class="hover:underline">Log in</a>
                 @endauth
 
-                <a href="#"
+                <a href="#" data-donate
                    class="bg-primary-blue hover:bg-[#2aaec6] text-primary font-medium uppercase rounded-xl px-6 py-2 transition">
                     Donate now
                 </a>

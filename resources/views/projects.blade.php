@@ -1,70 +1,92 @@
 <x-main-layout title="Projects">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <div class="min-h-screen bg-[#EDEDED] pb-10">
-        <img alt="Ocean with cleaning net" src="{{ asset('images/projects-banner.webp') }}"
-             class="w-full h-[35vh] md:h-[65vh] object-cover">
+    <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+        <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
+            <h1 class="text-5xl font-normal leading-tight">
+                Our projects
+            </h1>
+        </div>
 
-        <main class="relative w-[70%] mx-auto -mt-[9vh] md:-mt-32">
-            <section class="bg-white rounded-lg p-[9%] text-black">
-                <h1 class="text-lg md:text-2xl mb-2">
-                    The Cleanup Project
-                </h1>
+        <div class="mt-3 flex items-center gap-4">
+            <a href="{{ route('year-overview') }}"
+               class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                Yearly recap
+            </a>
+            <button type="button" data-donate
+                    class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                Donate now
+            </button>
+        </div>
+    </header>
 
-                <div class="text-xs md:text-base leading-tight space-y-4">
-                    <p>
-                        At CleanWater, we are committed to creating a cleaner and healthier future for our oceans.
-                        Through
-                        innovative technologies and sustainable solutions, our projects focus on removing plastic waste
-                        from
-                        oceans and rivers while preventing further pollution from reaching marine ecosystems.
-                    </p>
+    <main>
+        <section class="bg-water-light flex flex-col items-center justify-center px-4 py-8 text-primary">
+            <h2 class="text-xl font-bold mb-4 text-center">The Cleanup Project</h2>
 
-                    <p>
-                        From large-scale ocean cleanup operations to intercepting plastic in polluted rivers, every
-                        project
-                        contributes to protecting marine wildlife, restoring natural environments, and reducing the
-                        global
-                        impact of plastic pollution.
-                    </p>
+            <p class="w-full max-w-screen-lg pb-5 text-center">
+                At CleanWater, we are committed to creating a cleaner and healthier future for our oceans.
+                Through innovative technologies and sustainable solutions, our projects focus on removing
+                plastic waste from oceans and rivers while preventing further pollution from reaching marine
+                ecosystems.
+            </p>
+            <p class="w-full max-w-screen-lg pb-5 text-center mt-2">
+                From large-scale ocean cleanup operations to intercepting plastic in polluted rivers, every
+                project contributes to protecting marine wildlife, restoring natural environments, and
+                reducing the global impact of plastic pollution.
+            </p>
+            <p class="w-full max-w-screen-lg text-center mt-2">
+                Together with our supporters, partners, and local communities, we are working towards a future
+                where clean oceans are a reality. Every contribution makes a difference and brings us one step
+                closer to achieving our mission.
+            </p>
+        </section>
 
-                    <p>
-                        Together with our supporters, partners, and local communities, we are working towards a future
-                        where
-                        clean oceans are a reality. Every contribution makes a difference and brings us one step closer
-                        to
-                        achieving our mission.
-                    </p>
-                </div>
-            </section>
-
-            <section class="mt-10 md:mt-16 space-y-10 md:space-y-16">
+        <section class="bg-white-blue text-primary px-4 py-16">
+            <div class="mx-auto max-w-screen-lg grid gap-6 md:grid-cols-2">
                 @foreach($projects as $project)
-                    <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
+                    <article class="flex flex-col rounded-3xl bg-[#233a54] p-8 text-white">
                         <img src="{{ asset($project->image_path) }}"
                              alt="image of {{ $project->name }}"
-                             class="w-full md:w-1/2 object-cover">
+                             class="w-full h-48 object-cover rounded-2xl">
 
-                        <div class="p-6 md:p-10 flex flex-col justify-center">
-                            <h2 class="text-xl md:text-2xl mb-4">
-                                {{ $project->name }}
-                            </h2>
+                        <h2 class="mt-6 text-2xl font-bold">{{ $project->name }}</h2>
 
-                            <p class="text-sm md:text-base">
-                                {{ $project->short_description }}
-                            </p>
+                        <p class="mt-3 text-base leading-snug">
+                            {{ $project->short_description }}
+                        </p>
 
-                            @auth
-                                @if ($project->id === 1)
-                                    <p class="mt-4 self-start rounded-full bg-white-blue px-3 py-1 text-sm font-semibold text-primary">
-                                        You donated to this project
-                                    </p>
-                                @endif
-                            @endauth
-                        </div>
+                        @auth
+                            @if ($project->id === 1)
+                                <p class="mt-6 self-start rounded-xl bg-[#6dbed3] px-4 py-2 text-sm font-semibold text-[#233a54]">
+                                    You donated to this project
+                                </p>
+                            @endif
+                        @endauth
                     </article>
                 @endforeach
-            </section>
-        </main>
-    </div>
+            </div>
+        </section>
+
+        <section class="bg-home-bottom flex flex-col items-center justify-center px-4 py-12 text-white">
+            <div class="w-full mt-6 max-w-md border-b-2 border-white pb-5 text-center">
+                <h2 class="text-5xl font-normal leading-tight">
+                    Help us clean up
+                </h2>
+            </div>
+
+            <button type="button" data-donate
+                    class="mt-4 mb-6 bg-[#33c1d9] hover:bg-[#2aaec6] text-primary rounded-xl px-8 py-4 transition">
+                Donate now
+            </button>
+        </section>
+    </main>
+
+    @include('components.donation-popup')
+    <script>
+        const dialog = document.getElementById('donation-popup')
+        document.querySelectorAll('[data-donate]').forEach(btn => {
+            btn.addEventListener('click', () => dialog.showModal())
+        })
+    </script>
+
 </x-main-layout>

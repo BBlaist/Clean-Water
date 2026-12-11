@@ -77,3 +77,24 @@ body,
 .text-header {
     color: #34c2d9;
 }
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.page-fade {
+    animation: page-fade-in 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-fade {
+        animation: none;
+    }
+}

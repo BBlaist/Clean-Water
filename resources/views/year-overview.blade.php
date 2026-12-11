@@ -1,134 +1,116 @@
 <x-main-layout title="Year Overview">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <main class="min-h-screen bg-[#E3E9FC]">
 
-        <!-- Hero Section -->
-        <section class="relative flex min-h-80 items-center justify-center bg-[#04354B] bg-cover bg-center">
+    <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+        <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
+            <h1 class="text-5xl font-normal leading-tight">
+                You made an impact!
+            </h1>
+        </div>
 
-            <div class="rounded-xl bg-white/70 px-8 py-6 text-center backdrop-blur-sm">
-                <h1 class="mb-4 text-3xl font-bold text-[#229DB0] md:text-5xl">
-                    You Made An Impact!
-                </h1>
+        <div class="mt-3 flex items-center gap-4">
+            <button type="button" id="open-recap-dialog"
+                    class="bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                Open your yearly wrapped
+            </button>
+        </div>
+    </header>
 
-                <x-primary-button id="open-recap-dialog">
-                    Open Your Yearly Wrapped
-                </x-primary-button>
-            </div>
+    <main>
 
+        <!-- Donation Statistics (light) -->
+        <section class="bg-white-blue py-10">
+            <dl class="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 md:grid-cols-4">
+
+                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
+                    <dt class="text-5xl font-extrabold tracking-tight text-primary">{{ $donationCount }}</dt>
+                    <dd class="text-base leading-snug text-primary">Donations</dd>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
+                    <dt class="text-5xl font-extrabold tracking-tight text-primary">€{{ $totalAmount }}</dt>
+                    <dd class="text-base leading-snug text-primary">Donated!</dd>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
+                    <dt class="text-5xl font-extrabold tracking-tight text-primary"></dt>
+                    <dd class="text-base leading-snug text-primary">Single donations</dd>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
+                    <dt class="text-5xl font-extrabold tracking-tight text-primary"></dt>
+                    <dd class="text-base leading-snug text-primary">Monthly donations</dd>
+                </div>
+
+            </dl>
         </section>
 
-        <!-- Yearly Recap Content -->
-        <div class="mx-auto max-w-6xl space-y-6 px-6 py-10">
+        <!-- Impact Overview (dark band) -->
+        <section class="bg-home-divider flex flex-col items-center justify-center gap-6 px-4 py-10 text-white">
+            <div class="w-full max-w-md border-b-2 border-white pb-5 text-center">
+                <h2 class="text-3xl font-normal leading-tight">Your impact</h2>
+            </div>
 
-            <!-- Impact Overview -->
-            <section
-                class="flex flex-col items-center justify-between gap-6 rounded-2xl bg-gradient-to-br from-[#149DB4] via-[#103C60] to-[#04132D] p-8 text-white md:flex-row">
+            <p class="text-center text-sm font-medium"></p>
 
-                <div class="text-center md:text-left">
-                    <h2 class="text-2xl font-bold">
-                        Your Impact
-                    </h2>
-
-                    <p class="mt-1 text-sm font-medium"></p>
-                </div>
-
-                <div class="grid flex-1 grid-cols-3 gap-4 text-center">
-                    <div>
-                        <h3 class="text-xl font-bold"></h3>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl font-bold"></h3>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl font-bold"></h3>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- Donation Statistics -->
-            <section class="grid grid-cols-2 gap-6 rounded-2xl bg-[#041631] p-8 text-center text-white md:grid-cols-4">
-
+            <div class="grid w-full max-w-screen-lg grid-cols-1 gap-6 text-center sm:grid-cols-3">
                 <div>
-                    <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">{{ $donationCount }} Donations</p>
+                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
                 </div>
-
                 <div>
-                    <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">€{{ $totalAmount }} Donated!</p>
+                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
                 </div>
-
                 <div>
-                    <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">Single donations</p>
+                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
                 </div>
+            </div>
+        </section>
 
-                <div>
-                    <h3 class="text-2xl font-bold"></h3>
-                    <p class="text-sm font-medium">Monthly donations</p>
-                </div>
-
-            </section>
-
-            <!-- Monthly Overview -->
-            <section class="py-4">
+        <!-- Monthly Overview (light) -->
+        <section class="bg-white-blue text-primary px-4 py-16">
+            <div class="mx-auto max-w-screen-lg flex flex-col gap-16">
 
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-                    {{--                @foreach($donationsByMonth as $month => $donations)--}}
+                    {{-- @foreach($donationsByMonth as $month => $donations) --}}
 
-                    <article class="min-h-48 rounded-xl bg-[#04354B] p-6 text-white">
+                    <article class="min-h-48 rounded-2xl bg-white/60 p-6">
 
-                        <!-- Month Header -->
                         <header class="mb-5 text-center">
                             <h3 class="text-xl font-bold">
-                                {{--                                {{ $month }}--}}
+                                {{-- {{ $month }} --}}
                             </h3>
                         </header>
 
-                        <!-- Monthly Donations -->
                         <div class="space-y-4">
 
-                            {{--                            @foreach($donations as $donation)--}}
+                            {{-- @foreach($donations as $donation) --}}
 
                             <div class="flex items-center gap-4">
+                                <div class="h-12 w-16 shrink-0 rounded-xl bg-[#053755]/10"></div>
 
-                                <!-- Project Image -->
-                                <div class="h-12 w-16 shrink-0 rounded-md bg-gray-300">
-                                </div>
-
-                                <!-- Donation Details -->
                                 <div class="flex-1">
-                                    <h4 class="text-sm font-semibold underline">
-                                    </h4>
-
-                                    <p class="mt-1 text-xs font-medium">
-                                    </p>
+                                    <h4 class="text-sm font-semibold underline"></h4>
+                                    <p class="mt-1 text-xs font-medium"></p>
                                 </div>
-
                             </div>
 
-                            {{--                            @endforeach--}}
+                            {{-- @endforeach --}}
 
                         </div>
-
                     </article>
 
-                    {{--                @endforeach--}}
+                    {{-- @endforeach --}}
 
                 </div>
 
-            </section>
+                <!-- Previous Years -->
+                <section class="text-center">
+                    <!-- Year selection -->
+                </section>
 
-            <!-- Previous Years -->
-            <section class="text-center">
-                <!-- Year selection -->
-            </section>
-
-        </div>
+            </div>
+        </section>
 
     </main>
 
