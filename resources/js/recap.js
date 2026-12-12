@@ -1,21 +1,33 @@
 import { initComparisons } from './image-slider.js';
 
-const recapDialog = document.querySelector('dialog');
-//opening dialog
-document.querySelector('#open-recap-dialog').addEventListener('click', () => {
-    recapDialog.showModal();
-});
-//closing dialog
-document.querySelector('#close-recap-dialog').addEventListener('click', () => {
-    recapDialog.close();
-});
 
-// -----slide navigation-----
+//------- constants -------
+const recapDialog = document.querySelector('dialog');
 const slides = [...document.querySelectorAll('.recap-slide')];
 const nextButtons = document.querySelectorAll('.next-slide');
 const previousButtons = document.querySelectorAll('.previous-slide');
 let currentSlide = 0;
+showSlide(0);    //show first slide
 
+
+//------- event listeners -------
+document.querySelector('#open-recap-dialog').addEventListener('click', () => {
+    recapDialog.showModal();
+});
+document.querySelector('#close-recap-dialog').addEventListener('click', () => {
+    recapDialog.close();
+});
+nextButtons.forEach((button) => {
+    button.addEventListener('click', () => showSlide(currentSlide + 1));
+});
+previousButtons.forEach((button) => {
+    button.addEventListener('click', () => showSlide(currentSlide - 1));
+});
+document.addEventListener('keydown', (e) => keyNavHandler(e));
+document.querySelector('#share-impact').addEventListener('click',  () => shareHandler());
+
+
+//------- functions -------
 function showSlide(index) {
     if (index < 0 || index >= slides.length) {
         return;
@@ -27,45 +39,31 @@ function showSlide(index) {
     currentSlide = index;
     initComparisons();
 }
-//show first slide
-showSlide(0);
 
-// click event listeners
-nextButtons.forEach((button) => {
-    button.addEventListener('click', () => showSlide(currentSlide + 1));
-});
-previousButtons.forEach((button) => {
-    button.addEventListener('click', () => showSlide(currentSlide - 1));
-});
-
-// arrow keys event listeners
-document.addEventListener('keydown', (event) => {
+function keyNavHandler(e) {
     if (!recapDialog.open) {
         return;
     }
 
-    if (event.key === 'ArrowRight') {
+    if (e.key === 'ArrowRight') {
         showSlide(currentSlide + 1);
-    } else if (event.key === 'ArrowLeft') {
+    } else if (e.key === 'ArrowLeft') {
         showSlide(currentSlide - 1);
     }
-});
+}
 
-document.querySelector('#share-impact').addEventListener('click', async () => {
+async function shareHandler() {
     const shareData = {
         title: 'My Clean Water impact',
         text: 'Join me in helping clean our oceans!',
-        url: window.location.href,
+        files: [],
     };
     const status = document.querySelector('#share-impact-status');
 
     try {
         if (navigator.share) {
             await navigator.share(shareData);
-            status.textContent = 'Thanks for sharing your impact!';
-        } else if (navigator.clipboard) {
-            await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-            status.textContent = 'Your impact link has been copied.';
+            status.textContent = 'Thanks for sharing!';
         } else {
             status.textContent = 'Sharing is not supported in this browser.';
         }
@@ -77,4 +75,4 @@ document.querySelector('#share-impact').addEventListener('click', async () => {
         console.error('Could not share the Clean Water impact.', error);
         status.textContent = 'We could not share your impact. Please try again.';
     }
-});
+}
