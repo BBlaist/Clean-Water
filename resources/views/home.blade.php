@@ -146,9 +146,9 @@
                 </h2>
             </div>
 
-            <a href="#"
+            <a href="{{ route('projects') }}"
                class="mt-4 mb-6 bg-[#33c1d9] hover:bg-[#2aaec6] text-primary rounded-xl px-8 py-4 transition">
-                Our Mission
+                projects
             </a>
 
         </section>
