@@ -70,9 +70,9 @@
 
                     @foreach($projects as $project)
 
-                        <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row md:h-[320px]">
+                        <article class="bg-white rounded-lg overflow-hidden flex flex-col md:flex-row">
 
-                            <div class="w-full md:w-1/2 h-[220px] md:h-full shrink-0">
+                            <div class="w-full md:w-1/2 h-[220px] md:h-[380px] shrink-0">
 
                                 <img src="{{ asset($project->image_path) }}"
                                      alt="Image of {{ $project->name }}"
@@ -100,6 +100,32 @@
                                             You donated to this project
                                         </p>
                                     @endif
+                                @endauth
+                                @auth
+
+                                    <div class="flex flex-wrap items-center gap-3 mt-5">
+
+                                        <a href="{{ route('projects.edit', $project->id) }}"
+                                           class="px-5 py-2 rounded-lg bg-[#2DBBD0] text-[#003D56] text-sm font-medium hover:bg-[#24A9BD] transition">
+                                            Edit project
+                                        </a>
+
+                                        <form action="{{ route('projects.destroy', $project->id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Are you sure you want to delete this project?');">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="px-5 py-2 rounded-lg border border-red-500 text-red-600 text-sm font-medium hover:bg-red-50 transition cursor-pointer">
+                                                Delete project
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
                                 @endauth
 
                             </div>

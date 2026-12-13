@@ -43,5 +43,14 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects', [ProjectController::class, 'store'])
         ->name('projects.store');
+
+    Route::get('/projects/{id}/edit', [ProjectController::class, 'edit'])
+        ->name('projects.edit');
+
+    Route::put('/projects/{id}', [ProjectController::class, 'update'])
+        ->name('projects.update');
+
+    Route::delete('/projects/{id}', [ProjectController::class, 'destroy'])
+        ->name('projects.destroy');
 });
 require __DIR__ . '/auth.php';
