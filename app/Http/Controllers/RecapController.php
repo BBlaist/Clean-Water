@@ -19,7 +19,7 @@ class RecapController extends Controller
     }
 
     public function index() {
-        $donations = Donation::with('project')
+        $donations = Donation::with(['project', 'subscription'])
             ->where('user_id', auth()->id())
             ->get();
 
