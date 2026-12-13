@@ -62,16 +62,4 @@ class DonationController extends Controller
     {
         //
     }
-
-    public function getTotalDonations() {
-        $donations = Donation::where('user_id', auth()->user()->id)->get();
-
-        $donationCount = $donations->count();
-        $totalAmount = 0;
-        foreach($donations as $donation) {
-            $totalAmount += $donation->amount_cents / 100;
-        };
-
-        return view('year-overview', compact('donationCount', 'totalAmount'));
-    }
 }

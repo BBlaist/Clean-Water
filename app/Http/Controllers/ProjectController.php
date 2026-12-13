@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Projects;
+use App\Models\Project;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
@@ -10,7 +10,7 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Projects::all();
+        $projects = Project::all();
 
         return view('projects', compact('projects'));
     }
@@ -31,7 +31,7 @@ class ProjectController extends Controller
 
         $validated['image_path'] = 'images/projects-banner.webp';
 
-        Projects::query()->create($validated);
+        Project::query()->create($validated);
 
         return redirect()->route('projects')
             ->with('success', 'Project successfully created.');
@@ -44,14 +44,14 @@ class ProjectController extends Controller
 
     public function edit(string $id)
     {
-        $project = Projects::query()->findOrFail($id);
+        $project = Project::query()->findOrFail($id);
 
         return view('projects.edit', compact('project'));
     }
 
     public function update(Request $request, string $id)
     {
-        $project = Projects::query()->findOrFail($id);
+        $project = Project::query()->findOrFail($id);
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -85,7 +85,7 @@ class ProjectController extends Controller
 
     public function destroy(string $id)
     {
-        $project = Projects::query()->findOrFail($id);
+        $project = Project::query()->findOrFail($id);
 
         $imagePath = $project->image_path;
 

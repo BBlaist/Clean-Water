@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\DonationController;
+use App\Http\Controllers\RecapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ProjectController;
@@ -30,7 +30,7 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('receipt')
         ->name('profile.receipts.download');
 
-    Route::get('/year-overview', [DonationController::class, 'getTotalDonations'])->name('year-overview');
+    Route::get('/year-overview', [RecapController::class, 'index'])->name('year-overview');
 });
 
 

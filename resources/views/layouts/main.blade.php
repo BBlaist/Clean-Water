@@ -2,8 +2,7 @@
     'title' => 'Unknown'
 ])
 
-
-    <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -23,7 +22,6 @@
 <div class="page-fade">
     {{ $slot }}
 </div>
-
 
 @include('partials.footer')
 
