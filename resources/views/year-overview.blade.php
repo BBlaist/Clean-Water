@@ -1,117 +1,160 @@
+@props([
+    'totalAmount' => '—',
+    'donationCount' => '—',
+    'singleDonations' => '—',
+    'monthlyDonations' => '—',
+    'totalBottles' => '—',
+    'totalGrams' => '—',
+    'totalLiters' => '—',
+    '$months' => []
+])
+
 <x-main-layout title="Year Overview">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
-        <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
-            <h1 class="text-5xl font-normal leading-tight">
-                You made an impact!
-            </h1>
-        </div>
-
-        <div class="mt-3 flex items-center gap-4">
-            <button type="button" id="open-recap-dialog"
-                    class="bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
-                Open your yearly wrapped
-            </button>
-        </div>
-    </header>
-
-    <main>
-
-        <!-- Donation Statistics (light) -->
-        <section class="bg-white-blue py-10">
-            <dl class="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 md:grid-cols-4">
-
-                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary">{{ $donationCount }}</dt>
-                    <dd class="text-base leading-snug text-primary">Donations</dd>
-                </div>
-
-                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary">€{{ $totalAmount }}</dt>
-                    <dd class="text-base leading-snug text-primary">Donated!</dd>
-                </div>
-
-                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary"></dt>
-                    <dd class="text-base leading-snug text-primary">Single donations</dd>
-                </div>
-
-                <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/60 p-6 text-center">
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary"></dt>
-                    <dd class="text-base leading-snug text-primary">Monthly donations</dd>
-                </div>
-
-            </dl>
-        </section>
-
-        <!-- Impact Overview (dark band) -->
-        <section class="bg-home-divider flex flex-col items-center justify-center gap-6 px-4 py-10 text-white">
-            <div class="w-full max-w-md border-b-2 border-white pb-5 text-center">
-                <h2 class="text-3xl font-normal leading-tight">Your impact</h2>
+    <main class="min-h-screen bg-[#F1F7F8]">
+        <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+            <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
+                <h1 class="text-5xl font-normal leading-tight">
+                    Your yearly recap
+                </h1>
             </div>
 
-            <p class="text-center text-sm font-medium"></p>
-
-            <div class="grid w-full max-w-screen-lg grid-cols-1 gap-6 text-center sm:grid-cols-3">
-                <div>
-                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
-                </div>
-                <div>
-                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
-                </div>
-                <div>
-                    <h3 class="text-4xl font-extrabold tracking-tight"></h3>
-                </div>
+            <div class="mt-3 flex items-center gap-4">
+                <a href="#your-impact"
+                   class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                    Your impact
+                </a>
+                <button type="button" id="open-recap-dialog"
+                        class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                    Open recap
+                </button>
             </div>
-        </section>
+        </header>
 
-        <!-- Monthly Overview (light) -->
-        <section class="bg-white-blue text-primary px-4 py-16">
-            <div class="mx-auto max-w-screen-lg flex flex-col gap-16">
-
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-
-                    {{-- @foreach($donationsByMonth as $month => $donations) --}}
-
-                    <article class="min-h-48 rounded-2xl bg-white/60 p-6">
-
-                        <header class="mb-5 text-center">
-                            <h3 class="text-xl font-bold">
-                                {{-- {{ $month }} --}}
+        <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+            <section id="your-impact" class="scroll-mt-6 rounded-2xl border border-[#D9E7EA] bg-white p-5 shadow-sm sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-[#053755] sm:text-2xl">
+                        Your Impact
+                    </h2>
+                    <p class="mt-2 text-sm text-[#607783]">
+                        Thank you for helping communities access clean water.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 divide-y divide-[#D9E7EA] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    <div class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 first:sm:pl-0">
+                        <p class="text-sm font-medium text-[#607783]">Bottles collected</p>
+                        <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">{{ number_format($totalBottles) }}</h3>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2">
+                        <p class="text-sm font-medium text-[#607783]">Plastic removed</p>
+                        @if($totalGrams > 10000)
+                            <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                                {{ number_format($totalGrams / 1000, 1) }} <span class="text-base font-semibold">kg</span>
                             </h3>
-                        </header>
+                        @else
+                            <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                                {{ number_format($totalGrams) }} <span class="text-base font-semibold">g</span>
+                            </h3>
+                        @endif
+                    </div>
+                    <div class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 last:sm:pr-0">
+                        <p class="text-sm font-medium text-[#607783]">Water protected</p>
+                        <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">{{ number_format($totalLiters) }} <span class="text-base font-semibold">L</span></h3>
+                    </div>
+                </div>
+            </section>
 
-                        <div class="space-y-4">
-
-                            {{-- @foreach($donations as $donation) --}}
-
-                            <div class="flex items-center gap-4">
-                                <div class="h-12 w-16 shrink-0 rounded-xl bg-[#053755]/10"></div>
-
-                                <div class="flex-1">
-                                    <h4 class="text-sm font-semibold underline"></h4>
-                                    <p class="mt-1 text-xs font-medium"></p>
-                                </div>
-                            </div>
-
-                            {{-- @endforeach --}}
-
-                        </div>
-                    </article>
-
-                    {{-- @endforeach --}}
-
+            <section class="rounded-2xl bg-[#053755] p-5 text-white shadow-sm sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold sm:text-2xl">Your giving</h2>
+                    <p class="mt-2 text-sm text-white/75">A look at the support you gave this year.</p>
                 </div>
 
-                <!-- Previous Years -->
-                <section class="text-center">
-                    <!-- Year selection -->
-                </section>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                    <div class="rounded-xl bg-white/10 p-4 sm:p-5">
+                        <p class="text-xs font-medium text-white/75 sm:text-sm">Total donated</p>
+                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">
+                            €{{ number_format($totalAmount, 2) }}
+                        </h3>
+                    </div>
 
-            </div>
-        </section>
+                    <div class="rounded-xl bg-white/10 p-4 sm:p-5">
+                        <p class="text-xs font-medium text-white/75 sm:text-sm">Donations</p>
+                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">{{ number_format($donationCount) }}</h3>
+                    </div>
 
+                    <div class="rounded-xl bg-white/10 p-4 sm:p-5">
+                        <p class="text-xs font-medium text-white/75 sm:text-sm">One-time</p>
+                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">{{ number_format($singleDonations) }}</h3>
+                    </div>
+
+                    <div class="rounded-xl bg-white/10 p-4 sm:p-5">
+                        <p class="text-xs font-medium text-white/75 sm:text-sm">Monthly</p>
+                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">{{ number_format($monthlyDonations) }}</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-5">
+                <div>
+                    <h2 class="text-xl font-bold text-[#053755] sm:text-2xl">Your year, month by month</h2>
+                    <p class="mt-2 text-sm text-[#607783]">The projects you supported throughout the year.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                    @foreach($months as $month)
+                        <article class="rounded-2xl border border-[#D9E7EA] bg-white p-4 shadow-sm sm:p-5">
+                            <header class="mb-4 flex items-center justify-between gap-3 border-b border-[#E6EEF0] pb-3">
+                                <h3 class="text-lg font-bold text-[#053755] sm:text-xl">
+                                    {{ $month['name'] }}
+                                </h3>
+                                <span class="rounded-full bg-[#E3EBFF] px-3 py-1 text-xs font-semibold text-[#053755]">
+                                    {{ $month['donations']->count() }} {{ \Illuminate\Support\Str::plural('donation', $month['donations']->count()) }}
+                                </span>
+                            </header>
+
+                            <div class="space-y-3">
+                                @forelse($month['donations'] as $donation)
+                                    <div class="flex items-center gap-3 rounded-xl bg-[#F5F9FA] p-3">
+                                        <div class="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-[#D9E7EA]">
+                                            <img src="{{ asset($donation->project->image_path) }}"
+                                                 alt="{{ $donation->project->name }} project"
+                                                 class="h-full w-full object-cover">
+                                        </div>
+
+                                        <div class="min-w-0 flex-1">
+                                            <h4 class="truncate text-sm font-semibold text-[#053755]">
+                                                {{ $donation->project->name }}
+                                            </h4>
+
+                                            <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#607783]">
+                                                <span class="rounded-full bg-white px-2 py-1">
+                                                    @if($donation->subscription && $donation->subscription->frequency === '28')
+                                                        Monthly
+                                                    @else
+                                                        Single
+                                                    @endif
+                                                </span>
+                                                <span>
+                                                    €{{ number_format($donation->amount_cents / 100, 2) }}
+                                                </span>
+                                                <span class="text-[#159DB4]">
+                                                    {{ number_format(round($donation->amount_cents / 100 * 53.3)) }} bottles
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <p class="rounded-xl bg-[#F5F9FA] px-3 py-4 text-sm text-[#607783]">
+                                        No donations this month.
+                                    </p>
+                                @endforelse
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        </div>
     </main>
 
     @include('recap.recap-dialog')
