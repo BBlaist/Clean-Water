@@ -10,7 +10,9 @@ class Project extends Model
     protected $fillable = [
         'name',
         'short_description',
+        'description',
         'image_path',
+        'location',
     ];
 
     public function donation() :HasMany
