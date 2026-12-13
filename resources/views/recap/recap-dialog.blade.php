@@ -30,6 +30,8 @@
         <legend class="col-span-full mb-3 text-lg font-bold">Choose which slides to share:</legend>
     </fieldset>
 
+    <output id="output"></output>
+
     <div class="mt-4 flex justify-end gap-3">
         <button type="button" id="share-selected-slides"
             class="rounded-lg bg-[#159db4] px-4 py-2 font-semibold text-white transition hover:bg-[#087c93]">

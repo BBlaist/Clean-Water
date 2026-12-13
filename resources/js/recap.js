@@ -1,5 +1,5 @@
 import {initComparisons} from './image-slider.js';
-import { toBlob } from 'html-to-image';
+import {toBlob} from 'html-to-image';
 
 //------- constants -------
 const recapDialog = document.querySelector('dialog');
@@ -8,17 +8,14 @@ const nextButtons = document.querySelectorAll('.next-slide');
 const previousButtons = document.querySelectorAll('.previous-slide');
 let currentSlide = 0;
 showSlide(0);    //show first slide
-const shareData = {
-    title: 'My Clean Water impact',
-    text: 'Join me in helping clean our oceans!',
-    url: window.location.href
-};
 const shareBtn = document.querySelector('#share-impact');
 const shareStatus = document.querySelector('#share-impact-status');
 const shareDialog = document.querySelector('#shareDialog');
 const shareSelectedSlides = document.querySelector('#share-selected-slides')
 const closeShareDialog = document.querySelector('#closeShareDialog');
+const output = document.querySelector("#output");
 const slidePreviewUrls = [];
+let files = [];
 
 
 //------- event listeners -------
@@ -42,6 +39,7 @@ closeShareDialog.addEventListener('click', () => {
 shareDialog.addEventListener('close', () => {
     slidePreviewUrls.forEach((url) => URL.revokeObjectURL(url));
     slidePreviewUrls.length = 0;
+    files = [];
 
     document.querySelectorAll('#imagesSelect label').forEach((label) => {
         label.remove();
@@ -116,7 +114,7 @@ async function createSlideImages() {
 
 async function openSelectShareModal() {
     try {
-        const files = await createSlideImages();
+        files = await createSlideImages();
         const fieldset = document.querySelector('fieldset#imagesSelect');
         files.forEach((file, index) => {
             const label = document.createElement('label');
@@ -152,19 +150,38 @@ async function openSelectShareModal() {
 }
 
 async function shareHandler() {
+    const selectedCheckboxes = [...document.querySelectorAll('#imagesSelect input[name="selected_slides"]:checked')];
+    if (selectedCheckboxes.length === 0) {
+        output.textContent = 'Select at least one slide to share.';
+        return;
+    }
+
+    const selectedFiles = selectedCheckboxes.map((checkbox) => files[Number(checkbox.value)]);
+
     try {
-        if (navigator.share) {
-            await navigator.share(shareData);
-            shareStatus.textContent = 'Thanks for sharing!';
-        } else {
-            shareStatus.textContent = 'Sharing is not supported in this browser';
+        if (
+            !navigator.share ||
+            !navigator.canShare ||
+            !navigator.canShare({ files: selectedFiles })
+        ) {
+            output.textContent = 'Sharing files is not supported in this browser or device.';
+            return;
         }
+
+        output.textContent = '';
+        await navigator.share({
+            files: selectedFiles,
+            title: 'My Clean Water impact',
+            text: 'Join me in helping clean our oceans! And check out your own ocean wrapped!',
+            url: window.location.href,
+        });
+        shareStatus.textContent = 'Thanks for sharing!';
     } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') {
             return;
         }
 
         console.error('Could not share the Clean Water impact.', error);
-        shareStatus.textContent = 'We could not share your impact. Please try again.';
+        output.textContent = 'We could not share your impact. Please try again.';
     }
 }
