@@ -17,6 +17,14 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::view('/customer-support', 'customer-support')
+        ->can('access-customer-support')
+        ->name('customer-support.index');
+
+    Route::view('/admin', 'admin')
+        ->can('access-admin')
+        ->name('admin.index');
+
     Route::view('/profile', 'profile.account')->name('profile.edit');
     Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.settings');
     Route::get('/profile/receipts', [ReceiptController::class, 'index'])->name('profile.receipts');

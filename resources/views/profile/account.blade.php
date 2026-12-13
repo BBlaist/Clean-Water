@@ -72,6 +72,22 @@
                         <p class="text-[.75em] leading-[1.5] text-water-light text-opacity-70">
                             Update your name, email, and receipt details, or change your password.
                         </p>
+
+                        @can('access-customer-support')
+                            <a href="{{ route('customer-support.index') }}"
+                               class="mt-2 inline-flex min-h-9 items-center text-[.75em] font-semibold text-water-light
+                                      underline underline-offset-[.25em] hover:text-water-cyan
+                                      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+                                Customer support
+                            </a>
+                        @elsecan('access-admin')
+                            <a href="{{ route('admin.index') }}"
+                               class="mt-2 inline-flex min-h-9 items-center text-[.75em] font-semibold text-water-light
+                                      underline underline-offset-[.25em] hover:text-water-cyan
+                                      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+                                Admin
+                            </a>
+                        @endcan
                     </div>
 
                     <form method="POST" action="{{ route('logout') }}" class="shrink-0">
