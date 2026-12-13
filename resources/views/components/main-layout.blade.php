@@ -17,12 +17,27 @@
 
 
 </head>
-<body class="font-sans antialiased">
+<body>
 @include('partials.nav')
 
-{{ $slot }}
+<div class="page-fade">
+    {{ $slot }}
+</div>
 
 
-</body>
 @include('partials.footer')
+
+@include('components.donation-popup')
+<script>
+    const donationDialog = document.getElementById('donation-popup')
+    document.querySelectorAll('[data-donate]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault()
+            donationDialog.showModal()
+        })
+    })
+</script>
+</body>
+
+
 </html>
