@@ -1,3 +1,14 @@
+@props([
+    'totalAmount' => '—',
+    'donationCount' => '—',
+    'singleDonations' => '—',
+    'monthlyDonations' => '—',
+    'totalBottles' => '—',
+    'totalGrams' => '—',
+    'totalLiters' => '—',
+    '$months' => []
+])
+
 <x-main-layout title="Year Overview">
     <main class="min-h-screen bg-[#E3E9FC]">
         <section
@@ -28,15 +39,24 @@
                 </div>
                 <div class="flex flex-1 justify-evenly">
                     <div class="flex items-center gap-1">
-                        <h3 class="text-2xl font-bold sm:text-3xl">3000</h3>
+                        <h3 class="text-2xl font-bold sm:text-3xl">{{ $totalBottles }}</h3>
                         <p class="text-xs font-medium sm:text-sm">Bottles</p>
                     </div>
                     <div class="flex items-center gap-1">
-                        <h3 class="text-2xl font-bold sm:text-3xl">30 000</h3>
-                        <p class="text-xs font-medium sm:text-sm">Grams</p>
+                        @if($totalGrams > 10000)
+                            <h3 class="text-2xl font-bold sm:text-3xl">
+                                {{ $totalGrams / 1000 }}
+                            </h3>
+                            <p class="text-xs font-medium sm:text-sm">Kg's</p>
+                        @else
+                            <h3 class="text-2xl font-bold sm:text-3xl">
+                                {{ $totalGrams }}
+                            </h3>
+                            <p class="text-xs font-medium sm:text-sm">Grams</p>
+                        @endif
                     </div>
                     <div class="flex items-center gap-1">
-                        <h3 class="text-2xl font-bold sm:text-3xl">1500</h3>
+                        <h3 class="text-2xl font-bold sm:text-3xl">{{ $totalLiters }}</h3>
                         <p class="text-xs font-medium sm:text-sm">Liters</p>
                     </div>
                 </div>
@@ -45,7 +65,7 @@
             <section
                 class="grid grid-cols-2 gap-5 rounded-2xl bg-[#041631] p-6 text-center text-white shadow-lg sm:gap-6 sm:p-8 md:grid-cols-4">
                 <div class="flex flex-col justify-center gap-1">
-                    <h3 class="text-2xl font-bold sm:text-3xl">€{{ $totalAmount }}</h3>
+                    <h3 class="text-2xl font-bold sm:text-3xl">€ {{ $totalAmount }}</h3>
                     <p class="text-xs font-medium sm:text-sm">Donated</p>
                 </div>
 
@@ -55,49 +75,44 @@
                 </div>
 
                 <div class="flex flex-col justify-center gap-1">
-                    <h3 class="text-2xl font-bold sm:text-3xl">—</h3>
+                    <h3 class="text-2xl font-bold sm:text-3xl">{{ $singleDonations }}</h3>
                     <p class="text-xs font-medium sm:text-sm">Single donations</p>
                 </div>
 
                 <div class="flex flex-col justify-center gap-1">
-                    <h3 class="text-2xl font-bold sm:text-3xl">—</h3>
+                    <h3 class="text-2xl font-bold sm:text-3xl">{{ $monthlyDonations }}</h3>
                     <p class="text-xs font-medium sm:text-sm">Monthly donations</p>
                 </div>
             </section>
 
             <section class="py-2">
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-                    {{--                @foreach($donationsByMonth as $month => $donations)--}}
+                    @foreach($months as $month)
+                        <article class="min-h-40 rounded-xl bg-[#04354B] p-5 text-white shadow-md sm:min-h-48 sm:p-6">
+                            <header class="mb-5 text-center">
+                                <h3 class="text-lg font-bold sm:text-xl">
+                                    {{ $month['name'] }}
+                                </h3>
+                            </header>
 
-                    <article class="min-h-40 rounded-xl bg-[#04354B] p-5 text-white shadow-md sm:min-h-48 sm:p-6">
-                        <header class="mb-5 text-center">
-                            <h3 class="text-lg font-bold sm:text-xl">
-                                {{--                                {{ $month }}--}}
-                            </h3>
-                        </header>
+                            <div class="space-y-4">
+                                @foreach($month['donations'] as $donation)
+                                    <div class="flex items-center gap-4">
+                                        <div class="h-10 w-14 shrink-0 rounded-md bg-white/80 sm:h-12 sm:w-16">
+                                        </div>
 
-                        <div class="space-y-4">
-                            {{--                            @foreach($donations as $donation)--}}
+                                        <div class="flex-1">
+                                            <h4 class="text-sm font-semibold">
+                                            </h4>
 
-                            <div class="flex items-center gap-4">
-                                <div class="h-10 w-14 shrink-0 rounded-md bg-white/80 sm:h-12 sm:w-16">
-                                </div>
-
-                                <div class="flex-1">
-                                    <h4 class="text-sm font-semibold">
-                                    </h4>
-
-                                    <p class="mt-1 text-xs font-medium">
-                                    </p>
-                                </div>
-
+                                            <p class="mt-1 text-xs font-medium">
+                                            </p>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
-
-                            {{--                            @endforeach--}}
-                        </div>
-                    </article>
-
-                    {{--                @endforeach--}}
+                        </article>
+                    @endforeach
                 </div>
             </section>
 

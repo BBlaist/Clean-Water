@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Projects extends Model
+class Project extends Model
 {
     protected $fillable = [
         'name',
@@ -12,8 +13,8 @@ class Projects extends Model
         'image_path',
     ];
 
-    public function organization()
+    public function donation() :HasMany
     {
-        return $this->belongsTo(Organization::class);
+        return $this->hasMany(Donation::class);
     }
 }

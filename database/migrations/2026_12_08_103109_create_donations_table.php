@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Projects;
+use App\Models\Project;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Projects::class);
+            $table->foreignIdFor(Project::class);
             $table->foreignId('subscription_id')->nullable();
             $table->unsignedInteger('amount_cents');
             $table->timestamp('paid_at')->nullable();
