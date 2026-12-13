@@ -11,29 +11,27 @@
 
 <x-main-layout title="Year Overview">
     <main class="min-h-screen bg-[#F1F7F8]">
-        <section
-            class="bg-turtles flex min-h-72 items-center justify-center px-4 py-12 sm:min-h-96 sm:py-16">
-            <div class="w-full max-w-2xl rounded-2xl bg-white px-6 py-8 text-center shadow-xl sm:px-12 sm:py-10">
-                <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#159DB4]">
-                    Your year in giving
-                </p>
-                <h1 class="text-3xl font-bold tracking-tight text-[#053755] sm:text-5xl">
-                    You made an impact.
+        <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+            <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
+                <h1 class="text-5xl font-normal leading-tight">
+                    Your yearly recap
                 </h1>
-                <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#4C6572] sm:text-base">
-                    Every donation helped support cleaner oceans and healthier communities.
-                </p>
-
-                <x-primary-button
-                    id="open-recap-dialog"
-                    class="!mt-6 !rounded-lg !border-0 !bg-[#159DB4] !px-6 !py-3 !text-sm !font-semibold !normal-case !tracking-normal !text-white transition hover:!bg-[#087C93]">
-                    Open your yearly recap
-                </x-primary-button>
             </div>
-        </section>
+
+            <div class="mt-3 flex items-center gap-4">
+                <a href="#your-impact"
+                   class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                    Your impact
+                </a>
+                <button type="button" id="open-recap-dialog"
+                        class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                    Open recap
+                </button>
+            </div>
+        </header>
 
         <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-            <section class="rounded-2xl border border-[#D9E7EA] bg-white p-5 shadow-sm sm:p-8">
+            <section id="your-impact" class="scroll-mt-6 rounded-2xl border border-[#D9E7EA] bg-white p-5 shadow-sm sm:p-8">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-[#053755] sm:text-2xl">
                         Your Impact
