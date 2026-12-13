@@ -9,11 +9,8 @@ class Projects extends Model
     protected $fillable = [
         'name',
         'short_description',
+        'description',
         'image_path',
+        'location',
     ];
-
-    public function organization()
-    {
-        return $this->belongsTo(Organization::class);
-    }
 }

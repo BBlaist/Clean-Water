@@ -1,115 +1,173 @@
 <x-main-layout title="Create project">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <main class="min-h-screen bg-[#EDEDED] py-12">
+    <main class="min-h-screen bg-[#EDEDED] py-10 md:py-16">
 
-        <section class="w-[90%] md:w-[70%] mx-auto bg-white rounded-lg p-6 md:p-12">
+        <section class="w-[90%] max-w-4xl mx-auto">
 
-            <a href="{{ route('projects.index') }}"
-               class="text-primary hover:underline">
+            <a href="{{ route('projects') }}"
+               class="inline-block mb-6 text-sm font-medium text-[#003D56] hover:underline">
                 &larr; Back to projects
             </a>
 
-            <h1 class="text-2xl md:text-3xl mt-6 mb-2">
-                Create a new project
-            </h1>
+            <div class="bg-white rounded-lg p-6 md:p-10 shadow-sm">
 
-            <p class="text-gray-600 mb-8">
-                Add a new cleanup project to the website.
-            </p>
+                <header class="mb-8 pb-6 border-b border-gray-200">
+                    <h1 class="text-2xl md:text-3xl font-semibold text-[#003D56]">
+                        Create a new project
+                    </h1>
 
-            <form action="{{ route('projects.store') }}"
-                  method="POST"
-                  class="space-y-6">
+                    <p class="text-sm md:text-base text-gray-500 mt-2">
+                        Add a new cleanup project to the website.
+                    </p>
+                </header>
 
-                @csrf
+                <form action="{{ route('projects.store') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      class="space-y-6">
 
-                <div>
-                    <label for="name" class="block mb-2 font-medium">
-                        Project title
-                    </label>
+                    @csrf
 
-                    <input type="text"
-                           id="name"
-                           name="name"
-                           value="{{ old('name') }}"
-                           required
-                           class="w-full border-gray-300 rounded-lg"
-                           placeholder="Project name">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                    @error('name')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">
+                                Project title
+                            </label>
 
-                <div>
-                    <label for="location" class="block mb-2 font-medium">
-                        Location
-                    </label>
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   value="{{ old('name') }}"
+                                   maxlength="255"
+                                   required
+                                   placeholder="Project name"
+                                   class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#2DBBD0] focus:ring-[#2DBBD0]">
 
-                    <input type="text"
-                           id="location"
-                           name="location"
-                           value="{{ old('location') }}"
-                           required
-                           class="w-full border-gray-300 rounded-lg"
-                           placeholder="Country or city">
+                            @error('name')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    @error('location')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+                        <div>
+                            <label for="location" class="block mb-2 font-medium">
+                                Location
+                            </label>
 
-                <div>
-                    <label for="short_description" class="block mb-2 font-medium">
-                        Short description
-                    </label>
+                            <input type="text"
+                                   id="location"
+                                   name="location"
+                                   value="{{ old('location') }}"
+                                   maxlength="255"
+                                   required
+                                   placeholder="Country or city"
+                                   class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#2DBBD0] focus:ring-[#2DBBD0]">
 
-                    <textarea id="short_description"
-                              name="short_description"
-                              rows="3"
-                              maxlength="500"
-                              required
-                              class="w-full border-gray-300 rounded-lg"
-                              placeholder="A short introduction to the project">{{ old('short_description') }}</textarea>
+                            @error('location')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    @error('short_description')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+                    </div>
 
-                <div>
-                    <label for="long_description" class="block mb-2 font-medium">
-                        Long description
-                    </label>
+                    <div>
+                        <label for="short_description" class="block mb-2 font-medium">
+                            Short description
+                        </label>
 
-                    <textarea id="long_description"
-                              name="long_description"
-                              rows="10"
-                              required
-                              class="w-full border-gray-300 rounded-lg"
-                              placeholder="Write the full project description">{{ old('long_description') }}</textarea>
+                        <p class="text-sm text-gray-500 mb-3">
+                            A brief introduction displayed on the projects page.
+                        </p>
 
-                    @error('long_description')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+                        <textarea id="short_description"
+                                  name="short_description"
+                                  rows="3"
+                                  maxlength="255"
+                                  required
+                                  placeholder="Write a short introduction..."
+                                  class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#2DBBD0] focus:ring-[#2DBBD0]">{{ old('short_description') }}</textarea>
 
-                <div class="flex justify-end gap-4">
+                        @error('short_description')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                    <a href="{{ route('projects.index') }}"
-                       class="px-6 py-3 rounded-lg border border-gray-300">
-                        Cancel
-                    </a>
+                    <div>
+                        <label for="description" class="block mb-2 font-medium">
+                            Long description
+                        </label>
 
-                    <button type="submit"
-                            class="bg-primary text-white px-6 py-3 rounded-lg hover:opacity-80">
-                        Create project
-                    </button>
+                        <p class="text-sm text-gray-500 mb-3">
+                            Describe the project, its purpose and environmental impact.
+                        </p>
 
-                </div>
+                        <textarea id="description"
+                                  name="description"
+                                  rows="8"
+                                  maxlength="255"
+                                  required
+                                  placeholder="Write the full project description..."
+                                  class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-[#2DBBD0] focus:ring-[#2DBBD0]">{{ old('description') }}</textarea>
 
-            </form>
+                        @error('description')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="image" class="block mb-2 font-medium">
+                            Project image
+                        </label>
+
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 p-6">
+
+                            <input type="file"
+                                   id="image"
+                                   name="image"
+                                   accept="image/jpeg,image/png,image/webp"
+                                   required
+                                   aria-describedby="image-help"
+                                   class="block w-full text-sm text-gray-600
+                                          file:mr-4
+                                          file:py-2
+                                          file:px-5
+                                          file:rounded-md
+                                          file:border-0
+                                          file:bg-[#2DBBD0]
+                                          file:text-[#003D56]
+                                          file:font-semibold
+                                          file:cursor-pointer
+                                          hover:file:bg-[#24A9BD]">
+
+                            <p id="image-help" class="text-sm text-gray-500 mt-3">
+                                JPG, PNG or WEBP. Maximum file size: 5 MB.
+                            </p>
+
+                        </div>
+
+                        @error('image')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-6 border-t border-gray-200">
+
+                        <a href="{{ route('projects') }}"
+                           class="text-center px-6 py-3 rounded-lg border border-gray-300 text-[#003D56] hover:bg-gray-100 transition">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="px-6 py-3 rounded-lg bg-[#2DBBD0] text-[#003D56] font-semibold hover:bg-[#24A9BD] transition cursor-pointer">
+                            Create project
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
 
         </section>
 
