@@ -10,9 +10,18 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::all();
+        $donatedIds = auth()->check()
+            ? auth()->user()->donations()
+                ->whereNotNull('paid_at')
+                ->pluck('projects_id')
+                ->unique()
+                ->all()
+            : [];
 
-        return view('projects', compact('projects'));
+        return view('projects', [
+            'projects' => Project::all(),
+            'donatedIds' => $donatedIds,
+        ]);
     }
 
     public function create()
@@ -100,4 +109,6 @@ class ProjectController extends Controller
         return redirect()->route('projects')
             ->with('success', 'Project successfully deleted.');
     }
+
+
 }

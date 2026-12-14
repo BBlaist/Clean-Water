@@ -15,8 +15,9 @@ class Project extends Model
         'location',
     ];
 
-    public function donation() :HasMany
+
+    public function donations()
     {
-        return $this->hasMany(Donation::class);
+        return $this->hasMany(Donation::class, 'projects_id');
     }
 }

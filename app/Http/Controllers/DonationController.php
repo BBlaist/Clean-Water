@@ -3,63 +3,63 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
-use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class DonationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function yearOverview()
     {
-        //
-    }
+        $year = now()->year;
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        // alle betaalde donaties van deze gebruiker dit jaar, met project erbij
+        $donations = auth()->user()->donations()
+            ->paidInYear($year)
+            ->with('project')
+            ->orderBy('paid_at')
+            ->get();
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        $totalCents = (int)$donations->sum('amount_cents');
+        $totalBottles = Donation::bottlesFor($totalCents);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Donation $donation)
-    {
-        //
-    }
+        // 12 maanden, elk met de donaties van die maand
+        $months = collect(range(1, 12))->map(fn($m) => [
+            'name' => Carbon::create($year, $m, 1)->translatedFormat('F'),
+            'donations' => $donations->filter(fn($d) => $d->paid_at->month === $m)->values(),
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Donation $donation)
-    {
-        //
-    }
+        // per project, voor de recap-slides
+        $perProject = $donations->groupBy('projects_id')
+            ->map(function ($group) use ($totalCents) {
+                $cents = (int)$group->sum('amount_cents');
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Donation $donation)
-    {
-        //
-    }
+                return [
+                    'project' => $group->first()->project,
+                    'bottles' => Donation::bottlesFor($cents),
+                    'percent' => $totalCents > 0 ? (int)round($cents / $totalCents * 100) : 0,
+                ];
+            })
+            ->sortByDesc('bottles')
+            ->values();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Donation $donation)
-    {
-        //
+        $communityCents = (int)Donation::paidInYear($year)->sum('amount_cents');
+
+        return view('year-overview', [
+            // pagina
+            'totalAmount' => $totalCents / 100,
+            'donationCount' => $donations->count(),
+            'singleDonations' => $donations->whereNull('subscription_id')->count(),
+            'monthlyDonations' => $donations->whereNotNull('subscription_id')->count(),
+            'totalBottles' => $totalBottles,
+            'totalGrams' => $totalBottles * Donation::GRAMS_PER_BOTTLE,
+            'totalLiters' => $totalBottles * Donation::LITERS_PER_BOTTLE,
+            'months' => $months,
+
+            // recap-dialog
+            'recapYear' => $year,
+            'recapBottles' => $totalBottles,
+            'topProject' => $perProject->first(),
+            'recapProjects' => $perProject->take(3),
+            'communityBottles' => Donation::bottlesFor($communityCents),
+        ]);
     }
 }

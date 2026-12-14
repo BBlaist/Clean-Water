@@ -6,6 +6,7 @@ use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DonationController;
 
 
 // Home / landing page
@@ -38,7 +39,9 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('receipt')
         ->name('profile.receipts.download');
 
-    Route::get('/year-overview', [RecapController::class, 'index'])->name('year-overview');
+    Route::get('/year-overview', [DonationController::class, 'yearOverview'])
+        ->middleware('auth')
+        ->name('year-overview');
 });
 
 

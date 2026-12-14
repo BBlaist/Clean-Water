@@ -56,31 +56,32 @@
                         </p>
 
                         @auth
-                            @if ($project->id === 1)
+                            @if (in_array($project->id, $donatedIds))
                                 <p class="mt-6 self-start rounded-xl bg-[#6dbed3] px-4 py-2 text-sm font-semibold text-[#233a54]">
                                     You donated to this project
                                 </p>
                             @endif
-
-                            <div class="flex flex-wrap items-center gap-3 mt-5">
-                                <a href="{{ route('projects.edit', $project->id) }}"
-                                   class="px-5 py-2 rounded-lg bg-[#2DBBD0] text-[#003D56] text-sm font-medium hover:bg-[#24A9BD] transition">
-                                    Edit project
-                                </a>
-
-                                <form action="{{ route('projects.destroy', $project->id) }}"
-                                      method="POST"
-                                      onsubmit="return confirm('Are you sure you want to delete this project?');">
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit"
-                                            class="px-5 py-2 rounded-lg border border-red-500 text-red-600 text-sm font-medium hover:bg-red-50 transition cursor-pointer">
-                                        Delete project
-                                    </button>
-                                </form>
-                            </div>
                         @endauth
+
+                        <div class="flex flex-wrap items-center gap-3 mt-5">
+                            <a href="{{ route('projects.edit', $project->id) }}"
+                               class="px-5 py-2 rounded-lg bg-[#2DBBD0] text-[#003D56] text-sm font-medium hover:bg-[#24A9BD] transition">
+                                Edit project
+                            </a>
+
+                            <form action="{{ route('projects.destroy', $project->id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this project?');">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                        class="px-5 py-2 rounded-lg border border-red-500 text-red-600 text-sm font-medium hover:bg-red-50 transition cursor-pointer">
+                                    Delete project
+                                </button>
+                            </form>
+                        </div>
+                     
                     </article>
                 @endforeach
             </div>
