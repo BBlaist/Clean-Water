@@ -67,7 +67,7 @@ class DonationController extends Controller
             ]);
         }
 
-        return back();
+        return back()->with('donation_success', true);
     }
 
     /**

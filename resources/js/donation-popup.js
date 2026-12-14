@@ -57,7 +57,13 @@ let inputs = {
 }
 
 
-renderPage('donate');
+if (dialogElement.dataset.donationSuccess === '1') {
+    currentPage = 'thanks';
+    renderPage('thanks');
+    dialogElement.showModal();
+} else {
+    renderPage('donate');
+}
 
 //the page handler
 function switchPage(pageName) {
@@ -93,6 +99,10 @@ function switchPage(pageName) {
 
 //the click handlers
 function dialogHandler(e) {
+    if (currentPage === 'thanks') {
+        return
+    }
+
     updateInputs()
     if (inputs.name !==''&&inputs.email !==''&&inputs.frequency !== ''&&inputs.amount !==''&&inputs.project!==''&&inputs.method!==''){
         console.log('the inputs are there!!')
@@ -263,4 +273,3 @@ function writeInputs() {
             console.log("currentPage doesn't work")
     }
 }
-
