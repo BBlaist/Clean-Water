@@ -64,9 +64,9 @@
                     </p>
                 </div>
                 <select name="donation-project" id="donation-project" class="donation-input">
-                    <option value="project-1">Project 1</option>
-                    <option value="project-2">Project 2</option>
-                    <option value="project-3">Project 3</option>
+                    @foreach ($projects as $project)
+                        <option value="{{ $project->id }}">{{ $project->name }}</option>
+                    @endforeach
                 </select>
             </div>
         </div>

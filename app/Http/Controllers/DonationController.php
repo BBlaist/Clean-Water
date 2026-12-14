@@ -33,7 +33,7 @@ class DonationController extends Controller
         $validated = $request->validate([
             "donation-frequency" => "required|in:once,monthly",
             "donation-amount" => "required|numeric",
-//            "donation-project" => "required|numeric",
+            "donation-project" => "required|integer|exists:projects,id",
             "donation-name" => "required|string",
             "donation-email" => "required|email",
         ]);
@@ -45,7 +45,7 @@ class DonationController extends Controller
             //single donation
             Donation::create([
                 'user_id' => auth()->id(),
-                'project_id' => 1,
+                'project_id' => $validated['donation-project'],
                 'amount_cents' => $amountCents,
                 'name' => $validated['donation-name'],
                 'email' => $validated['donation-email'],
@@ -59,7 +59,7 @@ class DonationController extends Controller
 
             Donation::create([
                 'user_id' => auth()->id(),
-                'project_id' => 1,
+                'project_id' => $validated['donation-project'],
                 'subscription_id' => $subscription->id,
                 'amount_cents' => $amountCents,
                 'name' => $validated['donation-name'],
