@@ -7,14 +7,15 @@ use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
-
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 // Home / landing page
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+Route::get('/dashboard', function (Request $request): RedirectResponse {
+    return redirect()->route('profile.edit', $request->query());
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
