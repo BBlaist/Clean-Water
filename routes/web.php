@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\RecapController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 
@@ -14,13 +17,48 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::view('/customer-support', 'customer-support')
+        ->can('access-customer-support')
+        ->name('customer-support.index');
+
+    Route::view('/admin', 'admin')
+        ->can('access-admin')
+        ->name('admin.index');
+
+    Route::view('/profile', 'profile.account')->name('profile.edit');
+    Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.settings');
+    Route::get('/profile/receipts', [ReceiptController::class, 'index'])->name('profile.receipts');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::patch('/profile/receipt-details', [ProfileController::class, 'updateReceiptDetails'])
+        ->name('profile.receipt-details.update');
+
+    Route::get('/profile/receipts/{receipt}/download', [ReceiptController::class, 'download'])
+        ->whereNumber('receipt')
+        ->name('profile.receipts.download');
+
+    Route::get('/year-overview', [RecapController::class, 'index'])->name('year-overview');
 });
 
-Route::get('/year-overview', function () {
-    return view('year-overview');
-})->name('year-overview');
 
+Route::get('/projects', [ProjectController::class, 'index'])
+    ->name('projects');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/projects/create', [ProjectController::class, 'create'])
+        ->name('projects.create');
+
+    Route::post('/projects', [ProjectController::class, 'store'])
+        ->name('projects.store');
+
+    Route::get('/projects/{id}/edit', [ProjectController::class, 'edit'])
+        ->name('projects.edit');
+
+    Route::put('/projects/{id}', [ProjectController::class, 'update'])
+        ->name('projects.update');
+
+    Route::delete('/projects/{id}', [ProjectController::class, 'destroy'])
+        ->name('projects.destroy');
+});
 require __DIR__ . '/auth.php';

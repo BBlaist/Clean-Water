@@ -3,84 +3,14 @@
 //things that need to be done here:
 //-going back to donate from payment
 
+//replaced cursed html in string, with blade templates/partials
+const popupContent = document.getElementById('donation-popup-content')
+function renderPage(page) {
+    const template = document.getElementById(`donation-${page}-template`)
 
-//the cursed html in variables, the place for styling too :3
-let pageDonateHTML = `
-<div id="donation-flow" class="flex flex-row">
-    <h2 id="donation-flow-donate" class="active">Donate</h2>
-    <h2 id="donation-flow-payment">Payment</h2>
-</div>
-<form action="" class="flex flex-col">
-    <input type="hidden" name="donation-name" id="donation-name">
-    <input type="hidden" name="donation-email" id="donation-email">
-    <input type="hidden" name="donation-method" id="donation-method">
-
-    <div id="donation-type" class="flex flex-row">
-        <button type="button" id="donation-type-once" class="active">once</button>
-        <button type="button" id="donation-type-monthly">monthly</button>
-    </div>
-
-    <label for="donation-amount-set">a set amount</label>
-    <div id="donation-amount-set" class="flex flex-row">
-        <button type="button" id="donation-amount-set-button0" class="bg-blue-50">
-            <p>5,-</p>
-            <p>x bottles</p>
-        </button>
-        <button type="button" id="donation-amount-set-button1" class="bg-blue-50">
-            <p>10,-</p>
-            <p>x bottles</p>
-        </button>
-        <button type="button" id="donation-amount-set-button2" class="bg-blue-50">
-            <p>25,-</p>
-            <p>x bottles</p>
-        </button>
-    </div>
-    <label for="donation-amount-self"> a self-set amount</label>
-    <input type="text" name="donation-amount" id="donation-amount-self" class="bg-blue-50">
-
-
-    <label for="impact">impact</label>
-    <div id="donation-impact" class="bg-blue-50">
-        <p>x bottles, x gram, x m2</p>
-        <p>project name, image, short description</p>
-        <select name="donation-project" id="donation-project">
-            <option value="project-1">project 1</option>
-            <option value="project-2">project 2</option>
-            <option value="project-3">project 3</option>
-        </select>
-    </div>
-    <button type="button" id="donation-donate-button" class="bg-cyan-500">Donate X one-time</button>
-</form>
-`
-let pagePaymentHTML = `
-<div id="donation-flow" class="flex flex-row">
-    <h2 id="donation-flow-donate">Donate</h2>
-    <h2 id="donation-flow-payment" class="active">Payment</h2>
-</div>
-<form action="" class="flex flex-col">
-    <input type="hidden" name="donation-frequency" id="donation-frequency">
-    <input type="hidden" name="donation-amount" id="donation-amount">
-    <input type="hidden" name="donation-project" id="donation-project">
-
-    <label for="donation-name">Name</label>
-    <input type="text" id="donation-name" name="donation-name">
-    <label for="donation-email">Email</label>
-    <input type="text" id="donation-email" name="donation-email">
-    <label for="donation-method">Payment method</label>
-    <div id="donation-method" class="flex flex-wrap">
-        <button type="button" id="donation-method0" class="bg-blue-50 m-1 p-1">paymethod0</button>
-        <button type="button" id="donation-method1" class="bg-blue-50 m-1 p-1">paymethod1</button>
-        <button type="button" id="donation-method2" class="bg-blue-50 m-1 p-1">paymethod2</button>
-        <button type="button" id="donation-method3" class="bg-blue-50 m-1 p-1">paymethod3</button>
-    </div>
-    <button type="button" id="donation-payment-button" class="bg-cyan-500">Donate X one-time</button>
-</form>
-`
-let pageThanksHTML = `
-<h3>Thanks for contributing</h3>
-<p>x bottles, x gram, x m2</p>
-<p>project name</p>
-`
+    popupContent.replaceChildren(template.content.cloneNode(true))
+    updatePageElements()
+}
 
 //the set amounts per set amount button
 const amounts = [5, 10, 25]
@@ -127,8 +57,7 @@ let inputs = {
 }
 
 
-dialogElement.innerHTML = pageDonateHTML
-updatePageElements()
+renderPage('donate');
 
 //the page handler
 function switchPage(pageName) {
@@ -139,27 +68,26 @@ function switchPage(pageName) {
         case('donate'):
             //validate the existence of the values from this page
             if (inputs.name && inputs.email) {
-                dialogElement.innerHTML = pageDonateHTML
+                renderPage('donate')
                 currentPage = pageName
             }
             break;
         case('payment'):
             //validate the existence of the values from this page
             if (inputs.amount && inputs.project) {
-                dialogElement.innerHTML = pagePaymentHTML
+                renderPage('payment')
                 currentPage = pageName
             }
             break;
         case('thanks'):
             if (inputs.email && inputs.name) {
-                dialogElement.innerHTML = pageThanksHTML
+                renderPage('thanks')
                 currentPage = pageName
             }
             break;
         default:
             dialogElement.innerHTML = "something went wrong with the given pagename"
     }
-    updatePageElements()
     writeInputs()
 }
 
