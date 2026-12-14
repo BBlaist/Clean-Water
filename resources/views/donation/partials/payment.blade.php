@@ -1,4 +1,15 @@
 <section class="grid gap-6 p-6 pt-16 sm:gap-7 sm:p-8 sm:pt-16">
+    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
+        <button type="button" id="donation-back-button"
+                class="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-water-ink/70 transition hover:bg-water-light hover:text-water-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-ink"
+                aria-label="Go back to donation details">
+            Go Back
+        </button>
+        <h2 id="donation-flow-donate">1. Donate</h2>
+        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
+        <h2 id="donation-flow-payment" class="active">2. Payment</h2>
+    </div>
+
     <header class="grid gap-2">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-water-cyan">Almost there</p>
         <h1 id="donation-title" class="font-poppins text-2xl font-semibold leading-tight text-water-ink sm:text-3xl">
@@ -6,12 +17,6 @@
         </h1>
         <p class="text-sm leading-relaxed text-water-ink/70">Add your details and choose how to pay.</p>
     </header>
-
-    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
-        <h2 id="donation-flow-donate">1. Donate</h2>
-        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
-        <h2 id="donation-flow-payment" class="active">2. Payment</h2>
-    </div>
 
     <form method="POST" action="{{ route('donation.store') }}" class="grid gap-5">
         @csrf

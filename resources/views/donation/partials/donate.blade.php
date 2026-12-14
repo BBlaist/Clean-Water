@@ -1,4 +1,10 @@
 <section class="grid gap-6 p-6 pt-16 sm:gap-7 sm:p-8 sm:pt-16">
+    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
+        <h2 id="donation-flow-donate" class="active">1. Donate</h2>
+        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
+        <h2 id="donation-flow-payment">2. Payment</h2>
+    </div>
+
     <header class="grid gap-2">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-water-cyan">Make a difference</p>
         <h1 id="donation-title" class="font-poppins text-2xl font-semibold leading-tight text-water-ink sm:text-3xl">
@@ -8,12 +14,6 @@
             Your support helps remove plastic and protect our oceans.
         </p>
     </header>
-
-    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
-        <h2 id="donation-flow-donate" class="active">1. Donate</h2>
-        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
-        <h2 id="donation-flow-payment">2. Payment</h2>
-    </div>
 
     <form action="" class="grid gap-6">
         <input type="hidden" name="donation-name" id="donation-name">
