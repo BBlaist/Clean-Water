@@ -1,5 +1,5 @@
 <x-main-layout title="Year Overview">
-    <main class="min-h-screen bg-[#F1F7F8]">
+    <main class="min-h-screen bg-white-blue">
         <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
             <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
                 <h1 class="text-5xl font-normal leading-tight">
