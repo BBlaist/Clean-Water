@@ -7,6 +7,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Donation extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'project_id',
+        'amount_cents',
+        'name',
+        'email',
+        'subscription_id',
+    ];
+
     public function project() :BelongsTo
     {
         return $this->belongsTo(Project::class);

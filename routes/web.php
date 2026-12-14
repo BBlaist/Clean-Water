@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\RecapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceiptController;
@@ -41,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/year-overview', [RecapController::class, 'index'])->name('year-overview');
 });
 
+Route::post('donation/store', [DonationController::class, 'store'])->name('donation.store');
 
 Route::get('/projects', [ProjectController::class, 'index'])
     ->name('projects');

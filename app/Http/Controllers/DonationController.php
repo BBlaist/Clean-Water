@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use App\Models\Subscription;
 use Illuminate\Http\Request;
 
 class DonationController extends Controller
@@ -28,7 +29,45 @@ class DonationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+//        dd($request);
+        $validated = $request->validate([
+            "donation-frequency" => "required|in:once,monthly",
+            "donation-amount" => "required|numeric",
+//            "donation-project" => "required|numeric",
+            "donation-name" => "required|string",
+            "donation-email" => "required|email",
+        ]);
+
+        $amountCents = $validated['donation-amount'] * 100;
+
+
+        if($validated['donation-frequency'] === 'once') {
+            //single donation
+            Donation::create([
+                'user_id' => auth()->id(),
+                'project_id' => 1,
+                'amount_cents' => $amountCents,
+                'name' => $validated['donation-name'],
+                'email' => $validated['donation-email'],
+            ]);
+
+        } elseif($validated['donation-frequency'] === 'monthly') {
+            //donation met subscription
+            $subscription = new Subscription(['frequency' => '28']);
+            $subscription->save();
+
+
+            Donation::create([
+                'user_id' => auth()->id(),
+                'project_id' => 1,
+                'subscription_id' => $subscription->id,
+                'amount_cents' => $amountCents,
+                'name' => $validated['donation-name'],
+                'email' => $validated['donation-email'],
+            ]);
+        }
+
+        return back();
     }
 
     /**

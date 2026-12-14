@@ -13,7 +13,8 @@
         <h2 id="donation-flow-payment" class="active">2. Payment</h2>
     </div>
 
-    <form action="" class="grid gap-5">
+    <form method="POST" action="{{ route('donation.store') }}" class="grid gap-5">
+        @csrf
         <input type="hidden" name="donation-frequency" id="donation-frequency">
         <input type="hidden" name="donation-amount" id="donation-amount">
         <input type="hidden" name="donation-project" id="donation-project">
