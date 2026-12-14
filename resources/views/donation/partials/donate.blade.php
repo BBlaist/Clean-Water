@@ -1,0 +1,80 @@
+<section class="grid gap-6 p-6 pt-16 sm:gap-7 sm:p-8 sm:pt-16">
+    <header class="grid gap-2">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-water-cyan">Make a difference</p>
+        <h1 id="donation-title" class="font-poppins text-2xl font-semibold leading-tight text-water-ink sm:text-3xl">
+            Choose your donation
+        </h1>
+        <p class="text-sm leading-relaxed text-water-ink/70">
+            Your support helps remove plastic and protect our oceans.
+        </p>
+    </header>
+
+    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
+        <h2 id="donation-flow-donate" class="active">1. Donate</h2>
+        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
+        <h2 id="donation-flow-payment">2. Payment</h2>
+    </div>
+
+    <form action="" class="grid gap-6">
+        <input type="hidden" name="donation-name" id="donation-name">
+        <input type="hidden" name="donation-email" id="donation-email">
+        <input type="hidden" name="donation-method" id="donation-method">
+
+        <fieldset class="grid gap-2">
+            <legend class="text-sm font-semibold text-water-ink">How often would you like to give?</legend>
+            <div id="donation-type" class="flex rounded-xl bg-water-light p-1">
+                <button type="button" id="donation-type-once" class="donation-toggle active">One-time</button>
+                <button type="button" id="donation-type-monthly" class="donation-toggle">Monthly</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="grid gap-3">
+            <legend class="text-sm font-semibold text-water-ink">Choose an amount</legend>
+            <div id="donation-amount-set" class="grid grid-cols-3 gap-3">
+                <button type="button" id="donation-amount-set-button0" class="donation-choice">
+                    <p class="text-xl font-bold">€5</p>
+                    <p class="text-xs">helps remove plastic</p>
+                </button>
+                <button type="button" id="donation-amount-set-button1" class="donation-choice">
+                    <p class="text-xl font-bold">€10</p>
+                    <p class="text-xs">helps remove plastic</p>
+                </button>
+                <button type="button" id="donation-amount-set-button2" class="donation-choice">
+                    <p class="text-xl font-bold">€25</p>
+                    <p class="text-xs">helps remove plastic</p>
+                </button>
+            </div>
+
+            <label for="donation-amount-self" class="text-sm font-medium text-water-ink">Or enter another amount</label>
+            <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center font-semibold text-water-ink/60">€</span>
+                <input type="number" min="1" step="0.01" inputmode="decimal" name="donation-amount"
+                       id="donation-amount-self" placeholder="Other amount"
+                       class="donation-input pl-9">
+            </div>
+        </fieldset>
+
+        <div class="grid gap-2">
+            <label for="donation-project" class="text-sm font-semibold text-water-ink">Choose a project</label>
+            <div id="donation-impact" class="grid gap-3 rounded-2xl border border-water-light bg-water-light/40 p-4">
+                <div>
+                    <p class="font-semibold text-water-ink">Your donation creates real impact</p>
+                    <p class="mt-1 text-sm leading-relaxed text-water-ink/70">
+                        Select the project you would like to support.
+                    </p>
+                </div>
+                <select name="donation-project" id="donation-project" class="donation-input">
+                    @foreach ($projects as $project)
+                        <option value="{{ $project->id }}">{{ $project->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <button type="button" id="donation-donate-button" class="donation-submit">
+            Continue to payment
+            <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="-mt-4 text-center text-xs text-water-ink/60">Secure checkout · Every contribution matters</p>
+    </form>
+</section>

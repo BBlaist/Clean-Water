@@ -1,0 +1,51 @@
+<section class="grid gap-6 p-6 pt-16 sm:gap-7 sm:p-8 sm:pt-16">
+    <header class="grid gap-2">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-water-cyan">Almost there</p>
+        <h1 id="donation-title" class="font-poppins text-2xl font-semibold leading-tight text-water-ink sm:text-3xl">
+            Your payment details
+        </h1>
+        <p class="text-sm leading-relaxed text-water-ink/70">Add your details and choose how to pay.</p>
+    </header>
+
+    <div id="donation-flow" class="flex items-center gap-3 text-sm font-semibold">
+        <h2 id="donation-flow-donate">1. Donate</h2>
+        <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
+        <h2 id="donation-flow-payment" class="active">2. Payment</h2>
+    </div>
+
+    <form method="POST" action="{{ route('donation.store') }}" class="grid gap-5">
+        @csrf
+        <input type="hidden" name="donation-frequency" id="donation-frequency">
+        <input type="hidden" name="donation-amount" id="donation-amount">
+        <input type="hidden" name="donation-project" id="donation-project">
+
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid content-start gap-2">
+                <label for="donation-name" class="text-sm font-semibold text-water-ink">Name</label>
+                <input type="text" id="donation-name" name="donation-name" autocomplete="name"
+                       placeholder="Your name" class="donation-input">
+            </div>
+            <div class="grid content-start gap-2">
+                <label for="donation-email" class="text-sm font-semibold text-water-ink">Email address</label>
+                <input type="email" id="donation-email" name="donation-email" autocomplete="email"
+                       placeholder="you@example.com" class="donation-input">
+            </div>
+        </div>
+
+        <fieldset class="grid gap-3">
+            <legend class="text-sm font-semibold text-water-ink">Payment method</legend>
+            <div id="donation-method" class="grid grid-cols-2 gap-3">
+                <button type="button" id="donation-method0" class="donation-choice">iDEAL</button>
+                <button type="button" id="donation-method1" class="donation-choice">Credit card</button>
+                <button type="button" id="donation-method2" class="donation-choice">PayPal</button>
+                <button type="button" id="donation-method3" class="donation-choice">Other</button>
+            </div>
+        </fieldset>
+
+        <button type="button" id="donation-payment-button" class="donation-submit">
+            Complete donation
+            <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="-mt-3 text-center text-xs text-water-ink/60">Your details are only used to process your contribution.</p>
+    </form>
+</section>

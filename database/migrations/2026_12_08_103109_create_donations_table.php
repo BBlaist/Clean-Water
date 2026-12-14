@@ -14,14 +14,12 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Project::class);
             $table->foreignId('subscription_id')->nullable();
             $table->unsignedInteger('amount_cents');
-            $table->timestamp('paid_at')->nullable();
-            $table->string('payment_method')->nullable();
-            $table->string('bank_name')->nullable();
-            $table->string('payment_reference')->nullable()->unique();
+            $table->string('name')->nullable();
+            $table->string('email')->nullable();
             $table->timestamps();
         });
     }
