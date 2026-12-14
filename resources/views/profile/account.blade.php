@@ -94,7 +94,7 @@
                         @csrf
                         <button type="submit"
                                 class="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-black
-                                       bg-red-600 px-5 py-2 text-base font-semibold text-white hover:bg-red-700
+                                       bg-red-600 px-5 py-2 text-base font-semibold text-black
                                        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
                             Log out
                         </button>

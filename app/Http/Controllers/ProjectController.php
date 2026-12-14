@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ProjectController extends Controller
 {
@@ -15,13 +16,19 @@ class ProjectController extends Controller
         return view('projects', compact('projects'));
     }
 
+
     public function create()
     {
+        Gate::authorize('create', Project::class);
+
         return view('projects.create');
     }
 
+
     public function store(Request $request)
     {
+        Gate::authorize('create', Project::class);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'short_description' => 'required|string|max:255',
@@ -100,4 +107,6 @@ class ProjectController extends Controller
         return redirect()->route('projects')
             ->with('success', 'Project successfully deleted.');
     }
+
+
 }

@@ -39,6 +39,15 @@
                 where clean oceans are a reality. Every contribution makes a difference and brings us one step
                 closer to achieving our mission.
             </p>
+
+            @auth
+                @if(auth()->user()->canManageProjects())
+                    <a href="{{ route('projects.create') }}" :active="request()->routeIs('projects.create')"
+                       class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl mt-10 px-8 py-4 text-center transition">
+                        New project
+                    </a>
+                @endif
+            @endauth
         </section>
 
         <section class="bg-white-blue text-primary px-4 py-16">

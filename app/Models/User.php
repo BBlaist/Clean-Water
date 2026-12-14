@@ -30,8 +30,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function receiptDetails(): HasOne
     {
         return $this->hasOne(UserReceiptDetail::class, 'user_id');
+    }
+
+    public function canManageProjects(): bool
+    {
+        return in_array($this->role, ['admin', 'support'], true);
     }
 }
