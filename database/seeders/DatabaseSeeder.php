@@ -4,10 +4,10 @@ namespace Database\Seeders;
 
 use App\Models\Donation;
 use App\Models\Project;
-use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -52,35 +52,51 @@ class DatabaseSeeder extends Seeder
             $attributes,
         ));
 
-        $monthlySubscription = Subscription::firstOrCreate([
-            'frequency' => '28',
-        ]);
+        $monthlySubscriptionId = Donation::query()
+            ->where('payment_reference', 'seed-monthly-donation-1')
+            ->value('subscription_id');
+
+        if ($monthlySubscriptionId === null) {
+            $monthlySubscriptionId = DB::table('subscriptions')->insertGetId([
+                'frequency' => '28',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
 
         $donations = [
             [
+                'payment_reference' => 'seed-monthly-donation-1',
                 'project_id' => $projects[0]->id,
-                'subscription_id' => $monthlySubscription->id,
+                'subscription_id' => $monthlySubscriptionId,
                 'amount_cents' => 1500,
+                'paid_at' => now()->subMonth(),
             ],
             [
+                'payment_reference' => 'seed-monthly-donation-2',
                 'project_id' => $projects[1]->id,
-                'subscription_id' => $monthlySubscription->id,
+                'subscription_id' => $monthlySubscriptionId,
                 'amount_cents' => 1500,
+                'paid_at' => now(),
             ],
             [
+                'payment_reference' => 'seed-one-time-donation',
                 'project_id' => $projects[1]->id,
                 'subscription_id' => null,
                 'amount_cents' => 2500,
+                'paid_at' => now(),
             ],
         ];
 
         foreach ($donations as $attributes) {
             $donation = Donation::query()->firstOrNew([
-                'user_id' => $user->id,
-                'project_id' => $attributes['project_id'],
-                'subscription_id' => $attributes['subscription_id'],
-                'amount_cents' => $attributes['amount_cents'],
+                'payment_reference' => $attributes['payment_reference'],
             ]);
+            $donation->user_id = $user->id;
+            $donation->project_id = $attributes['project_id'];
+            $donation->subscription_id = $attributes['subscription_id'];
+            $donation->amount_cents = $attributes['amount_cents'];
+            $donation->paid_at = $attributes['paid_at'];
             $donation->save();
         }
     }

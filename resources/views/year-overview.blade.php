@@ -169,5 +169,4 @@
     </main>
 
     @include('recap.recap-dialog')
-    @vite('resources/js/recap.js')
 </x-main-layout>
