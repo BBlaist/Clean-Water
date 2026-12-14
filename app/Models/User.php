@@ -18,6 +18,10 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $attributes = [
+        'role' => 'donor',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -30,7 +34,6 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
     public function receiptDetails(): HasOne
     {
         return $this->hasOne(UserReceiptDetail::class, 'user_id');
@@ -38,6 +41,6 @@ class User extends Authenticatable
 
     public function canManageProjects(): bool
     {
-        return in_array($this->role, ['admin', 'support'], true);
+        return in_array($this->role, ['support', 'admin'], true);
     }
 }
