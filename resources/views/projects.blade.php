@@ -39,49 +39,70 @@
                 where clean oceans are a reality. Every contribution makes a difference and brings us one step
                 closer to achieving our mission.
             </p>
+
+            @can('create', \App\Models\Project::class)
+                <a href="{{ route('projects.create') }}" :active="request()->routeIs('projects.create')"
+                   class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl mt-10 px-8 py-4 text-center transition">
+                    New project
+                </a>
+            @endcan
         </section>
 
-        <section class="bg-white-blue text-primary px-4 py-16">
-            <div class="mx-auto max-w-screen-lg grid gap-6 md:grid-cols-2">
-                @foreach($projects as $project)
-                    <article class="flex flex-col rounded-3xl bg-[#233a54] p-8 text-white">
-                        <img src="{{ asset($project->image_path) }}"
-                             alt="image of {{ $project->name }}"
-                             class="w-full h-48 object-cover rounded-2xl">
+        <section aria-label="Projects" class="bg-white-blue px-4 py-10 text-primary sm:px-6 sm:py-14">
+            <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($projects as $project)
+                    @php
+                        $projectDialogId = 'project-details-'.$project->id;
+                        $projectImageUrl = asset($project->image_path ?: 'images/projects-banner.webp');
+                    @endphp
 
-                        <h2 class="mt-6 text-2xl font-bold">{{ $project->name }}</h2>
+                    <div class="group min-w-0">
+                        <article class="relative flex h-full min-w-0 flex-col rounded-2xl border border-water-cyan bg-white/60 p-4
+                                        group-hover:shadow-md group-hover:shadow-water-navy/20
+                                        motion-safe:transition motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5">
+                            <img src="{{ $projectImageUrl }}"
+                                 alt=""
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="aspect-[4/3] w-full rounded-xl bg-water-light object-cover">
 
-                        <p class="mt-3 text-base leading-snug">
-                            {{ $project->short_description }}
-                        </p>
+                            <div class="flex flex-1 flex-col gap-3 pt-4">
+                                <div class="space-y-2">
+                                    <h2 class="break-words text-xl font-bold leading-tight">{{ $project->name }}</h2>
+
+                                    @if (filled($project->short_description))
+                                        <p class="line-clamp-3 break-words leading-relaxed text-[#416171]">
+                                            {{ $project->short_description }}
+                                        </p>
+                                    @endif
+                                </div>
 
                         @auth
-                            @if (in_array($project->id, $donatedIds))
+                            @if ($project->id === 1)
                                 <p class="mt-6 self-start rounded-xl bg-[#6dbed3] px-4 py-2 text-sm font-semibold text-[#233a54]">
                                     You donated to this project
                                 </p>
                             @endif
+
+                            <div class="flex flex-wrap items-center gap-3 mt-5">
+                                <a href="{{ route('projects.edit', $project->id) }}"
+                                   class="px-5 py-2 rounded-lg bg-[#2DBBD0] text-[#003D56] text-sm font-medium hover:bg-[#24A9BD] transition">
+                                    Edit project
+                                </a>
+
+                                <form action="{{ route('projects.destroy', $project->id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this project?');">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit"
+                                            class="px-5 py-2 rounded-lg border border-red-500 text-red-600 text-sm font-medium hover:bg-red-50 transition cursor-pointer">
+                                        Delete project
+                                    </button>
+                                </form>
+                            </div>
                         @endauth
-
-                        <div class="flex flex-wrap items-center gap-3 mt-5">
-                            <a href="{{ route('projects.edit', $project->id) }}"
-                               class="px-5 py-2 rounded-lg bg-[#2DBBD0] text-[#003D56] text-sm font-medium hover:bg-[#24A9BD] transition">
-                                Edit project
-                            </a>
-
-                            <form action="{{ route('projects.destroy', $project->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Are you sure you want to delete this project?');">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                        class="px-5 py-2 rounded-lg border border-red-500 text-red-600 text-sm font-medium hover:bg-red-50 transition cursor-pointer">
-                                    Delete project
-                                </button>
-                            </form>
-                        </div>
-                     
                     </article>
                 @endforeach
             </div>
@@ -103,6 +124,11 @@
 
     @include('components.donation-popup')
     <script>
+        document.querySelectorAll('[data-open-project]').forEach(button => {
+            const projectDetails = document.getElementById(button.getAttribute('aria-controls'));
+            button.addEventListener('click', () => projectDetails.showModal());
+        });
+
         const dialog = document.getElementById('donation-popup')
         document.querySelectorAll('[data-donate]').forEach(btn => {
             btn.addEventListener('click', () => dialog.showModal())
