@@ -104,7 +104,7 @@ class ProjectController extends Controller
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('projects', 'public');
 
-            $validated['image_path'] = 'storage/' . $imagePath;
+            $validated['image_path'] = 'storage/'.$imagePath;
         }
 
         unset($validated['image']);

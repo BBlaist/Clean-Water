@@ -7,18 +7,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Donation extends Model
 {
-    public const MAX_AMOUNT_EUROS = 500;
+    public const MAX_AMOUNT_EUROS = 1000;
 
     protected $fillable = [
         'user_id',
-        'project_id',        // was projects_id
-        'subscription_id',
+        'project_id',
         'amount_cents',
         'paid_at',
         'payment_method',
         'bank_name',
         'payment_reference',
+        'name',
+        'email',
+        'subscription_id',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function project(): BelongsTo
     {
@@ -37,13 +44,6 @@ class Donation extends Model
             'paid_at' => 'datetime',
         ];
     }
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    // jouw kolom heet projects_id, dus die moet je expliciet meegeven
 
     public function subscription(): BelongsTo
     {

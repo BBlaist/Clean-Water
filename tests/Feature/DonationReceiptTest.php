@@ -5,6 +5,7 @@ use App\Models\Project;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 beforeEach(function () {
     $this->withoutVite();
@@ -122,10 +123,12 @@ test('saving details completes only the current donor’s pending receipts', fun
 });
 
 test('a rejected donation creates neither a receipt nor a subscription', function () {
+    Mail::fake();
     $this->payment['donation-amount'] = '0';
     $this->payment['donation-frequency'] = 'monthly';
     $this->actingAs($this->donor)->post('/donations', $this->payment)->assertSessionHasErrors('donation-amount');
     $this->assertDatabaseCount('donations', 0);
+    Mail::assertNothingSent();
     $this->assertDatabaseCount('subscriptions', 0);
     $this->assertDatabaseCount('receipts', 0);
 });
@@ -140,6 +143,7 @@ test('account pages offer donation and return navigation', function () {
 });
 
 test('a failed receipt insert rolls back both the donation and its subscription', function () {
+    Mail::fake();
     $this->withoutExceptionHandling();
     $this->payment['donation-frequency'] = 'monthly';
     config(['receipts.recipient_name' => null]);
@@ -148,6 +152,7 @@ test('a failed receipt insert rolls back both the donation and its subscription'
         ->toThrow(QueryException::class, 'recipient_legal_name');
 
     $this->assertDatabaseCount('donations', 0);
+    Mail::assertNothingSent();
     $this->assertDatabaseCount('subscriptions', 0);
     $this->assertDatabaseCount('receipts', 0);
 });

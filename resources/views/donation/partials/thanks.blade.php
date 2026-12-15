@@ -10,6 +10,11 @@
     <p class="max-w-sm text-sm leading-relaxed text-water-ink/70">
         Thank you for contributing to cleaner oceans and a healthier planet.
     </p>
+    @if (session('donation_email_failed'))
+        <p role="status" class="max-w-sm rounded-lg bg-water-light p-3 text-sm text-water-ink">
+            Your donation was saved, but we couldn't send the confirmation email. You don't need to donate again.
+        </p>
+    @endif
     @if (session('donation_receipt_id') && auth()->user()?->receiptDetails?->isComplete())
         <a href="{{ route('profile.receipts.download', session('donation_receipt_id')) }}"
            class="inline-flex min-h-12 items-center rounded-xl bg-water-cyan px-5 py-3 font-semibold text-water-ink

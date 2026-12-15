@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\DonationReceipt;
 use App\Models\Donation;
 use App\Models\Subscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Throwable;
 
 class DonationController extends Controller
 {
@@ -76,24 +79,26 @@ class DonationController extends Controller
             'donation-amount' => 'required|numeric|decimal:0,2|min:1|max:'.Donation::MAX_AMOUNT_EUROS,
             'donation-project' => 'required|integer|exists:projects,id',
             'donation-name' => 'required|string|max:255',
-            'donation-email' => 'required|email',
+            'donation-email' => 'required|email|max:255',
         ], [
             'donation-amount.min' => 'The minimum donation is €1.',
         ]);
 
         $user = $request->user();
-        $receiptId = DB::transaction(function () use ($validated, $user): ?int {
+        [$donation, $receiptId] = DB::transaction(function () use ($validated, $user): array {
             $subscription = $validated['donation-frequency'] === 'monthly'
                 ? Subscription::create(['frequency' => '28'])
                 : null;
 
             $donation = $user->donations()->create([
+                'name' => $validated['donation-name'],
+                'email' => $validated['donation-email'],
                 'project_id' => $validated['donation-project'],
                 'subscription_id' => $subscription?->id,
                 'amount_cents' => (int) round($validated['donation-amount'] * 100),
                 'paid_at' => now(),
                 'payment_reference' => 'DEMO-'.strtoupper(Str::random(16)),
-            ]);
+            ])->load('project');
 
             $details = $user->receiptDetails()->first();
             $complete = $details?->isComplete() ?? false;
@@ -108,17 +113,25 @@ class DonationController extends Controller
                 'receipt_number' => 'CW-'.$donation->payment_reference,
                 'issued_at' => $donation->paid_at,
                 'amount_cents' => $donation->amount_cents,
-                'project_name' => $donation->project()->firstOrFail()->name,
+                'project_name' => $donation->project->name,
                 ...$donor,
                 'recipient_legal_name' => config('receipts.recipient_name'),
                 'recipient_address' => config('receipts.recipient_address'),
                 'recipient_rsin' => config('receipts.recipient_rsin'),
             ]);
 
-            return $complete ? $id : null;
+            return [$donation, $complete ? $id : null];
         });
 
         $response = back()->with('donation_success', true);
+
+        // A mail failure must never prompt a second payment for a saved donation.
+        try {
+            Mail::to($donation->email)->send(new DonationReceipt($donation));
+        } catch (Throwable $exception) {
+            report($exception);
+            $response->with('donation_email_failed', true);
+        }
 
         return $receiptId === null ? $response : $response->with('donation_receipt_id', $receiptId);
     }
