@@ -16,7 +16,15 @@
         </p>
     </header>
 
-    <form action="" class="grid gap-6">
+    @if ($errors->has('donation-*'))
+        <div role="alert" class="rounded-xl bg-red-50 p-4 text-sm text-red-800">
+            @foreach ($errors->get('donation-*') as $messages)
+                <p>{{ $messages[0] }}</p>
+            @endforeach
+        </div>
+    @endif
+
+    <form class="grid gap-6">
         <input type="hidden" name="donation-name" id="donation-name">
         <input type="hidden" name="donation-email" id="donation-email">
         <input type="hidden" name="donation-method" id="donation-method">
@@ -25,7 +33,11 @@
             <legend class="text-sm font-semibold text-water-ink">How often would you like to give?</legend>
             <div id="donation-type" class="flex rounded-xl bg-water-light p-1">
                 <button type="button" id="donation-type-once" class="donation-toggle active">One-time</button>
-                <button type="button" id="donation-type-monthly" class="donation-toggle">Monthly</button>
+                @auth
+                    <button type="button" id="donation-type-monthly" class="donation-toggle">Monthly</button>
+                @else
+                    <a href="{{ route('login') }}" class="donation-toggle text-center">Sign in for monthly</a>
+                @endauth
             </div>
         </fieldset>
 
@@ -75,7 +87,7 @@
                         Select the project you would like to support.
                     </p>
                 </div>
-                <select name="donation-project" id="donation-project" class="donation-input">
+                <select required name="donation-project" id="donation-project" class="donation-input">
                     @foreach ($projects as $project)
                         <option value="{{ $project->id }}">{{ $project->name }}</option>
                     @endforeach
@@ -83,7 +95,7 @@
             </div>
         </div>
 
-        <button type="button" id="donation-donate-button" class="donation-submit">
+        <button type="submit" id="donation-donate-button" class="donation-submit">
             Continue to payment
             <span aria-hidden="true">&rarr;</span>
         </button>

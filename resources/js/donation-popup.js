@@ -1,9 +1,3 @@
-// doing the stuff on the donation popup in js
-
-//things that need to be done here:
-//-going back to donate from payment
-
-//replaced cursed html in string, with blade templates/partials
 const popupContent = document.getElementById('donation-popup-content')
 
 function renderPage(page) {
@@ -17,38 +11,13 @@ function renderPage(page) {
 const amounts = [5, 10, 25]
 
 //the dialog element
-let dialogElement = document.getElementById('donation-popup')
+const dialogElement = document.getElementById('donation-popup')
 dialogElement.addEventListener('click', dialogHandler)
 
 //current page
 let currentPage = 'donate'
-let pageElements = {
-    //flow parts
-    flow: {
-        parent: document.getElementById('donation-flow'),
-        donate: document.getElementById('donation-flow-donate'),
-        payment: document.getElementById('donation-flow-payment')
-    },
-    //donate page
-    type: {
-        parent: document.getElementById('donation-type'),
-        once: document.getElementById('donation-type-once'),
-        monthly: document.getElementById('donation-type-monthly')
-    },
-    amount: {
-        set: document.getElementById('donation-amount-set'),
-        self: document.getElementById('donation-amount-self')
-    },
-    impact: document.getElementById('donation-impact'),
-    project: document.getElementById('donation-project'),
-    donateButton: document.getElementById('donation-donate-button'),
-    //payment page
-    name: document.getElementById('donation-name'),
-    email: document.getElementById('donation-email'),
-    method: document.getElementById('donation-method'),
-    paymentButton: document.getElementById('donation-payment-button')
-}
-let inputs = {
+let pageElements
+const inputs = {
     name: '',
     email: '',
     amount: '',
@@ -64,35 +33,50 @@ if (dialogElement.dataset.donationSuccess === '1') {
     dialogElement.showModal();
 } else {
     renderPage('donate');
+    if (dialogElement.dataset.donationErrors === '1') dialogElement.showModal()
 }
+
+// The success message belongs to the last donation, not the next one.
+dialogElement.addEventListener('close', () => {
+    if (currentPage === 'thanks') {
+        currentPage = 'donate'
+        renderPage('donate')
+    }
+})
+
+popupContent.addEventListener('submit', event => {
+    if (currentPage === 'donate') {
+        event.preventDefault()
+        switchPage('payment')
+    } else if (currentPage === 'payment') {
+        if (pageElements.paymentButton.disabled) {
+            event.preventDefault()
+            return
+        }
+        pageElements.paymentButton.disabled = true
+    }
+})
 
 //the page handler
 function switchPage(pageName) {
     updateInputs()
 
-    //if inputs are not valid don't switch
     switch (pageName) {
         case('donate'):
-            //validate the existence of the values from this page
             renderPage('donate')
             currentPage = pageName
 
             break;
         case('payment'):
-            //validate the existence of the values from this page
-            if (inputs.amount && inputs.project && inputs.amount <= 1000) {
+            pageElements.amount.self.required = !inputs.amount
+            if (!pageElements.amount.self.reportValidity() || !inputs.project) {
+                return
+            }
+            if (inputs.amount) {
                 renderPage('payment')
                 currentPage = pageName
             }
             break;
-        case('thanks'):
-            if (inputs.email && inputs.name) {
-                renderPage('thanks')
-                currentPage = pageName
-            }
-            break;
-        default:
-            dialogElement.innerHTML = "something went wrong with the given pagename"
     }
     writeInputs()
 }
@@ -104,27 +88,16 @@ function dialogHandler(e) {
     }
 
     updateInputs()
-    if (inputs.name !== '' && inputs.email !== '' && inputs.frequency !== '' && inputs.amount !== '' && inputs.project !== '' && inputs.method !== '') {
-        document.getElementById('donation-payment-button').type = 'submit'
+    const button = e.target.closest('button')
+    if (button) {
+        buttonHandler(button.id)
+        return
     }
-    const tag = e.target.tagName
-    switch (tag) {
-        case('BUTTON'):
-            buttonHandler(e.target.id)
-            break;
-        case('P'): {
-            buttonHandler(e.target.parentElement.id)
-            break;
+    if (e.target.id === 'donation-amount-self') {
+        for (const choice of pageElements.amount.set.children) {
+            choice.classList.remove('active')
         }
-        case('INPUT'):
-            //deactivate the amount-set buttons
-            if (e.target.id === 'donation-amount-self') {
-                for (const button of pageElements.amount.set.children) {
-                    button.classList.remove('active')
-                }
-                inputs.amount = '';
-            }
-            break;
+        inputs.amount = pageElements.amount.self.value
     }
 }
 
@@ -142,38 +115,21 @@ function buttonHandler(id) {
             break;
         //the set amounts for the amount input
         //change the input amount to the right amount based of the number in the id
-        case('donation-amount-set-button0'):
+        case 'donation-amount-set-button0':
+        case 'donation-amount-set-button1':
+        case 'donation-amount-set-button2':
             radioButtonHandler(id)
-            inputs.amount = amounts[id[id.length - 1]]
+            pageElements.amount.self.value = ''
+            pageElements.amount.self.required = false
+            inputs.amount = amounts[id.at(-1)]
             break;
-        case('donation-amount-set-button1'):
+        case 'donation-method0':
+        case 'donation-method1':
+        case 'donation-method2':
+        case 'donation-method3':
             radioButtonHandler(id)
-            inputs.amount = amounts[id[id.length - 1]]
-            break;
-        case('donation-amount-set-button2'):
-            radioButtonHandler(id)
-            inputs.amount = amounts[id[id.length - 1]]
-            break;
-        //payment method buttons
-        case('donation-method0'):
-            radioButtonHandler(id)
-            inputs.method = 'method0'
-            break;
-        case('donation-method1'):
-            radioButtonHandler(id)
-            inputs.method = 'method1'
-            break;
-        case('donation-method2'):
-            radioButtonHandler(id)
-            inputs.method = 'method2'
-            break;
-        case('donation-method3'):
-            radioButtonHandler(id)
-            inputs.method = 'method3'
-            break;
-        //going to payment page
-        case('donation-donate-button'):
-            switchPage('payment')
+            inputs.method = id
+            pageElements.paymentButton.disabled = false
             break;
         case('donation-back-button'):
             switchPage('donate')
@@ -225,7 +181,7 @@ function updateInputs() {
     //donate page
     if (currentPage === 'donate') {
         //is the selffill filled and is it a number
-        if (pageElements.amount.self.value !== '' && !Number.isNaN(Number(pageElements.amount.self.value))) {
+        if (!pageElements.amount.set.querySelector('.active') || pageElements.amount.self.value !== '') {
             inputs.amount = pageElements.amount.self.value
         }
         if (pageElements.project.value) {
@@ -261,15 +217,19 @@ function writeInputs() {
             }
 
             pageElements.type.once.classList.toggle('active', inputs.frequency === 'once')
-            pageElements.type.monthly.classList.toggle('active', inputs.frequency === 'monthly')
+            pageElements.type.monthly?.classList.toggle('active', inputs.frequency === 'monthly')
 
             break;
         case('payment'):
             document.getElementById('donation-amount').value = inputs.amount
             document.getElementById('donation-project').value = inputs.project
             document.getElementById('donation-frequency').value = inputs.frequency
+            if (inputs.name) pageElements.name.value = inputs.name
+            if (inputs.email) pageElements.email.value = inputs.email
+            if (inputs.method) {
+                radioButtonHandler(inputs.method)
+                pageElements.paymentButton.disabled = false
+            }
             break;
-        default:
-            console.log("currentPage doesn't work")
     }
 }

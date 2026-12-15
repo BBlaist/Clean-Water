@@ -8,10 +8,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Donation extends Model
 {
     public const MAX_AMOUNT_EUROS = 1000;
+
     protected $fillable = [
         'user_id',
         'project_id',
         'amount_cents',
+        'paid_at',
+        'payment_method',
+        'bank_name',
+        'payment_reference',
         'name',
         'email',
         'subscription_id',
@@ -28,7 +33,9 @@ class Donation extends Model
     }
 
     public const BOTTLES_PER_EURO = 53;
+
     public const GRAMS_PER_BOTTLE = 25;     // PLACEHOLDER: vul jullie eigen aanname in
+
     public const LITERS_PER_BOTTLE = 10;    // PLACEHOLDER: vul jullie eigen aanname in
 
     protected function casts(): array
@@ -38,7 +45,7 @@ class Donation extends Model
         ];
     }
 
-    public function subscription() :BelongsTo
+    public function subscription(): BelongsTo
     {
         return $this->belongsTo(Subscription::class);
     }

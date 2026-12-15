@@ -1,5 +1,6 @@
 <dialog id="donation-popup"
         data-donation-success="{{ session()->has('donation_success') ? '1' : '0' }}"
+        data-donation-errors="{{ $errors->has('donation-*') ? '1' : '0' }}"
         aria-labelledby="donation-title"
         class="relative m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border-0 bg-white p-0 text-water-ink shadow-2xl">
     <form method="dialog" class="absolute right-4 top-4 z-10">

@@ -8,15 +8,28 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 use Throwable;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request): View
     {
-        $projects = Project::all();
+        $user = $request->user();
+        $query = Project::query();
 
-        return view('projects', compact('projects'));
+        if ($user !== null) {
+            $query->withExists([
+                'donation as has_donated' => fn ($donations) => $donations
+                    ->whereBelongsTo($user, 'user')
+                    ->whereNotNull('paid_at'),
+            ]);
+        }
+
+        return view('projects', [
+            'projects' => $query->get(),
+            'guestProjects' => $user === null ? $request->session()->get('guest_donated_projects', []) : [],
+        ]);
     }
 
     public function create()
@@ -94,7 +107,7 @@ class ProjectController extends Controller
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('projects', 'public');
 
-            $validated['image_path'] = 'storage/' . $imagePath;
+            $validated['image_path'] = 'storage/'.$imagePath;
         }
 
         unset($validated['image']);
