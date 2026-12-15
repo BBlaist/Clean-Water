@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\DonationReceipt;
 use App\Models\Donation;
 use App\Models\Subscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
+use Resend;
 
 class DonationController extends Controller
 {
@@ -70,14 +73,14 @@ class DonationController extends Controller
     {
         $validated = $request->validate([
             'donation-frequency' => 'required|in:once,monthly',
-            'donation-amount' => 'required|numeric|min:1|max:500',
+            'donation-amount' => 'required|numeric|min:1|max:' . Donation::MAX_AMOUNT_EUROS,
             'donation-project' => 'required|integer|exists:projects,id',
             'donation-name' => 'required|string',
             'donation-email' => 'required|email',
         ], [
-            'donation-amount' => 'required|numeric|min:1|max:' . Donation::MAX_AMOUNT_EUROS,
             'donation-amount.min' => 'The minimum donation is €1.',
-        ]);
+        ]
+        );
 
         // velden die elke donatie nodig heeft
         $data = [
@@ -86,6 +89,8 @@ class DonationController extends Controller
             'amount_cents' => (int)round($validated['donation-amount'] * 100),
             'paid_at' => now(),
             'payment_reference' => 'DEMO-' . strtoupper(uniqid()),
+            'name' => $validated['donation-name'],
+            'email' => $validated['donation-email'],
         ];
 
         // maandelijks = donatie met een subscription
@@ -94,7 +99,17 @@ class DonationController extends Controller
             $data['subscription_id'] = $subscription->id;
         }
 
-        Donation::create($data);
+        $donation = Donation::create($data)->load(['user', 'project']);
+
+        Mail::to($validated['donation-email'])->send(new DonationReceipt($donation));
+//        $resend = Resend::client(config('services.provider.key'));
+//
+//        $resend->emails->send([
+//            'from' => config('mail.from.address'),
+//            'to' => $validated['donation-email'],
+//            'subject' => 'Donation',
+//            'html' => '<h2>THANKS A LOT FOR YOUR DONATION!</h2> <p>Cleaning the oceans together</p>'
+//        ]);
 
         return back()->with('donation_success', true);
     }
