@@ -35,6 +35,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function receiptDetails(): HasOne
     {
         return $this->hasOne(UserReceiptDetail::class, 'user_id');
@@ -45,7 +46,7 @@ class User extends Authenticatable
         return in_array($this->role, ['support', 'admin'], true);
     }
 
-    public function donation() :HasMany
+    public function donations() :HasMany
     {
         return $this->hasMany(Donation::class);
     }

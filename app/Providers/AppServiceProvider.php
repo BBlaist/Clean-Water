@@ -23,14 +23,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('access-customer-support', static fn (User $user): bool => $user->role === 'support');
-        Gate::define('access-admin', static fn (User $user): bool => $user->role === 'admin');
 
-        View::composer('components.donation-popup', function ($view): void {
-            $view->with(
-                'projects',
-                Project::orderBy('created_at')->get()
-            );
+        Gate::define('access-customer-support', static fn(User $user): bool => $user->role === 'support');
+        Gate::define('access-admin', static fn(User $user): bool => $user->role === 'admin');
+        View::composer('donation.partials.donate', function ($view) {
+            $view->with('projects', Project::orderBy('name')->get(['id', 'name']));
         });
+
     }
+
 }
