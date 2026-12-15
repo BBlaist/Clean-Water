@@ -12,7 +12,7 @@ class Subscription extends Model
         'frequency',
     ];
 
-    public function donation() :HasMany
+    public function donation(): HasMany
     {
         return $this->hasMany(Donation::class);
     }

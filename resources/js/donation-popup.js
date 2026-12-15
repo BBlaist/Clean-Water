@@ -80,7 +80,7 @@ function switchPage(pageName) {
             break;
         case('payment'):
             //validate the existence of the values from this page
-            if (inputs.amount && inputs.project) {
+            if (inputs.amount && inputs.project && inputs.amount <= 1000) {
                 renderPage('payment')
                 currentPage = pageName
             }
