@@ -16,6 +16,11 @@ class Donation extends Model
         'subscription_id',
     ];
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function project() :BelongsTo
     {
         return $this->belongsTo(Project::class);

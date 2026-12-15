@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\DonationReceipt;
 use App\Models\Donation;
 use App\Models\Subscription;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Resend;
 
 class DonationController extends Controller
 {
@@ -29,7 +32,6 @@ class DonationController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request);
         $validated = $request->validate([
             "donation-frequency" => "required|in:once,monthly",
             "donation-amount" => "required|numeric",
@@ -40,10 +42,12 @@ class DonationController extends Controller
 
         $amountCents = $validated['donation-amount'] * 100;
 
-
+        /**
+         * @var $donation
+         */
         if($validated['donation-frequency'] === 'once') {
             //single donation
-            Donation::create([
+            $donation= Donation::create([
                 'user_id' => auth()->id(),
                 'project_id' => $validated['donation-project'],
                 'amount_cents' => $amountCents,
@@ -57,7 +61,7 @@ class DonationController extends Controller
             $subscription->save();
 
 
-            Donation::create([
+            $donation = Donation::create([
                 'user_id' => auth()->id(),
                 'project_id' => $validated['donation-project'],
                 'subscription_id' => $subscription->id,
@@ -66,6 +70,17 @@ class DonationController extends Controller
                 'email' => $validated['donation-email'],
             ]);
         }
+        $donation->load(['user', 'project']);
+
+        Mail::to($validated['donation-email'])->send(new DonationReceipt($donation));
+//        $resend = Resend::client(config('services.provider.key'));
+//
+//        $resend->emails->send([
+//            'from' => config('mail.from.address'),
+//            'to' => $validated['donation-email'],
+//            'subject' => 'Donation',
+//            'html' => '<h2>THANKS A LOT FOR YOUR DONATION!</h2> <p>Cleaning the oceans together</p>'
+//        ]);
 
         return back()->with('donation_success', true);
     }
