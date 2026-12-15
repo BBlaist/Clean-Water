@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Donation extends Model
 {
-    public const MAX_AMOUNT_EUROS = 1000;
+    public const MAX_AMOUNT_EUROS = 500;
+
     protected $fillable = [
         'user_id',
         'project_id',        // was projects_id
@@ -25,7 +26,9 @@ class Donation extends Model
     }
 
     public const BOTTLES_PER_EURO = 53;
+
     public const GRAMS_PER_BOTTLE = 25;     // PLACEHOLDER: vul jullie eigen aanname in
+
     public const LITERS_PER_BOTTLE = 10;    // PLACEHOLDER: vul jullie eigen aanname in
 
     protected function casts(): array
@@ -41,7 +44,6 @@ class Donation extends Model
     }
 
     // jouw kolom heet projects_id, dus die moet je expliciet meegeven
-
 
     public function subscription(): BelongsTo
     {

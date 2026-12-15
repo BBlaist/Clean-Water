@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Donation;
 use App\Models\Subscription;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class DonationController extends Controller
 {
@@ -20,31 +23,31 @@ class DonationController extends Controller
             ->orderBy('paid_at')
             ->get();
 
-        $totalCents = (int)$donations->sum('amount_cents');
+        $totalCents = (int) $donations->sum('amount_cents');
         $totalBottles = Donation::bottlesFor($totalCents);
 
         // 12 maanden, elk met de donaties van die maand
-        $months = collect(range(1, 12))->map(fn($m) => [
+        $months = collect(range(1, 12))->map(fn ($m) => [
             'name' => Carbon::create($year, $m, 1)->translatedFormat('F'),
-            'donations' => $donations->filter(fn($d) => $d->paid_at->month === $m)->values(),
+            'donations' => $donations->filter(fn ($d) => $d->paid_at->month === $m)->values(),
         ]);
 
         // per project, voor de recap-slides
         $perProject = $donations->groupBy('project_id')
             ->map(function ($group) use ($totalCents) {
-                $cents = (int)$group->sum('amount_cents');
+                $cents = (int) $group->sum('amount_cents');
 
                 return [
                     'project' => $group->first()->project,
                     'bottles' => Donation::bottlesFor($cents),
-                    'percent' => $totalCents > 0 ? (int)round($cents / $totalCents * 100) : 0,
+                    'percent' => $totalCents > 0 ? (int) round($cents / $totalCents * 100) : 0,
                 ];
             })
             ->sortByDesc('bottles')
             ->values();
 
         // alle donaties van alle gebruikers samen
-        $communityCents = (int)Donation::paidInYear($year)->sum('amount_cents');
+        $communityCents = (int) Donation::paidInYear($year)->sum('amount_cents');
 
         return view('year-overview', [
             // pagina
@@ -66,36 +69,57 @@ class DonationController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'donation-frequency' => 'required|in:once,monthly',
-            'donation-amount' => 'required|numeric|min:1|max:500',
+            'donation-amount' => 'required|numeric|decimal:0,2|min:1|max:'.Donation::MAX_AMOUNT_EUROS,
             'donation-project' => 'required|integer|exists:projects,id',
-            'donation-name' => 'required|string',
+            'donation-name' => 'required|string|max:255',
             'donation-email' => 'required|email',
         ], [
-            'donation-amount' => 'required|numeric|min:1|max:' . Donation::MAX_AMOUNT_EUROS,
             'donation-amount.min' => 'The minimum donation is €1.',
         ]);
 
-        // velden die elke donatie nodig heeft
-        $data = [
-            'user_id' => auth()->id(),
-            'project_id' => $validated['donation-project'],
-            'amount_cents' => (int)round($validated['donation-amount'] * 100),
-            'paid_at' => now(),
-            'payment_reference' => 'DEMO-' . strtoupper(uniqid()),
-        ];
+        $user = $request->user();
+        $receiptId = DB::transaction(function () use ($validated, $user): ?int {
+            $subscription = $validated['donation-frequency'] === 'monthly'
+                ? Subscription::create(['frequency' => '28'])
+                : null;
 
-        // maandelijks = donatie met een subscription
-        if ($validated['donation-frequency'] === 'monthly') {
-            $subscription = Subscription::create(['frequency' => '28']);
-            $data['subscription_id'] = $subscription->id;
-        }
+            $donation = $user->donations()->create([
+                'project_id' => $validated['donation-project'],
+                'subscription_id' => $subscription?->id,
+                'amount_cents' => (int) round($validated['donation-amount'] * 100),
+                'paid_at' => now(),
+                'payment_reference' => 'DEMO-'.strtoupper(Str::random(16)),
+            ]);
 
-        Donation::create($data);
+            $details = $user->receiptDetails()->first();
+            $complete = $details?->isComplete() ?? false;
+            $donor = $complete ? $details->donorSnapshot() : [
+                'donor_full_name' => '',
+                'donor_address' => '',
+            ];
 
-        return back()->with('donation_success', true);
+            $id = DB::table('receipts')->insertGetId([
+                'user_id' => $user->id,
+                'donation_id' => $donation->id,
+                'receipt_number' => 'CW-'.$donation->payment_reference,
+                'issued_at' => $donation->paid_at,
+                'amount_cents' => $donation->amount_cents,
+                'project_name' => $donation->project()->firstOrFail()->name,
+                ...$donor,
+                'recipient_legal_name' => config('receipts.recipient_name'),
+                'recipient_address' => config('receipts.recipient_address'),
+                'recipient_rsin' => config('receipts.recipient_rsin'),
+            ]);
+
+            return $complete ? $id : null;
+        });
+
+        $response = back()->with('donation_success', true);
+
+        return $receiptId === null ? $response : $response->with('donation_receipt_id', $receiptId);
     }
 }

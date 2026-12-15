@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\UserReceiptDetail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -60,19 +62,21 @@ class ProfileController extends Controller
 
     public function updateReceiptDetails(Request $request): RedirectResponse
     {
-        $details = $request->validateWithBag('receiptDetails', [
-            'full_legal_name' => ['required', 'string', 'max:255'],
-            'street_address' => ['required', 'string', 'max:255'],
-            'postal_code' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:255'],
-            'country_code' => ['required', 'string', 'size:2', 'alpha:ascii'],
-        ]);
-
+        $details = $request->validateWithBag('receiptDetails', UserReceiptDetail::RULES);
         $details['country_code'] = strtoupper($details['country_code']);
+        $user = $request->user();
 
-        $request->user()->receiptDetails()->updateOrCreate([], $details);
+        DB::transaction(function () use ($user, $details): void {
+            $saved = $user->receiptDetails()->updateOrCreate([], $details);
 
-        return redirect()->route('profile.edit')
+            // A blank address marks a pending receipt. Keep completed receipts unchanged.
+            DB::table('receipts')
+                ->where('user_id', $user->id)
+                ->where('donor_address', '')
+                ->update($saved->donorSnapshot());
+        });
+
+        return redirect()->route($request->boolean('return_to_receipts') ? 'profile.receipts' : 'profile.edit')
             ->with('status', 'receipt-details-updated');
     }
 }

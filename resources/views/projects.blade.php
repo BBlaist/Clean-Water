@@ -54,17 +54,33 @@
                     @php
                         $projectDialogId = 'project-details-'.$project->id;
                         $projectImageUrl = asset($project->image_path ?: 'images/projects-banner.webp');
+                        $hasDonated = $project->has_donated ?? false;
                     @endphp
 
                     <div class="group min-w-0">
                         <article class="relative flex h-full min-w-0 flex-col rounded-2xl border border-water-cyan bg-white/60 p-4
                                         group-hover:shadow-md group-hover:shadow-water-navy/20
                                         motion-safe:transition motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5">
-                            <img src="{{ $projectImageUrl }}"
-                                 alt=""
-                                 loading="lazy"
-                                 decoding="async"
-                                 class="aspect-[4/3] w-full rounded-xl bg-water-light object-cover">
+                            <div class="relative">
+                                <img src="{{ $projectImageUrl }}"
+                                     alt=""
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="aspect-[4/3] w-full rounded-xl bg-water-light object-cover">
+
+                                @if ($hasDonated)
+                                    <p class="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-2
+                                              rounded-full bg-water-navy py-2 pl-2.5 pr-4 text-sm font-bold leading-tight
+                                              text-white shadow-md ring-1 ring-white/70">
+                                        <svg aria-hidden="true" viewBox="0 0 20 20" class="h-5 w-5 shrink-0 text-water-cyan">
+                                            <circle cx="10" cy="10" r="10" fill="currentColor" />
+                                            <path d="m5.5 10 3 3 6-6" fill="none" stroke="currentColor" class="text-water-navy"
+                                                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        You donated
+                                    </p>
+                                @endif
+                            </div>
 
                             <div class="flex flex-1 flex-col gap-3 pt-4">
                                 <div class="space-y-2">
@@ -76,14 +92,6 @@
                                         </p>
                                     @endif
                                 </div>
-
-                                @auth
-                                    @if ($project->id === 1)
-                                        <p class="text-sm font-semibold text-water-divider">
-                                            You donated to this project
-                                        </p>
-                                    @endif
-                                @endauth
 
                                 <div class="mt-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-2">
                                     @can('update', $project)
@@ -138,9 +146,14 @@
                             class="fixed inset-0 m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-5xl
                                    overflow-y-auto overscroll-contain rounded-2xl bg-water-light text-primary shadow-xl backdrop:bg-[#053755]/70">
                         <div class="flex items-start justify-between gap-4 bg-water-navy px-5 py-5 text-white sm:px-7">
-                            <h2 id="{{ $projectDialogId }}-title" class="min-w-0 break-words text-2xl font-bold leading-tight sm:text-3xl">
-                                {{ $project->name }}
-                            </h2>
+                            <div class="min-w-0 space-y-1">
+                                <h2 id="{{ $projectDialogId }}-title" class="break-words text-2xl font-bold leading-tight sm:text-3xl">
+                                    {{ $project->name }}
+                                </h2>
+                                @if ($hasDonated)
+                                    <p class="font-semibold text-water-cyan">You donated to this project</p>
+                                @endif
+                            </div>
 
                             <form method="dialog" class="shrink-0">
                                 <button type="submit"

@@ -27,13 +27,13 @@
         <div class="grid gap-4 sm:grid-cols-2">
             <div class="grid content-start gap-2">
                 <label for="donation-name" class="text-sm font-semibold text-water-ink">Name</label>
-                <input type="text" id="donation-name" name="donation-name" autocomplete="name"
+                <input type="text" id="donation-name" name="donation-name" autocomplete="name" required maxlength="255"
                        placeholder="Your name" class="donation-input"
                         value="{{ auth()->user()->name ?? '' }}">
             </div>
             <div class="grid content-start gap-2">
                 <label for="donation-email" class="text-sm font-semibold text-water-ink">Email address</label>
-                <input type="email" id="donation-email" name="donation-email" autocomplete="email"
+                <input type="email" id="donation-email" name="donation-email" autocomplete="email" required
                        placeholder="you@example.com" class="donation-input"
                        value="{{ auth()->user()->email ?? '' }}">
             </div>
@@ -49,7 +49,7 @@
             </div>
         </fieldset>
 
-        <button type="button" id="donation-payment-button" class="donation-submit">
+        <button type="submit" id="donation-payment-button" disabled class="donation-submit disabled:cursor-not-allowed disabled:opacity-60">
             Complete donation
             <span aria-hidden="true">&rarr;</span>
         </button>

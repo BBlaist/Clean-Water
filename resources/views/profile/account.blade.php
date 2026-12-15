@@ -4,10 +4,10 @@
         <h1 class="text-center text-3xl font-bold leading-tight sm:text-4xl">Account</h1>
 
         <section class="mx-auto mt-8 w-full max-w-6xl sm:mt-10"
-                 aria-labelledby="subscriptions-title">
+                 aria-labelledby="donations-title">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h2 id="subscriptions-title" class="text-xl font-semibold leading-snug sm:text-2xl">
-                    Subscription donations
+                <h2 id="donations-title" class="text-xl font-semibold leading-snug sm:text-2xl">
+                    Donations
                 </h2>
                 <a href="{{ route('profile.receipts') }}"
                    class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg border border-water-ink
@@ -18,12 +18,13 @@
             </div>
 
             <div class="rounded-xl bg-water-navy p-5 text-white sm:p-8">
-                <h3 class="text-xl font-semibold leading-tight sm:text-3xl">No active subscription donations</h3>
-                <p class="mt-3 text-base leading-relaxed sm:text-lg">Start a monthly donation to see it here.</p>
-                <button type="button" disabled
+                <h3 class="text-xl font-semibold leading-tight sm:text-3xl">Support a project</h3>
+                <p class="mt-3 text-base leading-relaxed sm:text-lg">Choose a one-time or monthly donation. Complete your receipt details in Profile settings to access your receipts.</p>
+                <button type="button" data-donate
                         class="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-water-cyan
-                           px-5 py-2 text-base font-semibold leading-tight text-water-ink">
-                    View donation plans
+                           cursor-pointer px-5 py-2 text-base font-semibold leading-tight text-water-ink
+                           hover:bg-water-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    Donate Now
                 </button>
             </div>
         </section>
