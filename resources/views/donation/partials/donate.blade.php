@@ -50,10 +50,20 @@
             <div class="relative">
                 <span
                     class="pointer-events-none absolute inset-y-0 left-4 flex items-center font-semibold text-water-ink/60">€</span>
-                <input type="number" min="1" step="0.01" inputmode="decimal" name="donation-amount"
-                       id="donation-amount-self" placeholder="Other amount"
+                <input type="number"
+                       min="1"
+                       max="{{ \App\Models\Donation::MAX_AMOUNT_EUROS }}"
+                       step="0.01"
+                       inputmode="decimal"
+                       name="donation-amount"
+                       id="donation-amount-self"
+                       placeholder="Other amount"
+                       aria-describedby="donation-amount-help"
                        class="donation-input pl-9">
             </div>
+            <p id="donation-amount-help" class="text-xs text-water-ink/60">
+                Maximum donation: €{{ \App\Models\Donation::MAX_AMOUNT_EUROS }}.
+            </p>
         </fieldset>
 
         <div class="grid gap-2">

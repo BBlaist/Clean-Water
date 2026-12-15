@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Subscription extends Model
 {
 
-    public function donation() :HasMany
+    protected $fillable = [
+        'frequency',
+    ];
+
+    public function donation(): HasMany
     {
         return $this->hasMany(Donation::class);
     }

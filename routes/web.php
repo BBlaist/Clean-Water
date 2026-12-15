@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Http\Controllers\DonationController;
 
 // Home / landing page
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -41,6 +42,18 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/year-overview', [RecapController::class, 'index'])->name('year-overview');
 });
+
+Route::post('/donations', [DonationController::class, 'store'])
+    ->middleware('auth')
+    ->name('donation.store');
+
+Route::post('/donations', [\App\Http\Controllers\DonationController::class, 'store'])
+    ->middleware('auth')
+    ->name('donation.store');
+
+Route::get('/year-overview', [DonationController::class, 'yearOverview'])
+    ->middleware('auth')
+    ->name('year-overview');
 
 
 Route::get('/projects', [ProjectController::class, 'index'])

@@ -1,13 +1,34 @@
-<section
-    class="bg-ocean relative flex size-96 flex-col items-center justify-between overflow-hidden rounded-3xl bg-cover bg-center px-7 py-8 text-center text-white">
+<section aria-labelledby="recap-impact-title"
+         class="flex size-96 flex-col items-center justify-between overflow-hidden rounded-xl
+                bg-water-navy p-6 text-center text-white">
     <div class="space-y-4">
-        <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-100">Your 2026 impact</p>
-        <h2 class="text-3xl font-bold leading-tight">You helped clean over 3,000 bottles!</h2>
-        <p class="text-lg">Thank you for donating in 2026!</p>
+        <p class="text-sm font-semibold uppercase tracking-[.2em] text-water-cyan">
+            Your {{ $recapYear }} impact
+        </p>
+
+        @if ($recapBottles > 0)
+            <h2 id="recap-impact-title" class="text-3xl font-semibold leading-tight">
+                You helped clean {{ number_format((int) $recapBottles) }} bottles!
+
+            </h2>
+            <p class="text-base leading-relaxed text-water-light">
+                Thank you for donating in {{ $recapYear }}!
+            </p>
+        @else
+            <h2 id="recap-impact-title" class="text-3xl font-semibold leading-tight">
+                Every donation counts
+            </h2>
+            <p class="text-base leading-relaxed text-water-light">
+                Donate to see how many bottles you help clean.
+            </p>
+        @endif
     </div>
 
     <button type="button"
-        class="next-slide rounded-lg bg-primary-blue px-6 py-2 font-semibold text-primary shadow-md transition hover:bg-[#2aaec6]">
+            class="next-slide inline-flex min-h-12 items-center justify-center rounded-lg bg-water-cyan
+                   px-5 py-2 text-base font-semibold leading-tight text-water-ink
+                   hover:bg-[#2aaec6]
+                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
         Next
     </button>
 </section>
