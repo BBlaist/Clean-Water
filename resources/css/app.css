@@ -1,8 +1,9 @@
-@import url("https://use.typekit.net/llc5tva.css");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url("https://use.typekit.net/llc5tva.css");
+@import "tailwindcss";
 
 body,
 .font-sans,

@@ -1,5 +1,6 @@
 <section class="grid gap-6 p-6 pt-16 sm:gap-7 sm:p-8 sm:pt-16">
-    <div id="donation-flow" class="flex justify-start items-center gap-3 text-sm font-semibold w-48 absolute top-6 left-1/2 -translate-x-1/2">
+    <div id="donation-flow"
+         class="flex justify-start items-center gap-3 text-sm font-semibold w-48 absolute top-6 left-1/2 -translate-x-1/2">
         <h2 id="donation-flow-donate" class="active">1. Donate</h2>
         <span class="h-px flex-1 bg-water-light" aria-hidden="true"></span>
         <h2 id="donation-flow-payment">2. Payment</h2>
@@ -47,7 +48,8 @@
 
             <label for="donation-amount-self" class="text-sm font-medium text-water-ink">Or enter another amount</label>
             <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center font-semibold text-water-ink/60">€</span>
+                <span
+                    class="pointer-events-none absolute inset-y-0 left-4 flex items-center font-semibold text-water-ink/60">€</span>
                 <input type="number" min="1" step="0.01" inputmode="decimal" name="donation-amount"
                        id="donation-amount-self" placeholder="Other amount"
                        class="donation-input pl-9">

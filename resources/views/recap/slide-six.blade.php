@@ -1,21 +1,11 @@
-<section aria-labelledby="recap-thanks-title"
-         class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-water-navy p-6 text-center text-white">
+<section
+    class="bg-ocean relative flex size-96 flex-col items-center justify-between overflow-hidden rounded-3xl bg-cover bg-center px-7 py-8 text-center text-white">
     <div class="flex flex-1 flex-col items-center justify-center gap-4">
-        <h2 id="recap-thanks-title" class="text-2xl font-semibold leading-tight">
-            Thanks for your help!
-        </h2>
-
-        <div class="flex flex-col items-center justify-center gap-2">
-            <p class="text-sm font-semibold uppercase tracking-[.16em] text-water-cyan">
-                Please share your impact
-            </p>
-
+        <h2 class="text-3xl font-bold leading-tight">Thanks for your help!</h2>
+        <div class="flex flex-col justify-center items-center gap-2">
+            <p class="text-sm font-semibold uppercase tracking-[.16em] text-cyan-100">Please share your impact</p>
             <button type="button" id="share-impact"
-                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-water-cyan
-                           px-5 py-2 text-base font-semibold leading-tight text-water-ink
-                           hover:bg-[#2aaec6]
-                           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+                    class="inline-flex items-center gap-2 rounded-lg bg-orange-300 px-5 py-2 font-semibold text-slate-900 shadow-md transition hover:bg-orange-200">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor"
                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
@@ -25,21 +15,13 @@
                 </svg>
                 Share your impact
             </button>
-
-            <p class="text-base leading-snug text-water-light">
-                Together, we can reach more people and clean the ocean!
-            </p>
-            <p id="share-impact-status" class="min-h-5 text-sm text-water-light" role="status" aria-live="polite"></p>
+            <p class="text-sm">Together, we can reach more people and clean the ocean!</p>
+            <p id="share-impact-status" class="min-h-5 text-xs text-cyan-100" role="status" aria-live="polite"></p>
         </div>
     </div>
 
-    <div class="mt-auto flex w-full justify-center">
-        <button type="button"
-                class="previous-slide inline-flex min-h-12 items-center justify-center rounded-lg border border-white
-                       px-5 py-2 text-base font-semibold leading-tight text-white
-                       hover:bg-white/10
-                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
-            &larr; Back
-        </button>
-    </div>
+    <button type="button"
+            class="previous-slide rounded-lg bg-primary-blue px-5 py-2 text-sm font-semibold text-primary transition hover:bg-[#2aaec6]">
+        ← Back
+    </button>
 </section>
