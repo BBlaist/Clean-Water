@@ -96,7 +96,7 @@
                             Issued on {{ \Illuminate\Support\Carbon::parse($receipt->issued_at)->format('d/m/Y') }}
                         </p>
 
-                        <dl class="mt-5 grid gap-4 break-words border-t border-water-divider pt-5 text-base leading-relaxed sm:text-lg">
+                        <dl class="mt-5 grid grid-cols-1 gap-4 [overflow-wrap:anywhere] border-t border-water-divider pt-5 text-base leading-relaxed sm:text-lg">
                             <div>
                                 <dt class="font-semibold text-water-cyan">Donor</dt>
                                 <dd class="mt-1">{{ $receipt->donor_full_name }}</dd>

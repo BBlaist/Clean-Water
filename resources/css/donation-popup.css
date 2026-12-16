@@ -68,7 +68,8 @@
     border-radius: 0.75rem;
     background-color: white;
     color: #053754;
-    font-size: 0.9375rem;
+    min-width: 0;
+    font-size: 1rem;
 }
 
 #donation-popup .donation-input:focus {
@@ -104,4 +105,11 @@
 #donation-popup button:focus-visible {
     outline: 2px solid #053754;
     outline-offset: 3px;
+}
+
+@media (max-width: 399px) {
+    #donation-popup .donation-choice,
+    #donation-popup .donation-toggle {
+        padding-inline: 0.25rem;
+    }
 }

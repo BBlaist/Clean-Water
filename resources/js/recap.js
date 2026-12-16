@@ -2,7 +2,7 @@ import {initComparisons} from './image-slider.js';
 import {toBlob} from 'html-to-image';
 
 //------- constants -------
-const recapDialog = document.querySelector('dialog');
+const recapDialog = document.querySelector('#recap-dialog');
 const slides = [...document.querySelectorAll('.recap-slide')];
 const nextButtons = document.querySelectorAll('.next-slide');
 const previousButtons = document.querySelectorAll('.previous-slide');
@@ -32,7 +32,7 @@ previousButtons.forEach((button) => {
     button.addEventListener('click', () => showSlide(currentSlide - 1));
 });
 document.addEventListener('keydown', (e) => keyNavHandler(e));
-shareBtn.addEventListener('click', () => openSelectShareModal());
+shareBtn?.addEventListener('click', () => openSelectShareModal());
 closeShareDialog.addEventListener('click', () => {
     shareDialog.close();
 })
@@ -57,12 +57,13 @@ function showSlide(index) {
     slides.forEach((slide, i) => {
         slide.classList.toggle('hidden', i !== index);
     });
+    recapDialog.scrollTop = 0;
     currentSlide = index;
     initComparisons();
 }
 
 function keyNavHandler(e) {
-    if (!recapDialog.open) {
+    if (!recapDialog.open || shareDialog.open || e.defaultPrevented || e.target.closest('video')) {
         return;
     }
 

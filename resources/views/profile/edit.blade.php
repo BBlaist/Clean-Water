@@ -11,7 +11,7 @@
 
     <main class="bg-[#D4E1FF] min-h-screen px-4 pb-16 pt-10 text-primary">
         <div class="mx-auto grid w-full max-w-[35.25em] gap-5">
-            <header class="grid grid-cols-2 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+            <header class="grid grid-cols-[auto_1fr] items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
                 @include('profile.partials.back-to-account')
                 <h1 class="col-span-full row-start-2 text-center text-[1.5em] font-bold leading-[1.5] sm:col-span-1 sm:col-start-2 sm:row-start-1">Profile settings</h1>
 

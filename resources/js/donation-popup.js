@@ -5,6 +5,12 @@ function renderPage(page) {
 
     popupContent.replaceChildren(template.content.cloneNode(true))
     updatePageElements()
+    dialogElement.scrollTop = 0
+    if (dialogElement.open) {
+        const heading = popupContent.querySelector('#donation-title')
+        heading.tabIndex = -1
+        heading.focus({ preventScroll: true })
+    }
 }
 
 //the set amounts per set amount button
@@ -57,6 +63,13 @@ popupContent.addEventListener('submit', event => {
     }
 })
 
+popupContent.addEventListener('input', event => {
+    if (event.target.id === 'donation-amount-self') {
+        inputs.amount = event.target.value
+        updateImpact()
+    }
+})
+
 //the page handler
 function switchPage(pageName) {
     updateInputs()
@@ -98,6 +111,7 @@ function dialogHandler(e) {
             choice.classList.remove('active')
         }
         inputs.amount = pageElements.amount.self.value
+        updateImpact()
     }
 }
 
@@ -122,6 +136,7 @@ function buttonHandler(id) {
             pageElements.amount.self.value = ''
             pageElements.amount.self.required = false
             inputs.amount = amounts[id.at(-1)]
+            updateImpact()
             break;
         case 'donation-method0':
         case 'donation-method1':
@@ -167,6 +182,7 @@ function updatePageElements() {
             self: document.getElementById('donation-amount-self')
         },
         impact: document.getElementById('donation-impact'),
+        impactMessage: document.getElementById('donation-impact-message'),
         project: document.getElementById('donation-project'),
         donateButton: document.getElementById('donation-donate-button'),
         //payment page
@@ -218,6 +234,7 @@ function writeInputs() {
 
             pageElements.type.once.classList.toggle('active', inputs.frequency === 'once')
             pageElements.type.monthly?.classList.toggle('active', inputs.frequency === 'monthly')
+            updateImpact()
 
             break;
         case('payment'):
@@ -232,4 +249,34 @@ function writeInputs() {
             }
             break;
     }
+}
+
+function updateImpact() {
+    const amountInput = pageElements.amount.self
+    const hasCustomAmount = amountInput.value !== ''
+    const amountValue = hasCustomAmount ? amountInput.value : inputs.amount
+    const amount = Number(amountValue)
+
+    if (!amountValue) {
+        pageElements.impactMessage.textContent = 'Select an amount to see its potential impact.'
+        return
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0 || amount > Number(amountInput.max) ||
+        (hasCustomAmount && !amountInput.validity.valid)) {
+        pageElements.impactMessage.textContent = 'Enter a valid amount to see its potential impact.'
+        return
+    }
+
+    const cents = Math.round(amount * 100)
+    const bottles = Math.floor(cents * Number(amountInput.dataset.bottlesPerEuro) / 100)
+    const formattedAmount = new Intl.NumberFormat('en-IE', {
+        style: 'currency',
+        currency: 'EUR',
+        maximumFractionDigits: 2
+    }).format(amount)
+    const formattedBottles = new Intl.NumberFormat().format(bottles)
+
+    pageElements.impactMessage.textContent =
+        `${formattedAmount} could help clean ${formattedBottles} bottles.`
 }

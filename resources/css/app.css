@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://use.typekit.net/llc5tva.css");
-@import "tailwindcss";
-
 body,
 .font-sans,
 .font-serif,
@@ -86,4 +83,53 @@ body,
 
 .text-header {
     color: #34c2d9;
+}
+
+/* Only the on-screen recap needs a flexible height. Shared images stay square. */
+#recap-dialog .recap-slide > section {
+    width: 100%;
+    height: auto;
+    min-height: min(24rem, 75dvh);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 415px) {
+    #recap-dialog .recap-slide > section {
+        padding: 1rem;
+    }
+
+    #recap-top-project-title + article img {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    #recap-dialog .truncate {
+        white-space: normal;
+    }
+}
+
+.share-slide-card {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.share-slide-image {
+    width: 100%;
+    border-radius: 0.75rem;
+    opacity: 0.6;
+}
+
+.share-slide-card.is-selected .share-slide-image {
+    opacity: 1;
+    outline: 2px solid #34c2d9;
+}
+
+.share-slide-checkbox {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    width: 1.25rem;
+    height: 1.25rem;
 }
