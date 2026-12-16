@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -22,9 +23,11 @@ Route::middleware('auth')->group(function () {
         ->can('access-customer-support')
         ->name('customer-support.index');
 
-    Route::view('/admin', 'admin')
-        ->can('access-admin')
-        ->name('admin.index');
+    Route::prefix('admin')->name('admin.')->middleware('can:access-admin')->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::patch('/users/{user}', [AdminController::class, 'update'])->name('users.update');
+        Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('users.destroy');
+    });
 
     Route::view('/profile', 'profile.account')->name('profile.edit');
     Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.settings');

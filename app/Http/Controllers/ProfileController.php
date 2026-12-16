@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use App\Models\UserReceiptDetail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -48,11 +50,22 @@ class ProfileController extends Controller
             'password' => ['required', 'current_password'],
         ]);
 
-        $user = $request->user();
+        DB::transaction(function () use ($request) {
+            $id = $request->user()->id;
+            $users = User::query()->where('role', 'admin')->orWhere('id', $id)
+                ->orderBy('id')->lockForUpdate()->get();
+            $user = $users->findOrFail($id);
 
-        Auth::logout();
+            if ($user->role === 'admin' && $users->count() === 1) {
+                throw ValidationException::withMessages([
+                    'password' => 'Assign another admin before deleting your account.',
+                ])->errorBag('userDeletion');
+            }
 
-        $user->delete();
+            $user->deleteAccount();
+        });
+
+        Auth::logoutCurrentDevice();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

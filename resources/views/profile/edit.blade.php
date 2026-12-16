@@ -9,7 +9,7 @@
         $errorClass = 'mt-1 text-sm text-red-200';
     @endphp
 
-    <main class="bg-white-blue min-h-screen px-4 pb-16 pt-10 text-primary">
+    <main class="bg-[#D4E1FF] min-h-screen px-4 pb-16 pt-10 text-primary">
         <div class="mx-auto grid w-full max-w-[35.25em] gap-5">
             <header class="grid grid-cols-2 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
                 @include('profile.partials.back-to-account')
@@ -158,7 +158,7 @@
                     Delete account
                 </summary>
 
-                <p class="mt-3 text-sm">Enter your password to permanently delete your account.</p>
+                <p class="mt-3 text-sm">Deleting your account removes your profile and receipts. Paid donations still count toward project totals without your name or email.</p>
 
                 <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 grid max-w-sm gap-4">
                     @csrf

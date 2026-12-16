@@ -1,6 +1,6 @@
 <x-main-layout title="Account">
 
-    <main class="min-h-screen bg-white-blue px-4 pb-16 pt-8 text-primary sm:px-6 sm:pt-10 lg:px-8">
+    <main class="min-h-screen bg-[#D4E1FF] px-4 pb-16 pt-8 text-primary sm:px-6 sm:pt-10 lg:px-8">
         <h1 class="text-center text-3xl font-bold leading-tight sm:text-4xl">Account</h1>
 
         <section class="mx-auto mt-8 w-full max-w-6xl sm:mt-10"
@@ -86,7 +86,7 @@
                                class="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-water-light sm:text-lg
                                       underline underline-offset-[.25em] hover:text-water-cyan
                                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
-                                Admin
+                                Admin Dashboard
                             </a>
                         @endcan
                     </div>
