@@ -13,7 +13,7 @@
                class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Yearly recap
             </a>
-            <a href="#" id="donate"
+            <a href="#" id="donate" data-donate
                class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
                 Donate now
             </a>
@@ -154,13 +154,6 @@
         </section>
 
     </main>
-    @include('components.donation-popup')
-    <script>
-        const dialog = document.getElementById('donation-popup')
-        document.getElementById('donate').addEventListener('click', () => {
-            dialog.showModal();
-        })
-    </script>
 
 </x-main-layout>
 

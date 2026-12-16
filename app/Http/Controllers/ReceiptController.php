@@ -2,18 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\UserReceiptDetail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
+use stdClass;
 
 class ReceiptController extends Controller
 {
     public function index(Request $request): View
     {
+        $details = $request->user()->receiptDetails()->first();
+        if (! $details?->isComplete()) {
+            return view('profile.receipts', ['detailsComplete' => false]);
+        }
+
         $validator = Validator::make($request->query(), [
             'date' => ['nullable', 'date_format:Y-m-d'],
             'amount' => ['nullable', 'regex:/\A[0-9]{1,8}(?:[.,][0-9]{1,2})?\z/'],
@@ -27,7 +35,7 @@ class ReceiptController extends Controller
         $date = $filters['date'] ?? null;
         $amount = $filters['amount'] ?? null;
 
-        $query = DB::table('receipts')->where('user_id', $request->user()->id);
+        $query = $this->receiptsFor($request->user()->id);
 
         if ($date !== null) {
             $query->whereDate('issued_at', $date);
@@ -43,19 +51,11 @@ class ReceiptController extends Controller
         $receipts = $query
             ->orderByDesc('issued_at')
             ->orderByDesc('id')
-            ->get([
-                'id',
-                'receipt_number',
-                'issued_at',
-                'amount_cents',
-                'donor_full_name',
-                'donor_address',
-                'recipient_legal_name',
-                'recipient_address',
-                'recipient_rsin',
-            ]);
+            ->get()
+            ->map(fn (stdClass $receipt) => $this->withDonorDetails($receipt, $details));
 
         return view('profile.receipts', [
+            'detailsComplete' => true,
             'receipts' => $receipts,
             'date' => $date,
             'amount' => $amount,
@@ -63,7 +63,7 @@ class ReceiptController extends Controller
         ]);
     }
 
-    public function download(Request $request, string $receipt): Response
+    public function download(Request $request, string $receipt): Response|RedirectResponse
     {
         $record = $this->receiptsFor($request->user()->id)
             ->where('id', $receipt)
@@ -71,11 +71,28 @@ class ReceiptController extends Controller
 
         abort_if($record === null, 404);
 
-        return Pdf::loadView('profile.receipt-pdf', ['receipt' => $record])
+        $details = $request->user()->receiptDetails()->first();
+        if (! $details?->isComplete()) {
+            return redirect()->route('profile.receipts');
+        }
+
+        return Pdf::loadView('profile.receipt-pdf', [
+            'receipt' => $this->withDonorDetails($record, $details),
+        ])
             ->setPaper('a4')
             ->setOption('isFontSubsettingEnabled', true)
             ->download('receipt-'.$record->id.'.pdf')
             ->header('Cache-Control', 'private, no-store');
+    }
+
+    private function withDonorDetails(stdClass $receipt, UserReceiptDetail $details): stdClass
+    {
+        // Older checkouts may have recorded no address before the profile was completed.
+        if (blank($receipt->donor_address)) {
+            return (object) array_replace((array) $receipt, $details->donorSnapshot());
+        }
+
+        return $receipt;
     }
 
     private function receiptsFor(int $userId): Builder
@@ -86,6 +103,8 @@ class ReceiptController extends Controller
                 'id',
                 'receipt_number',
                 'issued_at',
+                'amount_cents',
+                'project_name',
                 'donor_full_name',
                 'donor_address',
                 'recipient_legal_name',

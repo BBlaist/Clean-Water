@@ -1,18 +1,17 @@
 <?php
 
-use App\Http\Controllers\RecapController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ReceiptController;
-use App\Http\Controllers\ProjectController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RecapController;
+use App\Http\Controllers\ReceiptController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Http\Controllers\DonationController;
+use Illuminate\Support\Facades\Route;
 
 // Home / landing page
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
 
 Route::get('/dashboard', function (Request $request): RedirectResponse {
     return redirect()->route('profile.edit', $request->query());
@@ -44,17 +43,12 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::post('/donations', [DonationController::class, 'store'])
-    ->middleware('auth')
-    ->name('donation.store');
-
-Route::post('/donations', [\App\Http\Controllers\DonationController::class, 'store'])
-    ->middleware('auth')
+    ->middleware('throttle:10,1')
     ->name('donation.store');
 
 Route::get('/year-overview', [DonationController::class, 'yearOverview'])
     ->middleware('auth')
     ->name('year-overview');
-
 
 Route::get('/projects', [ProjectController::class, 'index'])
     ->name('projects');
@@ -75,4 +69,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/projects/{id}', [ProjectController::class, 'destroy'])
         ->name('projects.destroy');
 });
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
