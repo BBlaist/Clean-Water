@@ -46,15 +46,15 @@
             <div id="donation-amount-set" class="grid grid-cols-3 gap-3">
                 <button type="button" id="donation-amount-set-button0" class="donation-choice">
                     <p class="text-xl font-bold">€5</p>
-                    <p class="text-xs">helps remove plastic</p>
+                    <p class="text-xs">Estimated {{ number_format(\App\Models\Donation::bottlesFor(500)) }} bottles</p>
                 </button>
                 <button type="button" id="donation-amount-set-button1" class="donation-choice">
                     <p class="text-xl font-bold">€10</p>
-                    <p class="text-xs">helps remove plastic</p>
+                    <p class="text-xs">Estimated {{ number_format(\App\Models\Donation::bottlesFor(1000)) }} bottles</p>
                 </button>
                 <button type="button" id="donation-amount-set-button2" class="donation-choice">
                     <p class="text-xl font-bold">€25</p>
-                    <p class="text-xs">helps remove plastic</p>
+                    <p class="text-xs">Estimated {{ number_format(\App\Models\Donation::bottlesFor(2500)) }} bottles</p>
                 </button>
             </div>
 
@@ -71,6 +71,7 @@
                        id="donation-amount-self"
                        placeholder="Other amount"
                        aria-describedby="donation-amount-help"
+                       data-bottles-per-euro="{{ \App\Models\Donation::BOTTLES_PER_EURO }}"
                        class="donation-input pl-9">
             </div>
             <p id="donation-amount-help" class="text-xs text-water-ink/60">
@@ -83,8 +84,10 @@
             <div id="donation-impact" class="grid gap-3 rounded-2xl border border-water-light bg-water-light/40 p-4">
                 <div>
                     <p class="font-semibold text-water-ink">Your donation creates real impact</p>
-                    <p class="mt-1 text-sm leading-relaxed text-water-ink/70">
-                        Select the project you would like to support.
+                    <p id="donation-impact-message"
+                       class="mt-1 text-sm leading-relaxed text-water-ink/70"
+                       aria-live="polite">
+                        Select an amount to see its potential impact.
                     </p>
                 </div>
                 <select required name="donation-project" id="donation-project" class="donation-input">
