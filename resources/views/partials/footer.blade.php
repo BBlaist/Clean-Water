@@ -3,7 +3,7 @@
 
 
         <div class="max-w-xs">
-            <a href="{{ route('home') }}" class="text-2xl tracking-wide text-header">
+            <a href="{{ route('home') }}" class="text-2xl tracking-wide text-white">
                 CLEAN|WATER
             </a>
             <p class="mt-3 text-sm leading-snug text-white">
@@ -17,7 +17,7 @@
 
 
         <nav aria-label="Footer" class="text-sm">
-            <h2 class="mb-3 font-bold uppercase tracking-wider text-header">Explore</h2>
+            <h2 class="mb-3 font-bold uppercase tracking-wider text-white">Explore</h2>
             <ul class="space-y-2">
                 <li><a href="{{ route('home') }}" class="hover:underline">Home</a></li>
                 <li><a href="{{ route('projects') }}" class="hover:underline">Projects</a></li>
@@ -27,7 +27,7 @@
 
 
         <div class="text-sm">
-            <h2 class="mb-3 font-bold uppercase tracking-wider text-header">Contact</h2>
+            <h2 class="mb-3 font-bold uppercase tracking-wider text-white">Contact</h2>
             <ul class="space-y-2">
                 <li><a href="mailto:info@clean-water.test" class="hover:underline">info@clean-water.test</a></li>
                 <li class="text-white">Rotterdam, The Netherlands</li>
