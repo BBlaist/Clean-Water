@@ -1,12 +1,13 @@
-<section
-    class="bg-ocean relative flex size-96 flex-col items-center gap-4 overflow-hidden rounded-3xl bg-cover bg-center px-6 py-7 text-center text-white">
-    <div class="space-y-2">
-        <h2 class="text-2xl font-bold leading-tight">A special message from our crew</h2>
-{{--        <p class="text-sm">Here’s a thank-you from the people behind the cleanups.</p>--}}
-    </div>
+<section aria-labelledby="recap-crew-title"
+         class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
+                bg-home-hero p-6 text-center text-white">
+    <h2 id="recap-crew-title" class="text-2xl font-semibold leading-tight">
+        A special message from our crew
+    </h2>
 
-    <video class="h-52 w-64 rounded-xl object-cover shadow-lg" controls playsinline
-        aria-label="Thank-you message from the Clean Water crew">
+    <video class="h-44 w-full rounded-xl border border-water-divider object-cover"
+           controls playsinline
+           aria-label="Thank-you message from the Clean Water crew">
         <source src="{{ asset('images/cleanwater_thank-you_video2.mp4') }}" type="video/mp4">
         Your browser does not support the video.
     </video>

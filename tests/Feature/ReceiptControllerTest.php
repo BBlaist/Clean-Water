@@ -10,6 +10,14 @@ test('guests must sign in to view receipts', function () {
 test('a donor without receipts sees the empty state', function () {
     $user = User::factory()->create();
 
+    $user->receiptDetails()->create([
+        'full_legal_name' => 'Original Name',
+        'street_address' => 'Test Street 12',
+        'postal_code' => '1234 AB',
+        'city' => 'Rotterdam',
+        'country_code' => 'NL',
+    ]);
+
     $this->actingAs($user)->get('/profile/receipts')
         ->assertOk()
         ->assertSee('You have no receipts yet.');
@@ -17,12 +25,19 @@ test('a donor without receipts sees the empty state', function () {
 
 test('a donor sees their own issued receipts in date order', function () {
     $user = User::factory()->create(['name' => 'Updated Profile Name']);
+    $user->receiptDetails()->create([
+        'full_legal_name' => 'Original Name',
+        'street_address' => 'Test Street 12',
+        'postal_code' => '1234 AB',
+        'city' => 'Rotterdam',
+        'country_code' => 'NL',
+    ]);
     $otherUser = User::factory()->create();
     createReceiptRecord($user, 'CW-OLDER', '2026-10-18 10:00:00');
     createReceiptRecord($user, 'CW-NEWER', '2026-11-18 10:00:00', '123456789');
     createReceiptRecord($otherUser, 'CW-OTHER-DONOR', '2026-12-01 10:00:00');
 
-    $this->actingAs($user)->get('/profile/receipts')
+    $response = $this->actingAs($user)->get('/profile/receipts')
         ->assertOk()
         ->assertSeeInOrder(['CW-NEWER', 'CW-OLDER'])
         ->assertSee([
@@ -33,7 +48,11 @@ test('a donor sees their own issued receipts in date order', function () {
             'Example Avenue 2',
             '123456789',
         ])
-        ->assertDontSee(['CW-OTHER-DONOR', 'Updated Profile Name']);
+        ->assertDontSee('CW-OTHER-DONOR');
+
+    // The donation popup outside the list pre-fills the current account name.
+    $list = str($response->getContent())->between('<ul aria-label="Receipts"', '</ul>');
+    expect($list->toString())->not->toContain('Updated Profile Name');
 });
 
 test('deleting an account removes its receipts', function () {

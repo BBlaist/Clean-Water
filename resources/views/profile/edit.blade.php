@@ -9,12 +9,13 @@
         $errorClass = 'mt-1 text-sm text-red-200';
     @endphp
 
-    <main class="bg-white-blue min-h-screen px-4 pb-16 pt-10 text-primary">
+    <main class="bg-[#D4E1FF] min-h-screen px-4 pb-16 pt-10 text-primary">
         <div class="mx-auto grid w-full max-w-[35.25em] gap-5">
-            <header class="grid items-center justify-items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
-                <h1 class="text-center text-[1.5em] font-bold leading-[1.5] sm:col-start-2">Profile settings</h1>
+            <header class="grid grid-cols-[auto_1fr] items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+                @include('profile.partials.back-to-account')
+                <h1 class="col-span-full row-start-2 text-center text-[1.5em] font-bold leading-[1.5] sm:col-span-1 sm:col-start-2 sm:row-start-1">Profile settings</h1>
 
-                <form method="POST" action="{{ route('logout') }}" class="sm:justify-self-end">
+                <form method="POST" action="{{ route('logout') }}" class="justify-self-end">
                     @csrf
                     <button type="submit"
                             class="inline-flex min-h-11 items-center rounded-lg border border-water-ink px-4 py-2 text-sm font-semibold hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
@@ -59,8 +60,12 @@
                 </form>
             </section>
 
-            <section class="{{ $panelClass }}" aria-labelledby="receipt-details-title">
+            <section id="receipt-details" tabindex="-1" class="{{ $panelClass }} scroll-mt-5" aria-labelledby="receipt-details-title">
                 <h2 id="receipt-details-title" class="{{ $headingClass }}">Receipt details</h2>
+
+                <p class="mt-3 text-sm leading-relaxed text-water-light">
+                    All five fields are required to view and download your receipts.
+                </p>
 
                 @if (session('status') === 'receipt-details-updated')
                     <p class="mt-3 text-sm text-water-light" role="status">Receipt details saved.</p>
@@ -70,6 +75,9 @@
                       class="mt-4 grid gap-4 sm:grid-cols-6">
                     @csrf
                     @method('PATCH')
+                    @if (request('from') === 'receipts')
+                        <input type="hidden" name="return_to_receipts" value="1">
+                    @endif
 
                     @foreach ([
                         'full_legal_name' => ['Full legal name', 'name', 'sm:col-span-3'],
@@ -150,7 +158,7 @@
                     Delete account
                 </summary>
 
-                <p class="mt-3 text-sm">Enter your password to permanently delete your account.</p>
+                <p class="mt-3 text-sm">Deleting your account removes your profile and receipts. Paid donations still count toward project totals without your name or email.</p>
 
                 <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 grid max-w-sm gap-4">
                     @csrf

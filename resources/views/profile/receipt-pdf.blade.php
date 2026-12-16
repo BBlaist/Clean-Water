@@ -83,7 +83,7 @@
 <body>
 <header class="header">
     <p class="brand">Clean Water</p>
-    <h1>Donation receipt</h1>
+    <h1>{{ str_starts_with($receipt->receipt_number, 'CW-DEMO-') ? 'Demo donation receipt' : 'Donation receipt' }}</h1>
 </header>
 
 <table class="details" role="presentation">
@@ -103,7 +103,10 @@
 
 <div class="amount">
     <span class="label">Donation amount</span>
-    <span class="value">Unavailable</span>
+    <span class="value">{{ $receipt->amount_cents === null ? 'Unavailable' : '€'.number_format($receipt->amount_cents / 100, 2, ',', '.') }}</span>
+    @if (filled($receipt->project_name))
+        <div style="word-wrap: break-word">{{ $receipt->project_name }}</div>
+    @endif
 </div>
 
 <section class="party">

@@ -3,14 +3,46 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
+use App\Models\UserReceiptDetail;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function account(Request $request): View
+    {
+        $user = $request->user();
+        $subscriptions = $user->activeMonthlySubscriptions()
+            ->with(['donation' => fn (HasMany $payments) => $payments
+                ->whereBelongsTo($user)->whereNotNull('paid_at')
+                ->with('project:id,name,image_path')->latest('paid_at')->latest('id')->limit(1)])
+            ->latest('id')->get();
+
+        return view('profile.account', [
+            'subscriptions' => $subscriptions,
+            'hasReceiptDetails' => $user->receiptDetails?->isComplete() ?? false,
+        ]);
+    }
+
+    public function cancelSubscription(Request $request, int $subscription): RedirectResponse
+    {
+        $request->validate(['confirm_cancel' => ['accepted']]);
+
+        $cancelled = $request->user()->activeMonthlySubscriptions()
+            ->whereKey($subscription)->update(['cancelled_at' => now()]);
+
+        abort_unless($cancelled, 404);
+
+        return redirect()->route('profile.edit')->with('status', 'subscription-cancelled');
+    }
+
     /**
      * Display the user's profile form.
      */
@@ -46,11 +78,22 @@ class ProfileController extends Controller
             'password' => ['required', 'current_password'],
         ]);
 
-        $user = $request->user();
+        DB::transaction(function () use ($request) {
+            $id = $request->user()->id;
+            $users = User::query()->where('role', 'admin')->orWhere('id', $id)
+                ->orderBy('id')->lockForUpdate()->get();
+            $user = $users->findOrFail($id);
 
-        Auth::logout();
+            if ($user->role === 'admin' && $users->count() === 1) {
+                throw ValidationException::withMessages([
+                    'password' => 'Assign another admin before deleting your account.',
+                ])->errorBag('userDeletion');
+            }
 
-        $user->delete();
+            $user->deleteAccount();
+        });
+
+        Auth::logoutCurrentDevice();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -60,19 +103,21 @@ class ProfileController extends Controller
 
     public function updateReceiptDetails(Request $request): RedirectResponse
     {
-        $details = $request->validateWithBag('receiptDetails', [
-            'full_legal_name' => ['required', 'string', 'max:255'],
-            'street_address' => ['required', 'string', 'max:255'],
-            'postal_code' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:255'],
-            'country_code' => ['required', 'string', 'size:2', 'alpha:ascii'],
-        ]);
-
+        $details = $request->validateWithBag('receiptDetails', UserReceiptDetail::RULES);
         $details['country_code'] = strtoupper($details['country_code']);
+        $user = $request->user();
 
-        $request->user()->receiptDetails()->updateOrCreate([], $details);
+        DB::transaction(function () use ($user, $details): void {
+            $saved = $user->receiptDetails()->updateOrCreate([], $details);
 
-        return redirect()->route('profile.edit')
+            // A blank address marks a pending receipt. Keep completed receipts unchanged.
+            DB::table('receipts')
+                ->where('user_id', $user->id)
+                ->where('donor_address', '')
+                ->update($saved->donorSnapshot());
+        });
+
+        return redirect()->route($request->boolean('return_to_receipts') ? 'profile.receipts' : 'profile.edit')
             ->with('status', 'receipt-details-updated');
     }
 }
