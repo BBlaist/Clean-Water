@@ -1,6 +1,6 @@
 <section aria-labelledby="recap-before-after-title"
          class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-water-navy p-6 text-white">
+                bg-home-hero p-6 text-white">
     <h2 id="recap-before-after-title" class="text-2xl font-semibold leading-tight">
         Before &amp; After
     </h2>

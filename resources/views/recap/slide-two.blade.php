@@ -1,11 +1,11 @@
 <section aria-labelledby="recap-top-project-title"
          class="flex size-96 flex-col items-center gap-4 overflow-hidden rounded-xl
-                bg-water-navy p-6 text-white">
+                bg-home-hero p-6 text-white">
     <h2 id="recap-top-project-title" class="text-2xl font-semibold leading-tight">
         Your top project
     </h2>
 
-    <article class="flex w-full items-center gap-3 rounded-xl border border-water-divider bg-white/10 p-3 text-left">
+    <article class="flex w-full items-center gap-3 rounded-xl border border-water-divider bg-black/50 p-3 text-left">
         <img class="h-24 w-24 shrink-0 rounded-lg object-cover"
              src="{{ asset($topProject['project']->image_path) }}"
              alt="{{ $topProject['project']->name }}">

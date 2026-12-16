@@ -1,6 +1,6 @@
 <section aria-labelledby="recap-thanks-title"
          class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-water-navy p-6 text-center text-white">
+                bg-home-hero p-6 text-center text-white">
     <div class="flex flex-1 flex-col items-center justify-center gap-4">
         <h2 id="recap-thanks-title" class="text-2xl font-semibold leading-tight">
             Thanks for your help!

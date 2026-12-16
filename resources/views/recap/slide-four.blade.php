@@ -1,6 +1,6 @@
 <section aria-labelledby="recap-multiple-projects-title"
          class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-water-navy px-5 pb-6 pt-5 text-white">
+                bg-home-hero px-5 pb-6 pt-5 text-white">
     <h2 id="recap-multiple-projects-title"
         class="text-center text-xl font-semibold leading-tight">
         You made an impact on multiple projects!
@@ -8,7 +8,7 @@
 
     <div class="flex w-full flex-col gap-2">
         @foreach ($recapProjects as $item)
-            <article class="flex items-center gap-3 rounded-xl border border-water-divider bg-white/10 p-1.5">
+            <article class="flex items-center gap-3 rounded-xl border border-water-divider bg-black/50 p-1.5">
                 <img class="h-12 w-14 shrink-0 rounded-md object-cover"
                      src="{{ asset($item['project']->image_path) }}"
                      alt="">

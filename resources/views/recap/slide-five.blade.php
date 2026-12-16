@@ -1,6 +1,6 @@
 <section aria-labelledby="recap-crew-title"
          class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-water-navy p-6 text-center text-white">
+                bg-home-hero p-6 text-center text-white">
     <h2 id="recap-crew-title" class="text-2xl font-semibold leading-tight">
         A special message from our crew
     </h2>

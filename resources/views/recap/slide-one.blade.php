@@ -1,6 +1,6 @@
 <section aria-labelledby="recap-impact-title"
          class="flex size-96 flex-col items-center justify-between overflow-hidden rounded-xl
-                bg-water-navy p-6 text-center text-white">
+                bg-home-hero p-6 text-center text-white">
     <div class="space-y-4">
         <p class="text-sm font-semibold uppercase tracking-[.2em] text-water-cyan">
             Your {{ $recapYear }} impact
