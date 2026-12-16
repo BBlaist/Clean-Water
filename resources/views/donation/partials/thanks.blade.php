@@ -29,16 +29,21 @@
                   hover:bg-water-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
             Download receipt (PDF)
         </a>
-        <a href="{{ route('profile.receipts') }}" class="font-semibold text-water-ink underline underline-offset-4">
-            View all receipts
+        <a href="{{ route('year-overview') }}" class="font-semibold text-water-ink underline underline-offset-4">
+            Go to Yearly Recap
         </a>
     @elseif (session('donation_success') && auth()->check())
+        <a href="{{ route('year-overview') }}"
+           class="inline-flex min-h-12 items-center rounded-xl bg-water-cyan px-5 py-3 font-semibold text-water-ink
+                  hover:bg-water-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+            Go to Yearly Recap
+        </a>
+
         <p class="max-w-sm text-sm leading-relaxed text-water-ink">
             To view and download your receipt, complete all five fields in Profile settings under Receipt details.
         </p>
         <a href="{{ route('profile.settings', ['from' => 'receipts']) }}#receipt-details"
-           class="inline-flex min-h-12 items-center rounded-xl bg-water-cyan px-5 py-3 font-semibold text-water-ink
-                  hover:bg-water-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+           class="font-semibold text-water-ink underline underline-offset-4">
             Fill in receipt details
         </a>
     @endif
