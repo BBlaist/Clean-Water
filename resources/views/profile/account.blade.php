@@ -17,9 +17,80 @@
                 </a>
             </div>
 
+            @if (session('status') === 'subscription-cancelled')
+                <p role="status" class="mb-4 rounded-lg border-l-4 border-water-cyan bg-white p-4 font-semibold">
+                    Monthly donation cancelled. Your past donations and receipts are unchanged.
+                </p>
+            @endif
+            @error('confirm_cancel')
+                <p role="alert" class="mb-4 rounded-lg bg-white p-4 text-red-800">Please confirm the cancellation.</p>
+            @enderror
+
             <div class="rounded-xl bg-water-navy p-5 text-white sm:p-8">
-                <h3 class="text-xl font-semibold leading-tight sm:text-3xl">Support a project</h3>
-                <p class="mt-3 text-base leading-relaxed sm:text-lg">Choose a one-time or monthly donation. Complete your receipt details in Profile settings to access your receipts.</p>
+                @if ($subscriptions->isEmpty())
+                    <h3 class="text-xl font-semibold leading-tight sm:text-3xl">Support a project</h3>
+                    <p class="mt-3 text-base leading-relaxed sm:text-lg">You have no active monthly donations. Choose a one-time or monthly donation.</p>
+                @else
+                    <h3 class="text-xl font-semibold leading-tight sm:text-3xl">
+                        {{ $subscriptions->count() === 1 ? 'Monthly donation' : 'Monthly donations' }}
+                    </h3>
+                    <ul class="mt-4 divide-y divide-water-divider border-y border-water-divider">
+                        @foreach ($subscriptions as $subscription)
+                            @php
+                                $payment = $subscription->donation->first();
+                                $projectName = $payment->project?->name ?? 'Former project';
+                                $amount = '€'.number_format($payment->amount_cents / 100, 2, ',', '.');
+                            @endphp
+                            <li x-data="{}" class="flex flex-col items-start gap-4 py-5 md:flex-row md:items-center md:justify-between">
+                                <div class="flex min-w-0 items-center gap-4">
+                                    <img src="{{ asset($payment->project?->image_path ?: 'images/projects-banner.webp') }}"
+                                         class="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" alt="">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                                            <h4 class="text-lg font-semibold [overflow-wrap:anywhere] sm:text-xl">{{ $projectName }}</h4>
+                                            <span class="inline-flex items-center gap-2 rounded-full bg-[#d2f7ec] px-3 py-1 text-sm font-bold text-[#075545]">
+                                                <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#08765d]"></span>Active
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-base sm:text-lg"><strong class="text-water-cyan">{{ $amount }}</strong> per month</p>
+                                    </div>
+                                </div>
+
+                                <button type="button" aria-haspopup="dialog" x-on:click="$refs.cancel.showModal()"
+                                        aria-label="Cancel monthly donation of {{ $amount }} to {{ $projectName }}"
+                                        class="min-h-12 shrink-0 cursor-pointer rounded-lg border border-white px-5 py-2 font-semibold hover:bg-white hover:text-water-ink focus-visible:outline focus-visible:outline-offset-4">
+                                    Cancel monthly donation
+                                </button>
+                                <dialog x-ref="cancel" aria-labelledby="cancel-title-{{ $subscription->id }}"
+                                        class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white p-6 text-water-ink shadow-xl backdrop:bg-water-navy/70">
+                                    <h3 id="cancel-title-{{ $subscription->id }}" class="text-2xl font-bold">Cancel monthly donation?</h3>
+                                    <p class="mt-3 leading-relaxed [overflow-wrap:anywhere]">
+                                        This will stop your monthly donation of <strong>{{ $amount }}</strong> to <strong>{{ $projectName }}</strong>.
+                                        Your past donations and receipts will stay in your account.
+                                    </p>
+                                    <form method="POST" action="{{ route('profile.subscriptions.cancel', $subscription) }}"
+                                          class="mt-6 flex flex-wrap justify-end gap-3">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="button" autofocus x-on:click="$refs.cancel.close()"
+                                                class="min-h-12 rounded-lg border border-water-ink px-4 font-semibold hover:bg-water-light">
+                                            Keep donating
+                                        </button>
+                                        <button type="submit" name="confirm_cancel" value="1"
+                                                class="min-h-12 rounded-lg bg-red-700 px-4 font-semibold text-white hover:bg-red-800">
+                                            Confirm cancellation
+                                        </button>
+                                    </form>
+                                </dialog>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+                @unless ($hasReceiptDetails)
+                    <p class="mt-3 text-base leading-relaxed sm:text-lg">
+                        Complete your <a href="{{ route('profile.settings') }}#receipt-details" class="font-semibold underline underline-offset-4 hover:text-water-cyan">receipt details</a> in Profile settings to access your receipts.
+                    </p>
+                @endunless
                 <button type="button" data-donate
                         class="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-water-cyan
                            cursor-pointer px-5 py-2 text-base font-semibold leading-tight text-water-ink

@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -52,12 +53,23 @@ class User extends Authenticatable
         return $this->hasMany(Donation::class);
     }
 
+    /** @return Builder<Subscription> */
+    public function activeMonthlySubscriptions(): Builder
+    {
+        return Subscription::query()
+            ->where('frequency', '28')
+            ->whereNull('cancelled_at')
+            ->whereIn('id', $this->donations()->whereNotNull('paid_at')->select('subscription_id'))
+            ->whereDoesntHave('donation', fn (Builder $query) => $query->where('user_id', '!=', $this->id));
+    }
+
     /**
      * Called with the user locked inside a transaction. Detach paid donations
      * before the database cascades deletion to the remaining account records.
      */
     public function deleteAccount(): void
     {
+        $this->activeMonthlySubscriptions()->update(['cancelled_at' => now()]);
         $this->donations()->whereNotNull('paid_at')->update([
             'user_id' => null,
             'name' => null,

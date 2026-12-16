@@ -2,7 +2,7 @@
 
     @php($filterInputClass = 'mt-2 block min-h-12 w-full min-w-0 rounded-lg border-slate-400 bg-white px-4 py-2 text-base focus:border-water-ink focus:ring-water-ink')
 
-    <main class="min-h-screen bg-white-blue px-4 pb-16 pt-8 text-primary sm:px-6 sm:pt-10 lg:px-8">
+    <main class="min-h-screen bg-[#D4E1FF] px-4 pb-16 pt-8 text-primary sm:px-6 sm:pt-10 lg:px-8">
         <header class="mx-auto grid max-w-6xl items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             @include('profile.partials.back-to-account')
             <h1 class="text-center text-3xl font-bold leading-tight sm:text-4xl">List of receipts</h1>

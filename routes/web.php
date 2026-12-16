@@ -29,7 +29,9 @@ Route::middleware('auth')->group(function () {
         Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('users.destroy');
     });
 
-    Route::view('/profile', 'profile.account')->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'account'])->name('profile.edit');
+    Route::patch('/profile/subscriptions/{subscription}/cancel', [ProfileController::class, 'cancelSubscription'])
+        ->whereNumber('subscription')->name('profile.subscriptions.cancel');
     Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.settings');
     Route::get('/profile/receipts', [ReceiptController::class, 'index'])->name('profile.receipts');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
