@@ -33,7 +33,7 @@
             </div>
             <div class="grid content-start gap-2">
                 <label for="donation-email" class="text-sm font-semibold text-water-ink">Email address</label>
-                <input type="email" id="donation-email" name="donation-email" autocomplete="email" required
+                <input type="email" id="donation-email" name="donation-email" autocomplete="email" required maxlength="255"
                        placeholder="you@example.com" class="donation-input"
                        value="{{ auth()->user()->email ?? '' }}">
             </div>

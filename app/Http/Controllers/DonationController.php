@@ -74,23 +74,25 @@ class DonationController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
         $validated = $request->validate([
-            'donation-frequency' => 'required|in:once,monthly',
+            'donation-frequency' => $user ? 'required|in:once,monthly' : 'required|in:once',
             'donation-amount' => 'required|numeric|decimal:0,2|min:1|max:'.Donation::MAX_AMOUNT_EUROS,
             'donation-project' => 'required|integer|exists:projects,id',
             'donation-name' => 'required|string|max:255',
             'donation-email' => 'required|email|max:255',
         ], [
+            'donation-frequency.in' => 'Sign in for monthly donations or choose a one-time donation.',
             'donation-amount.min' => 'The minimum donation is €1.',
         ]);
 
-        $user = $request->user();
         [$donation, $receiptId] = DB::transaction(function () use ($validated, $user): array {
             $subscription = $validated['donation-frequency'] === 'monthly'
                 ? Subscription::create(['frequency' => '28'])
                 : null;
 
-            $donation = $user->donations()->create([
+            $donation = Donation::create([
+                'user_id' => $user?->id,
                 'name' => $validated['donation-name'],
                 'email' => $validated['donation-email'],
                 'project_id' => $validated['donation-project'],
@@ -99,6 +101,11 @@ class DonationController extends Controller
                 'paid_at' => now(),
                 'payment_reference' => 'DEMO-'.strtoupper(Str::random(16)),
             ])->load('project');
+
+            // Guest confirmations use the checkout email. Never attach a guest to an account by email.
+            if ($user === null) {
+                return [$donation, null];
+            }
 
             $details = $user->receiptDetails()->first();
             $complete = $details?->isComplete() ?? false;
@@ -123,11 +130,20 @@ class DonationController extends Controller
             return [$donation, $complete ? $id : null];
         });
 
+        if ($user === null) {
+            $request->session()->put('guest_donated_projects.'.$donation->project_id, true);
+        }
+
         $response = back()->with('donation_success', true);
 
         // A mail failure must never prompt a second payment for a saved donation.
         try {
-            Mail::to($donation->email)->send(new DonationReceipt($donation));
+            $sent = Mail::to($donation->email)->send(new DonationReceipt($donation));
+            if ($sent === null) {
+                $response->with('donation_email_failed', true);
+            } elseif (in_array(config('mail.default'), ['log', 'array'], true)) {
+                $response->with('donation_email_preview', true);
+            }
         } catch (Throwable $exception) {
             report($exception);
             $response->with('donation_email_failed', true);

@@ -14,6 +14,14 @@
         <p role="status" class="max-w-sm rounded-lg bg-water-light p-3 text-sm text-water-ink">
             Your donation was saved, but we couldn't send the confirmation email. You don't need to donate again.
         </p>
+    @elseif (session('donation_email_preview'))
+        <p role="status" class="text-sm text-water-ink">
+            Your donation was saved. Email delivery is disabled on this site.
+        </p>
+    @elseif (session('donation_success'))
+        <p role="status" class="text-sm text-water-ink">
+            We sent a confirmation to the email address you entered.
+        </p>
     @endif
     @if (session('donation_receipt_id') && auth()->user()?->receiptDetails?->isComplete())
         <a href="{{ route('profile.receipts.download', session('donation_receipt_id')) }}"
@@ -24,7 +32,7 @@
         <a href="{{ route('profile.receipts') }}" class="font-semibold text-water-ink underline underline-offset-4">
             View all receipts
         </a>
-    @elseif (session('donation_success'))
+    @elseif (session('donation_success') && auth()->check())
         <p class="max-w-sm text-sm leading-relaxed text-water-ink">
             To view and download your receipt, complete all five fields in Profile settings under Receipt details.
         </p>

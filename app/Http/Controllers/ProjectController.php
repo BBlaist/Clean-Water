@@ -26,7 +26,10 @@ class ProjectController extends Controller
             ]);
         }
 
-        return view('projects', ['projects' => $query->get()]);
+        return view('projects', [
+            'projects' => $query->get(),
+            'guestProjects' => $user === null ? $request->session()->get('guest_donated_projects', []) : [],
+        ]);
     }
 
     public function create()

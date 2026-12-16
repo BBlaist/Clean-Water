@@ -1,9 +1,3 @@
-// doing the stuff on the donation popup in js
-
-//things that need to be done here:
-//-going back to donate from payment
-
-//replaced cursed html in string, with blade templates/partials
 const popupContent = document.getElementById('donation-popup-content')
 
 function renderPage(page) {
@@ -17,38 +11,13 @@ function renderPage(page) {
 const amounts = [5, 10, 25]
 
 //the dialog element
-let dialogElement = document.getElementById('donation-popup')
+const dialogElement = document.getElementById('donation-popup')
 dialogElement.addEventListener('click', dialogHandler)
 
 //current page
 let currentPage = 'donate'
-let pageElements = {
-    //flow parts
-    flow: {
-        parent: document.getElementById('donation-flow'),
-        donate: document.getElementById('donation-flow-donate'),
-        payment: document.getElementById('donation-flow-payment')
-    },
-    //donate page
-    type: {
-        parent: document.getElementById('donation-type'),
-        once: document.getElementById('donation-type-once'),
-        monthly: document.getElementById('donation-type-monthly')
-    },
-    amount: {
-        set: document.getElementById('donation-amount-set'),
-        self: document.getElementById('donation-amount-self')
-    },
-    impact: document.getElementById('donation-impact'),
-    project: document.getElementById('donation-project'),
-    donateButton: document.getElementById('donation-donate-button'),
-    //payment page
-    name: document.getElementById('donation-name'),
-    email: document.getElementById('donation-email'),
-    method: document.getElementById('donation-method'),
-    paymentButton: document.getElementById('donation-payment-button')
-}
-let inputs = {
+let pageElements
+const inputs = {
     name: '',
     email: '',
     amount: '',
@@ -64,6 +33,7 @@ if (dialogElement.dataset.donationSuccess === '1') {
     dialogElement.showModal();
 } else {
     renderPage('donate');
+    if (dialogElement.dataset.donationErrors === '1') dialogElement.showModal()
 }
 
 // The success message belongs to the last donation, not the next one.
@@ -91,16 +61,13 @@ popupContent.addEventListener('submit', event => {
 function switchPage(pageName) {
     updateInputs()
 
-    //if inputs are not valid don't switch
     switch (pageName) {
         case('donate'):
-            //validate the existence of the values from this page
             renderPage('donate')
             currentPage = pageName
 
             break;
         case('payment'):
-            //validate the existence of the values from this page
             pageElements.amount.self.required = !inputs.amount
             if (!pageElements.amount.self.reportValidity() || !inputs.project) {
                 return
@@ -110,14 +77,6 @@ function switchPage(pageName) {
                 currentPage = pageName
             }
             break;
-        case('thanks'):
-            if (inputs.email && inputs.name) {
-                renderPage('thanks')
-                currentPage = pageName
-            }
-            break;
-        default:
-            dialogElement.innerHTML = "something went wrong with the given pagename"
     }
     writeInputs()
 }
@@ -171,10 +130,6 @@ function buttonHandler(id) {
             radioButtonHandler(id)
             inputs.method = id
             pageElements.paymentButton.disabled = false
-            break;
-        //going to payment page
-        case('donation-donate-button'):
-            switchPage('payment')
             break;
         case('donation-back-button'):
             switchPage('donate')
@@ -262,7 +217,7 @@ function writeInputs() {
             }
 
             pageElements.type.once.classList.toggle('active', inputs.frequency === 'once')
-            pageElements.type.monthly.classList.toggle('active', inputs.frequency === 'monthly')
+            pageElements.type.monthly?.classList.toggle('active', inputs.frequency === 'monthly')
 
             break;
         case('payment'):
@@ -276,7 +231,5 @@ function writeInputs() {
                 pageElements.paymentButton.disabled = false
             }
             break;
-        default:
-            console.log("currentPage doesn't work")
     }
 }

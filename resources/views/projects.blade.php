@@ -54,7 +54,7 @@
                     @php
                         $projectDialogId = 'project-details-'.$project->id;
                         $projectImageUrl = asset($project->image_path ?: 'images/projects-banner.webp');
-                        $hasDonated = $project->has_donated ?? false;
+                        $hasDonated = $project->has_donated ?? isset($guestProjects[$project->id]);
                     @endphp
 
                     <div class="group min-w-0">
@@ -218,17 +218,11 @@
         </section>
     </main>
 
-    @include('components.donation-popup')
     <script>
         document.querySelectorAll('[data-open-project]').forEach(button => {
             const projectDetails = document.getElementById(button.getAttribute('aria-controls'));
             button.addEventListener('click', () => projectDetails.showModal());
         });
-
-        const dialog = document.getElementById('donation-popup')
-        document.querySelectorAll('[data-donate]').forEach(btn => {
-            btn.addEventListener('click', () => dialog.showModal())
-        })
     </script>
 
 </x-main-layout>
