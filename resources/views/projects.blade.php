@@ -1,19 +1,19 @@
 <x-main-layout title="Projects">
 
-    <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+    <header class="bg-home-hero flex min-h-80 flex-col items-center justify-center px-4 py-10 text-white sm:min-h-[400px] sm:px-6">
         <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
-            <h1 class="text-5xl font-normal leading-tight">
+            <h1 class="text-3xl font-normal leading-tight sm:text-5xl">
                 Our projects
             </h1>
         </div>
 
-        <div class="mt-3 flex items-center gap-4">
+        <div class="mt-3 grid w-full max-w-[23rem] grid-cols-2 gap-3 sm:gap-4">
             <a href="{{ route('year-overview') }}"
-               class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+               class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                 Yearly recap
             </a>
             <button type="button" data-donate
-                    class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                    class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                 Donate now
             </button>
         </div>
@@ -206,7 +206,7 @@
 
         <section class="bg-home-bottom flex flex-col items-center justify-center px-4 py-12 text-white">
             <div class="w-full mt-6 max-w-md border-b-2 border-white pb-5 text-center">
-                <h2 class="text-5xl font-normal leading-tight">
+                <h2 class="text-3xl font-normal leading-tight sm:text-5xl">
                     Help us clean up
                 </h2>
             </div>

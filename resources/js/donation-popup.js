@@ -5,6 +5,12 @@ function renderPage(page) {
 
     popupContent.replaceChildren(template.content.cloneNode(true))
     updatePageElements()
+    dialogElement.scrollTop = 0
+    if (dialogElement.open) {
+        const heading = popupContent.querySelector('#donation-title')
+        heading.tabIndex = -1
+        heading.focus({ preventScroll: true })
+    }
 }
 
 //the set amounts per set amount button

@@ -5,23 +5,6 @@ export function initComparisons() {
         }
 
         const container = overlay.parentElement;
-        const image = overlay.querySelector('img');
-
-        if (!container || !image) {
-            return;
-        }
-
-        const { width, height, left } = container.getBoundingClientRect();
-
-        if (width === 0 || height === 0) {
-            return;
-        }
-
-        image.style.width = `${width}px`;
-        image.style.height = `${height}px`;
-        image.style.maxWidth = 'none';
-        overlay.style.width = `${width / 2}px`;
-
         const slider = document.createElement('div');
         slider.className = 'img-comp-slider';
         slider.setAttribute('role', 'slider');
@@ -32,59 +15,51 @@ export function initComparisons() {
         slider.setAttribute('aria-valuenow', '50');
         container.insertBefore(slider, overlay);
 
-        let isDragging = false;
+        let percentage = 50;
 
-        function setPosition(position) {
-            const clampedPosition = Math.max(0, Math.min(width, position));
-            const percentage = Math.round((clampedPosition / width) * 100);
-
-            overlay.style.width = `${clampedPosition}px`;
-            slider.style.left = `${clampedPosition}px`;
-            slider.style.top = `${height / 2}px`;
-            slider.setAttribute('aria-valuenow', `${percentage}`);
+        function setPosition(value) {
+            percentage = Math.min(100, Math.max(0, value));
+            overlay.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            slider.style.left = `${percentage}%`;
+            slider.style.top = '50%';
+            slider.setAttribute('aria-valuenow', String(Math.round(percentage)));
         }
 
         function moveToPointer(event) {
-            setPosition(event.clientX - left);
+            const {left, width} = container.getBoundingClientRect();
+            if (width > 0) {
+                setPosition((event.clientX - left) / width * 100);
+            }
         }
 
         slider.addEventListener('pointerdown', (event) => {
             event.preventDefault();
-            isDragging = true;
-            slider.focus();
+            slider.setPointerCapture(event.pointerId);
+            slider.focus({preventScroll: true});
             moveToPointer(event);
         });
 
-        window.addEventListener('pointermove', (event) => {
-            if (isDragging) {
+        slider.addEventListener('pointermove', (event) => {
+            if (slider.hasPointerCapture(event.pointerId)) {
                 moveToPointer(event);
             }
         });
 
-        window.addEventListener('pointerup', () => {
-            isDragging = false;
-        });
-
         slider.addEventListener('keydown', (event) => {
-            const currentPosition = parseFloat(overlay.style.width);
-            const step = event.shiftKey ? 50 : 10;
-
-            if (event.key === 'ArrowLeft') {
-                setPosition(currentPosition - step);
-            } else if (event.key === 'ArrowRight') {
-                setPosition(currentPosition + step);
-            } else if (event.key === 'Home') {
-                setPosition(0);
-            } else if (event.key === 'End') {
-                setPosition(width);
-            } else {
-                return;
+            const step = event.shiftKey ? 10 : 2;
+            const positions = {
+                ArrowLeft: percentage - step,
+                ArrowRight: percentage + step,
+                Home: 0,
+                End: 100,
+            };
+            if (Object.hasOwn(positions, event.key)) {
+                event.preventDefault();
+                setPosition(positions[event.key]);
             }
-
-            event.preventDefault();
         });
 
-        setPosition(width / 2);
+        setPosition(percentage);
         overlay.dataset.comparisonReady = 'true';
     });
 }

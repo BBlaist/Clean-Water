@@ -24,11 +24,18 @@
         @endif
     </div>
 
-    <button type="button"
-            class="next-slide inline-flex min-h-12 items-center justify-center rounded-lg bg-water-cyan
-                   px-5 py-2 text-base font-semibold leading-tight text-water-ink
-                   hover:bg-[#2aaec6]
-                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
-        Next
-    </button>
+    @if ($topProject)
+        <button type="button"
+                class="next-slide inline-flex min-h-12 items-center justify-center rounded-lg bg-water-cyan
+                       px-5 py-2 text-base font-semibold leading-tight text-water-ink hover:bg-[#2aaec6]
+                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px]">
+            Next
+        </button>
+    @else
+        <form method="dialog">
+            <button type="submit" class="min-h-12 rounded-lg bg-water-cyan px-5 py-2 font-semibold text-water-ink">
+                Done
+            </button>
+        </form>
+    @endif
 </section>

@@ -1,19 +1,19 @@
 <x-main-layout title="Year Overview">
     <main class="min-h-screen bg-white-blue">
-        <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white">
+        <header class="bg-home-hero flex min-h-80 flex-col items-center justify-center px-4 py-10 text-white sm:min-h-[400px] sm:px-6">
             <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
-                <h1 class="text-5xl font-normal leading-tight">
+                <h1 class="text-3xl font-normal leading-tight sm:text-5xl">
                     Your yearly recap
                 </h1>
             </div>
 
-            <div class="mt-3 flex items-center gap-4">
+            <div class="mt-3 grid w-full max-w-[23rem] grid-cols-2 gap-3 sm:gap-4">
                 <a href="#your-impact"
-                   class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                   class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                     Your impact
                 </a>
                 <button type="button" id="open-recap-dialog"
-                        class="w-44 bg-primary-blue text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+                        class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                     Open recap
                 </button>
             </div>
@@ -35,23 +35,23 @@
 
                 <div class="grid grid-cols-1 divide-y divide-[#D9E7EA] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                     <div
-                        class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 first:sm:pl-0">
+                        class="flex flex-wrap items-center justify-between gap-3 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 first:sm:pl-0">
                         <p class="text-sm font-medium text-[#607783]">Bottles collected</p>
-                        <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                        <h3 class="max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-[#053755] sm:text-3xl">
                             {{ number_format($totalBottles) }}
                         </h3>
                     </div>
 
                     <div
-                        class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2">
+                        class="flex flex-wrap items-center justify-between gap-3 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2">
                         <p class="text-sm font-medium text-[#607783]">Plastic removed</p>
                         @if ($totalGrams > 10000)
-                            <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                            <h3 class="max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-[#053755] sm:text-3xl">
                                 {{ number_format($totalGrams / 1000, 1) }}
                                 <span class="text-base font-semibold">kg</span>
                             </h3>
                         @else
-                            <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                            <h3 class="max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-[#053755] sm:text-3xl">
                                 {{ number_format($totalGrams) }}
                                 <span class="text-base font-semibold">g</span>
                             </h3>
@@ -59,9 +59,9 @@
                     </div>
 
                     <div
-                        class="flex items-center justify-between gap-4 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 last:sm:pr-0">
+                        class="flex flex-wrap items-center justify-between gap-3 py-4 sm:flex-col sm:items-start sm:px-5 sm:py-2 last:sm:pr-0">
                         <p class="text-sm font-medium text-[#607783]">Water protected</p>
-                        <h3 class="text-2xl font-bold tabular-nums text-[#053755] sm:text-3xl">
+                        <h3 class="max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-[#053755] sm:text-3xl">
                             {{ number_format($totalLiters) }}
                             <span class="text-base font-semibold">L</span>
                         </h3>
@@ -76,31 +76,31 @@
                     <p class="mt-2 text-sm text-white/75">A look at the support you gave this year.</p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                <div class="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
                     <div class="rounded-xl bg-white/10 p-4 sm:p-5">
                         <p class="text-xs font-medium text-white/75 sm:text-sm">Total donated</p>
-                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">
+                        <h3 class="mt-2 max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-white md:text-3xl">
                             €{{ number_format($totalAmount, 2) }}
                         </h3>
                     </div>
 
                     <div class="rounded-xl bg-white/10 p-4 sm:p-5">
                         <p class="text-xs font-medium text-white/75 sm:text-sm">Donations</p>
-                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">
+                        <h3 class="mt-2 max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-white md:text-3xl">
                             {{ number_format($donationCount) }}
                         </h3>
                     </div>
 
                     <div class="rounded-xl bg-white/10 p-4 sm:p-5">
                         <p class="text-xs font-medium text-white/75 sm:text-sm">One-time</p>
-                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">
+                        <h3 class="mt-2 max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-white md:text-3xl">
                             {{ number_format($singleDonations) }}
                         </h3>
                     </div>
 
                     <div class="rounded-xl bg-white/10 p-4 sm:p-5">
                         <p class="text-xs font-medium text-white/75 sm:text-sm">Monthly</p>
-                        <h3 class="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">
+                        <h3 class="mt-2 max-w-full text-2xl font-bold tabular-nums [overflow-wrap:anywhere] text-white md:text-3xl">
                             {{ number_format($monthlyDonations) }}
                         </h3>
                     </div>
@@ -117,7 +117,7 @@
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     @foreach ($months as $month)
                         <article class="rounded-2xl border border-[#D9E7EA] bg-white p-4 shadow-sm sm:p-5">
-                            <header class="mb-4 flex items-center justify-between gap-3 border-b border-[#E6EEF0] pb-3">
+                            <header class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EEF0] pb-3">
                                 <h3 class="text-lg font-bold text-[#053755] sm:text-xl">
                                     {{ $month['name'] }}
                                 </h3>
@@ -137,7 +137,7 @@
                                         </div>
 
                                         <div class="min-w-0 flex-1">
-                                            <h4 class="truncate text-sm font-semibold text-[#053755]">
+                                            <h4 class="text-sm font-semibold [overflow-wrap:anywhere] text-[#053755]">
                                                 {{ $donation->project->name }}
                                             </h4>
 

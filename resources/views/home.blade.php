@@ -1,20 +1,20 @@
 <x-main-layout title="Home">
 
-    <header class="bg-home-hero min-h-[400px] flex flex-col items-center justify-center px-6 text-white ">
+    <header class="bg-home-hero flex min-h-80 flex-col items-center justify-center px-4 py-10 text-white sm:min-h-[400px] sm:px-6 ">
 
         <div class="w-full max-w-lg border-b-2 border-white pb-5 text-center">
-            <h1 class="text-5xl font-normal leading-tight">
+            <h1 class="text-3xl font-normal leading-tight sm:text-5xl">
                 Help clean up the world
             </h1>
         </div>
 
-        <div class="mt-3 flex items-center gap-4">
+        <div class="mt-3 grid w-full max-w-[23rem] grid-cols-2 gap-3 sm:gap-4">
             <a href="{{ route('year-overview') }}"
-               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+               class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                 Yearly recap
             </a>
             <a href="#" id="donate" data-donate
-               class="w-44 bg-primary-blue  text-primary hover:bg-[#2aaec6] rounded-xl px-8 py-4 text-center transition">
+               class="flex min-h-12 items-center justify-center rounded-xl bg-primary-blue px-2 py-3 text-center text-primary transition hover:bg-[#2aaec6] sm:px-6 sm:py-4">
                 Donate now
             </a>
         </div>
@@ -22,10 +22,10 @@
     </header>
     <main>
         <section class="bg-white-blue py-10">
-            <dl class="mx-auto flex max-w-5xl flex-col gap-6 px-6 sm:flex-row">
+            <dl class="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-4 sm:grid-cols-3 md:gap-6 md:px-6">
 
 
-                <div class="flex flex-1 flex-col items-center gap-4 rounded-2xl bg-white/60 p-6 text-center">
+                <div class="flex min-w-0 flex-col items-center gap-4 rounded-2xl bg-white/60 p-4 text-center md:p-6">
                     <div class="relative h-24 w-full overflow-hidden rounded-xl bg-[#053755]/10">
                         <svg viewBox="0 0 120 40" preserveAspectRatio="none"
                              class="absolute bottom-0 h-4/5 w-full fill-[#2a8fb0]">
@@ -37,14 +37,14 @@
                             <path d="M0 8 Q15 16 30 8 T60 8 T90 8 T120 8 V40 H0Z"/>
                         </svg>
                     </div>
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary">70M+</dt>
+                    <dt class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">70M+</dt>
                     <dd class="max-w-[16rem] text-base leading-snug text-primary">kilograms of trash removed from the
                         environment
                     </dd>
                 </div>
 
 
-                <div class="flex flex-1 flex-col items-center gap-4 rounded-2xl bg-white/60 p-6 text-center">
+                <div class="flex min-w-0 flex-col items-center gap-4 rounded-2xl bg-white/60 p-4 text-center md:p-6">
                     <svg viewBox="0 0 100 100" class="h-24 w-24 -rotate-90">
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#053755" stroke-opacity=".1"
                                 stroke-width="12"/>
@@ -56,20 +56,20 @@
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#33c1d9" stroke-width="12"
                                 stroke-dasharray="5.03 251.33"/>
                     </svg>
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary">2-5%</dt>
+                    <dt class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">2-5%</dt>
                     <dd class="max-w-[16rem] text-base leading-snug text-primary">of riverine plastic emissions stopped
                         worldwide
                     </dd>
                 </div>
 
 
-                <div class="flex flex-1 flex-col items-center gap-4 rounded-2xl bg-white/60 p-6 text-center">
+                <div class="flex min-w-0 flex-col items-center gap-4 rounded-2xl bg-white/60 p-4 text-center md:p-6">
                     <div class="grid h-24 grid-cols-10 content-center gap-1.5">
                         @for ($i = 0; $i < 100; $i++)
                             <span class="h-1.5 w-1.5 rounded-full bg-[#33c1d9]"></span>
                         @endfor
                     </div>
-                    <dt class="text-5xl font-extrabold tracking-tight text-primary">100+</dt>
+                    <dt class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">100+</dt>
                     <dd class="max-w-[16rem] text-base leading-snug text-primary">peer-reviewed scientific
                         publications
                     </dd>
@@ -122,7 +122,7 @@
                 <article class="grid items-center gap-10 md:grid-cols-2">
                     <img src="{{ asset('images/home/CleanUp.jpg') }}"
                          alt="People cleaning up a beach"
-                         class="w-full h-64 object-cover rounded-2xl ">
+                         class="order-last h-64 w-full rounded-2xl object-cover md:order-none">
                     <div>
                         <h2 class="text-xl font-bold">Sources of plastic pollution</h2>
                         <p class="mt-6">
@@ -141,7 +141,7 @@
         <section class="bg-home-bottom flex flex-col items-center justify-center  px-4 py-12 text-white">
 
             <div class="w-full mt-6 max-w-md border-b-2 border-white pb-5 text-center">
-                <h2 class="text-5xl font-normal leading-tight">
+                <h2 class="text-3xl font-normal leading-tight sm:text-5xl">
                     Want to find out more?
                 </h2>
             </div>
