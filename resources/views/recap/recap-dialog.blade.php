@@ -1,51 +1,49 @@
-<dialog id="recap-dialog" aria-label="Yearly recap"
-        class="m-auto w-[calc(100%-2rem)] max-w-sm max-h-[90vh] supports-[height:100dvh]:max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-xl bg-water-navy p-0 text-white backdrop:bg-water-navy/60 backdrop:backdrop-blur-sm">
-    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-water-divider bg-water-navy pl-5 pr-2">
-        <span class="text-sm font-semibold text-water-light">Yearly recap</span>
-        <button type="button" id="close-recap-dialog" aria-label="Close yearly recap"
-                class="min-h-11 min-w-11 rounded-lg text-2xl hover:bg-white/10">&times;</button>
-    </div>
-    <div>
-        <div class="recap-slide">
-            @include('recap.slide-one')
+@php
+    $cards = $topProject ? ['one', 'two', 'three', 'four', 'five', 'six'] : ['one'];
+@endphp
+<dialog id="recap-dialog" class="cw-dialog" aria-label="Yearly recap">
+    <div class="cw-frame">
+        <div class="cw-header">
+            <div class="flex items-center justify-between">
+                <span>Yearly recap</span>
+                <button type="button" class="cw-close" id="close-recap-dialog" aria-label="Close yearly recap">&times;</button>
+            </div>
+            @if ($topProject)
+                <div class="cw-steps" aria-hidden="true">
+                    @foreach ($cards as $card)
+                        <span @class(['is-current' => $loop->first])></span>
+                    @endforeach
+                </div>
+            @endif
+            <span id="recap-position" class="sr-only" aria-live="polite" aria-atomic="true"></span>
         </div>
-        @if ($topProject)
-            <div class="recap-slide hidden">
-                @include('recap.slide-two')
-            </div>
-            <div class="recap-slide hidden">
-                @include('recap.slide-three')
-            </div>
-            <div class="recap-slide hidden">
-                @include('recap.slide-four')
-            </div>
-            <div class="recap-slide hidden">
-                @include('recap.slide-five')
-            </div>
-            <div class="recap-slide hidden">
-                @include('recap.slide-six')
-            </div>
-        @endif
+
+        @foreach ($cards as $card)
+            <section class="recap-slide cw-{{ $card }}" aria-labelledby="cw-title-{{ $card }}"
+                     @if (!$loop->first) hidden @endif>
+                @include('recap.slide-'.$card)
+            </section>
+        @endforeach
+        @include('recap.slide-navigation')
     </div>
 </dialog>
 
-{{-- de dialog om slides te selecteren om te delen --}}
-<dialog id="shareDialog" aria-label="Share recap slides"
-        class="m-auto max-h-[85vh] w-[min(42rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-0 bg-white p-4 text-[#053755] shadow-2xl sm:p-6">
-    <fieldset id="imagesSelect" class="grid min-w-0 grid-cols-2 gap-3 border-0 p-0 sm:grid-cols-3">
-        <legend class="col-span-full mb-3 text-lg font-bold">Choose which slides to share:</legend>
-    </fieldset>
-
-    <output id="output"></output>
-
-    <div class="mt-4 flex flex-wrap justify-end gap-3">
-        <button type="button" id="share-selected-slides"
-                class="rounded-lg bg-[#159db4] px-4 py-2 font-semibold text-white transition hover:bg-[#087c93]">
-            Share selected slides
-        </button>
-        <button type="button" id="closeShareDialog"
-                class="rounded-lg border border-[#b3c3cb] bg-white px-4 py-2 font-semibold text-[#053755] transition hover:bg-slate-50">
-            Close
-        </button>
-    </div>
-</dialog>
+@if ($topProject)
+    <dialog id="shareDialog" class="cw-dialog" aria-labelledby="cw-share-heading">
+        <div class="flex items-center justify-between gap-2">
+            <h2 id="cw-share-heading">Share your impact</h2>
+            <button type="button" class="cw-close" id="closeShareDialog" aria-label="Close sharing">&times;</button>
+        </div>
+        <div class="cw-share-intro flex flex-wrap items-center justify-between gap-1">
+            <p id="cw-share-instructions">Choose which slides to share.</p>
+            <output id="cw-count" aria-live="polite"></output>
+        </div>
+        <fieldset id="imagesSelect" aria-labelledby="cw-share-instructions" class="grid min-w-0 grid-cols-2 gap-3"></fieldset>
+        <p id="cw-share-message" role="status"></p>
+        <div id="cw-downloads" class="flex flex-wrap gap-3"></div>
+        <div class="cw-share-actions flex flex-wrap items-center justify-between gap-1">
+            <button type="button" class="cw-back" id="cw-cancel">Cancel</button>
+            <button type="button" class="cw-action" id="share-selected-slides">Share selected slides</button>
+        </div>
+    </dialog>
+@endif

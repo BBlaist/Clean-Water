@@ -1,23 +1,14 @@
-<section aria-labelledby="recap-before-after-title"
-         class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-home-hero p-6 text-white">
-    <h2 id="recap-before-after-title" class="text-2xl font-semibold leading-tight">
-        Before &amp; After
-    </h2>
-    <p class="text-sm text-water-light">
-        See the difference your support makes
-    </p>
-
-    <div class="relative h-48 w-full overflow-hidden rounded-xl border border-water-divider">
-        <img class="absolute inset-0 block h-full w-full object-cover"
-             src="{{ asset('images/cleanup-after.jpg') }}"
-             alt="Polluted coast before the cleanup">
-        <div class="img-comp-overlay absolute inset-0 overflow-hidden">
-            <img class="block h-full w-full object-cover"
-                 src="{{ asset('images/cleanup-before.jpg') }}"
-                 alt="Cleaned coast after the cleanup">
-        </div>
+<div class="cw-comparison">
+    <img class="cw-photo" src="{{ asset('images/cleanup-after.jpg') }}" alt="River after the floating waste was removed">
+    <img class="cw-photo cw-before" src="{{ asset('images/cleanup-before.jpg') }}" alt="Floating waste collected behind a barrier in the river">
+    <div class="cw-divider" aria-hidden="true"></div>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Percentage of the before image visible">
+    <div class="cw-handle" aria-hidden="true">
+        <svg viewBox="0 0 30 24" fill="currentColor"><path d="M12 3 3 12l9 9zM18 3l9 9-9 9z"/></svg>
     </div>
-
-    @include('recap.slide-navigation')
-</section>
+</div>
+<div class="cw-copy">
+    <h2 id="cw-title-three">Before &amp; After</h2>
+    <p data-interactive>Drag to compare the river.</p>
+</div>
+<div class="cw-labels"><span>Before</span><span>After</span></div>
