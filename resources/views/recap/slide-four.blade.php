@@ -1,30 +1,16 @@
-<section aria-labelledby="recap-multiple-projects-title"
-         class="flex size-96 flex-col items-center gap-3 overflow-hidden rounded-xl
-                bg-home-hero px-5 pb-6 pt-5 text-white">
-    <h2 id="recap-multiple-projects-title"
-        class="text-center text-xl font-semibold leading-tight">
-        You made an impact on multiple projects!
-    </h2>
-
-    <div class="flex w-full flex-col gap-2">
-        @foreach ($recapProjects as $item)
-            <article class="flex items-center gap-3 rounded-xl border border-water-divider bg-black/50 p-1.5">
-                <img class="h-12 w-14 shrink-0 rounded-md object-cover"
-                     src="{{ asset($item['project']->image_path) }}"
-                     alt="">
-                <div class="min-w-0 flex-1">
-                    <h3 class="truncate text-sm font-semibold text-water-cyan">
-                        {{ $item['project']->name }}
-                    </h3>
-                    <p class="text-sm text-water-light">
-                        {{ number_format($item['bottles']) }} bottles cleaned
-                    </p>
-                </div>
-            </article>
-        @endforeach
-    </div>
-
-    <div class="mt-auto w-full">
-        @include('recap.slide-navigation')
-    </div>
-</section>
+<img class="cw-photo" src="{{ asset('images/recap/river.jpg') }}" alt="">
+<div class="cw-copy">
+    <p class="cw-kicker">{{ count($recapProjects) === 1 ? 'Your project' : 'Your top projects' }}</p>
+    <h2 id="cw-title-four">Where you made a difference</h2>
+</div>
+<ul class="cw-projects">
+    @foreach ($recapProjects as $item)
+        <li>
+            <img src="{{ asset($item['project']->image_path ?: 'images/recap/river.jpg') }}" data-project-image alt="">
+            <div class="min-w-0">
+                <h3>{{ $item['project']->name }}</h3>
+                <p>{{ number_format($item['bottles']) }} bottles removed</p>
+            </div>
+        </li>
+    @endforeach
+</ul>
